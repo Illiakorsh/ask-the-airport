@@ -14,7 +14,7 @@ Someone who has never been in an airport does not know what happens in which ord
 
 1. **What to do next.** A personal timeline counted back from departure: leave home, arrive, check-in / bag drop, security, passport control (only if the route leaves Schengen), walk to gate, boarding, gate closes. The current step is highlighted from the device clock; every step has a one-sentence instruction and a "What happens here?" explanation.
 2. **Where each fact comes from.** Flight status carries its source and an "updated HH:MM" stamp. Airport facts carry a source chip with the page and retrieval date. Passenger rights cite the article of the EU regulation, with the verbatim text one tap away. Times we estimate ourselves are labelled as estimates.
-3. **Honest uncertainty.** When the flight is delayed or cancelled, the timeline is replaced by "what to do now" and what you *may* be entitled to, with conditions. When we do not know something (common at Košice), the app says so and helps you ask staff instead of guessing.
+3. **Honest uncertainty.** When the flight is delayed or cancelled, the timeline is replaced by "what to do now" and what you *may* be entitled to, with conditions. When we do not know something (for example whether Košice Airport has a pharmacy), the app says so and helps you ask staff instead of guessing.
 
 ## Features
 
@@ -24,7 +24,7 @@ Someone who has never been in an airport does not know what happens in which ord
 | 2 | Flight status: `scenario` (recorded) and `live` (AeroDataBox) providers | done |
 | 3 | Disruption re-planning with EU 261/2004 and 1107/2006 rights, accessibility toggle | done |
 | 4 | Ask the airport: sourced Q&A with citations, "I don't know" when nothing relevant is found | done |
-| 5 | Talk to staff (German / Slovak, speech in and out, typed fallback, ready-made phrases) | done |
+| 5 | Talk to staff in the airport's language (German at Vienna, Slovak at Košice, the country's main language elsewhere, English where we have no translation), speech in and out, typed fallback, ready-made phrases | done |
 | 6 | Route to the airport: choose car, public transport, walking or taxi, from the device location or a typed starting point. Car, taxi and walking are estimated from the OSRM route (walking at 4.5 km/h, greyed out above 60 min); public transport uses the official city–airport links (see below); manual time for every mode; "Open in Google Maps" per mode | done |
 | 7 | Crowding estimate | not built: it needs a full departures board, which would spend the live-status quota (see below) |
 | 8 | Airport map: full-height MapLibre map, flat by default (3D optional), OpenStreetMap points as category icons with clustering and labels at high zoom, a list sheet sorted by walking time from the passenger, search by name, floor selector where floors are tagged, blue dot from the device location or a labelled simulated position at the terminal, the passenger's gate highlighted, assistance mode ringing wheelchair-tagged points; "Show on map" from Ask | done |
@@ -39,6 +39,8 @@ One idea throughout: **the flight is a boarding pass you hold.** The trip screen
 - One accent colour (stamp red); status always pairs colour with an icon and words (on time, delayed, gate changed, cancelled have distinct stamps).
 - WCAG AA for every text and control colour pair in light and dark: `node scripts/contrast-check.mjs`.
 - All motion is switched off under `prefers-reduced-motion`; skeletons keep the final layout's size so content arriving does not shift the page.
+- App shell: on phones the app fills the visible screen (`100dvh` with safe-area insets); the header and tab strip stay put and only the content between them scrolls, the page itself never scrolls or rubber-bands, and the tab strip steps aside while the keyboard is open. On tablets and desktops the app sits in a phone frame centred on the page.
+- Every time is shown in 24-hour form in every language, and times are typed into our own HH:MM field (numeric keypad, 00:00–23:59), so no device shows AM/PM.
 
 ## Run it
 
@@ -73,7 +75,7 @@ We checked the airports' own boards first. Vienna has a JSON departures feed, bu
 
 ### Ask the airport (retrieval)
 
-`/api/ask` embeds every fact in `data/airports/<code>/*.json` with `bge-m3` (multilingual), retrieves the closest facts above a similarity threshold calibrated with `scripts/retrieval-calibrate.mjs`, and passes only those facts to the model, which must cite the fact ids it used. No relevant fact, or no valid citation, means the app answers "I don't have reliable information on that" and offers **Ask staff**. Košice has only public-transport facts from the city operator (the airport's own site refuses automated access), so most Košice questions take that path by design.
+`/api/ask` embeds every fact in `data/airports/<code>/*.json` with `bge-m3` (multilingual), retrieves the closest facts above a similarity threshold calibrated with `scripts/retrieval-calibrate.mjs`, and passes only those facts to the model, which must cite the fact ids it used. No relevant fact, or no valid citation, means the app answers "I don't have reliable information on that" and offers **Ask staff**. Košice has fewer facts than Vienna: city transport from the operator DPMK plus transport, parking, security, assistance and contacts read from the airport's website by a team member (the site refuses automated access), so questions beyond those take that path by design.
 
 ### Getting to the airport
 
@@ -121,13 +123,13 @@ All numbers below were measured on 2026-11-28 and can be reproduced with the com
 | Airport | Answered with a valid citation | Correctly refused ("I don't have reliable information") |
 |---|---|---|
 | Vienna (VIE) | 12 / 12 | 8 / 8 |
-| Košice (KSC) | 4 / 4 | 6 / 6 |
+| Košice (KSC) | 12 / 13 | 7 / 7 |
 
-A valid citation means the answer cites at least one fact id that was actually retrieved for that question; the server drops any other id.
+A valid citation means the answer cites at least one fact id that was actually retrieved for that question; the server drops any other id. The Košice miss is "What is the phone number for wheelchair assistance?": the airport lists no such number, and the app says it has no reliable information and offers Ask staff rather than citing the fact that there is none ("Who do I contact for wheelchair assistance?" is answered: the check-in staff). Košice numbers re-measured on 2026-11-28 after the hand-collected facts were added.
 
 ```bash
 npm run build && npm start                       # with LLM_BASE_URL / LLM_API_KEY in .env.local
-node scripts/retrieval-check.mjs http://localhost:3000
+node scripts/retrieval-check.mjs http://localhost:3000   # paced, one question every 3 s (RETRIEVAL_DELAY_MS)
 ```
 
 The similarity threshold itself was calibrated with `node --env-file=.env.local scripts/retrieval-calibrate.mjs` (relevant questions in English, Slovak, German and Ukrainian scored 0.53–0.65, unrelated ones 0.41–0.49).
@@ -161,6 +163,8 @@ A rendered departure board photographed at an angle (rotated, perspective, sligh
 - Contrast: `node scripts/contrast-check.mjs`, 24 colour pairs × 2 themes, all WCAG AA.
 - Overflow: boarding pass and folded stub in all 13 locales at 360 and 390 px, in each state (on time, delayed +50, gate changed, cancelled): no overflow, clipping or overlap.
 - `docs/DEMO.md` walked through end to end in English, Ukrainian and German at 360 and 390 px (headless Chrome), all steps passing.
+- App shell: every tab at 360×640, 390×844 and 1440×900 in both themes, including the keyboard on Ask and Talk to staff (simulated by shrinking the viewport, as Android does): the page never scrolls, content ends at the tab strip, menus and dialogs stay inside the shell or frame.
+- Production regression (2026-11-28, headless Chrome on https://ask-the-airport.vercel.app): 73 of 73 checks. The `docs/DEMO.md` walkthrough at 360 and 390 px, the cancelled flight with the accessibility toggle, Ask at Vienna and Košice, a staff reply typed without diacritics, the map with a filter, manual gate entry, a real flight (OS805 Vienna–Athens) with AeroDataBox as the source, no console errors, layout shift 0.009–0.038 on load, and the demo control only with `?demo=1`.
 
 ### User test (to be filled in)
 
@@ -181,9 +185,9 @@ A rendered departure board photographed at an angle (rotated, perspective, sligh
 | Regulation (EC) No 261/2004 | Delay and cancellation rights, cited per article | https://eur-lex.europa.eu/eli/reg/2004/261/oj | © European Union, https://eur-lex.europa.eu. Reuse authorised with acknowledgement (Commission Decision 2011/833/EU). Only the Official Journal is authentic. Text retrieved 2026-11-28 via the EU Publications Office (Cellar). |
 | Regulation (EC) No 1107/2006 | Rights of disabled persons and persons with reduced mobility | https://eur-lex.europa.eu/eli/reg/2006/1107/oj | As above. |
 | AeroDataBox | Live flight status (when a key is configured) | https://aerodatabox.com | Basic plan: non-commercial use, attribution required. Credited next to the flight status. |
-| Vienna Airport website and *Vienna Airport Guide 2026* (PDF) | Airport facts for Vienna in `data/airports/vie/` (135 facts, retrieved 2026-11-28), each linking the exact page it came from | https://www.viennaairport.com | © Flughafen Wien AG, all rights reserved; see [terms of use](https://www.viennaairport.com/en/website_terms_of_use) and [imprint](https://www.viennaairport.com/en/imprint). **Note:** the terms prohibit automated reading of the site and reuse of its texts needs the operator's consent. Our facts are short paraphrases with attribution, not copied text; we have not yet obtained that consent and will remove the data if Flughafen Wien AG objects. |
+| Vienna Airport website and *Vienna Airport Guide 2026* (PDF) | Airport facts for Vienna in `data/airports/vie/` (140 facts, retrieved 2026-11-28), each linking the exact page it came from | https://www.viennaairport.com | © Flughafen Wien AG, all rights reserved; see [terms of use](https://www.viennaairport.com/en/website_terms_of_use) and [imprint](https://www.viennaairport.com/en/imprint). **Note:** the terms prohibit automated reading of the site and reuse of its texts needs the operator's consent. Our facts are short paraphrases with attribution, not copied text; we have not yet obtained that consent and will remove the data if Flughafen Wien AG objects. |
 | Košice Airport website | Airport facts for Košice in `data/airports/ksc/` (transport, parking, security, assistance, contacts; 16 facts and the bus 23 ride time), read by a team member on 2026-11-28 and paraphrased; the site refuses automated access. Facts link the site's English home page until deep links to each page are added (marked `todo` in the data) | https://www.airportkosice.sk/en | © Letisko Košice – Airport Košice, a.s.; facts paraphrased, no text copied |
-| Dopravný podnik mesta Košice (DPMK) | Bus 23 / N3 to the airport and city transport fares, in `data/airports/ksc/transit-links.json` (timetables valid from 1.11.2026, retrieved 2026-11-28) | https://www.dpmk.sk/cp/linka/40023, https://www.dpmk.sk/cestovanie/fares-excerpt-foreign-visitors | © Dopravný podnik mesta Košice, a.s., all rights reserved; [terms](https://www.dpmk.sk/node/89468) require prior written consent for reuse. Same approach as Vienna: short paraphrased facts with attribution and links, consent not yet obtained, removed on request. DPMK publishes no ride time, so the app does not estimate public transport for Košice. |
+| Dopravný podnik mesta Košice (DPMK) | Bus 23 / N3 to the airport and city transport fares, in `data/airports/ksc/transit-links.json` (timetables valid from 1.11.2026, retrieved 2026-11-28) | https://www.dpmk.sk/cp/linka/40023, https://www.dpmk.sk/cestovanie/fares-excerpt-foreign-visitors | © Dopravný podnik mesta Košice, a.s., all rights reserved; [terms](https://www.dpmk.sk/node/89468) require prior written consent for reuse. Same approach as Vienna: short paraphrased facts with attribution and links, consent not yet obtained, removed on request. DPMK publishes no ride time; the bus 23 ride time (about 20 minutes) comes from the Košice Airport website and has its own source tag. |
 | OSRM demo server (Project OSRM) with OpenStreetMap data | Driving time and route distance to the airport, on request only | https://router.project-osrm.org, https://www.openstreetmap.org/copyright | Map data © OpenStreetMap contributors, ODbL. The demo server is for light use; coordinates are rounded to ~100 m and not stored. |
 | OpenStreetMap Nominatim | Turning a typed starting point into coordinates; coordinates of transit stops | https://nominatim.openstreetmap.org, https://operations.osmfoundation.org/policies/nominatim/ | Data © OpenStreetMap contributors, ODbL. Used per the Nominatim usage policy (no autocomplete, one request per submit, identifying User-Agent, cached). |
 | OpenStreetMap (via Overpass API) | Airport points of interest on the map: bundled for VIE/KSC (`data/airports/<code>/poi.json`, retrieved 2026-11-28), fetched and cached by the server for other airports | https://www.openstreetmap.org/copyright, https://overpass-api.de | © OpenStreetMap contributors, ODbL 1.0. Credited on the map and in the list; each point links its OSM object. Never queried from the browser. |
