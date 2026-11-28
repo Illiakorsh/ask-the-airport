@@ -50,8 +50,15 @@ export interface PoiFile {
   source: string;
   licence: string;
   centre: { lat: number; lon: number };
+  /** Simulated "you are here": inside the largest terminal, else the median of the points; null when neither exists. */
+  sim?: { lat: number; lon: number; basis: "terminal" | "points" | "hand" } | null;
   counts: Record<PoiCategory, number>;
   pois: Poi[];
+  /** aeroway=terminal outlines, with label points where OSM has a name. */
+  terminals?: GeoJSON.FeatureCollection;
+  terminalLabels?: GeoJSON.FeatureCollection;
+  /** indoor=corridor/room/area outlines, drawn faintly at high zoom. */
+  indoor?: GeoJSON.FeatureCollection;
 }
 
 /** Gate refs are compared loosely: "C 35", "c35" and "C35" are the same gate. */

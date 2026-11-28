@@ -48,12 +48,12 @@
     "notSupported": "Dieser Abflughafen ist nicht in unserer Liste der europäischen Flughäfen mit Linienflügen.",
     "required": "Bitte füllen Sie dieses Feld aus",
     "cancelReading": "Abbrechen",
-    "findAirport": "Finde deinen Flughafen",
+    "findAirport": "Ihren Flughafen finden",
     "findPlaceholder": "Stadt, Flughafenname oder Code",
     "suggested": "Vorgeschlagen",
     "noAirportMatch": "Kein Flughafen gefunden. Versuche den Stadtnamen oder den dreistelligen Code.",
-    "airportListFailed": "Die Flughafenliste konnte nicht geladen werden. Prüfe deine Verbindung und versuche es erneut.",
-    "fromTicket": "Abflughafen von deinem Ticket: {airport}. {tier}."
+    "airportListFailed": "Die Flughafenliste konnte nicht geladen werden. Bitte prüfen Sie Ihre Verbindung und versuchen Sie es erneut.",
+    "fromTicket": "Abflughafen laut Ihrem Ticket: {airport}. {tier}."
   },
   "status": {
     "on_time": "Pünktlich",
@@ -240,7 +240,9 @@
     "f4": "Was ist, wenn mein Flug Verspätung hat?",
     "yourTicket": "Ihr Ticket",
     "basicTitle": "Wir haben noch keine geprüften Fakten über {airport}",
-    "basicBody": "Deshalb beantworten wir keine Fragen zu diesem Flughafen: Eine falsche Antwort könnte dich in die falsche Richtung schicken. Dein Plan, Flugstatus und deine Rechte funktionieren trotzdem. Das Flughafenpersonal kann helfen, und wir können dir helfen, sie zu fragen."
+    "basicBody": "Deshalb beantworten wir keine Fragen zu diesem Flughafen: Eine falsche Antwort könnte Sie in die falsche Richtung schicken. Ihr Plan, der Flugstatus und Ihre Rechte funktionieren trotzdem. Das Flughafenpersonal kann helfen, und wir helfen Ihnen, es zu fragen.",
+    "basicFlightLead": "Fragen Sie zu Ihrem Flug: Zeiten, Gate, Ihr Plan oder Ihre Rechte.",
+    "basicNoInfo": "Hier können wir nur Fragen zu Ihrem Flug beantworten. Zu {airport} haben wir noch keine geprüften Fakten."
   },
   "staff": {
     "title": "Mit Personal sprechen",
@@ -273,7 +275,7 @@
     "specialChars": "Sonderzeichen",
     "unclear": "Nicht eindeutig genug für eine sichere Übersetzung",
     "unclearHint": "Bitten Sie die Mitarbeiterin oder den Mitarbeiter, darauf zu zeigen oder es Ihnen auf einer Karte zu zeigen.",
-    "langFallback": "Wir haben noch keine Übersetzung für {lang}, daher sind deine Sätze auf Englisch. Viele Flughafenmitarbeiter sprechen Englisch."
+    "langFallback": "Für {lang} haben wir noch keine Übersetzung, daher sind Ihre Sätze auf Englisch. Viele Flughafenmitarbeiter sprechen Englisch."
   },
   "demo": {
     "title": "Demo-Steuerung",
@@ -413,11 +415,11 @@
     "places": "{n} Orte",
     "nearestFirst": "Nächste zuerst",
     "simulated": "Simulierte Position",
-    "youAreHere": "Du bist hier",
+    "youAreHere": "Sie sind hier",
     "simDemo": "Demo: simulierte Position am Terminal. Gehzeiten werden von dort berechnet.",
     "simNoGps": "Simulierte Position am Terminal. Gehzeiten werden von dort berechnet.",
-    "away": "Du bist {km} km vom Flughafen entfernt. Simulierte Position am Terminal.",
-    "fromYou": "Gehzeiten von deiner Position.",
+    "away": "Sie sind {km} km vom Flughafen entfernt. Simulierte Position im Terminal.",
+    "fromYou": "Gehzeiten ab Ihrer Position.",
     "useLocation": "Meinen Standort verwenden",
     "recenter": "Zurück zu meiner Position",
     "walk": "{min} Min.",
@@ -428,36 +430,37 @@
     "noPoints": "OpenStreetMap hat noch keine kartierten Orte für diesen Flughafen. Die Karte selbst funktioniert weiterhin.",
     "noMatch": "Keine Orte passen zu „{q}“.",
     "sheetExpand": "Mehr von der Liste anzeigen",
-    "sheetCollapse": "Mehr von der Karte anzeigen"
+    "sheetCollapse": "Mehr von der Karte anzeigen",
+    "noSim": "Für diesen Flughafen ist noch kein Terminal kartiert. Deshalb können wir weder Ihren Standort noch Gehzeiten zeigen."
   },
   "tier": {
     "full": "Vollständiger Leitfaden",
     "basic": "Basis-Leitfaden",
-    "fullHint": "Plan, Flugstatus, deine Rechte, Reisezeit, Karte, mit dem Personal sprechen und geprüfte Fakten von den Seiten des Flughafens.",
-    "basicHint": "Plan, Flugstatus, deine Rechte, Reisezeit, Karte und mit dem Personal sprechen. Wir haben noch keine geprüften Fakten über diesen Flughafen."
+    "fullHint": "Plan, Flugstatus, Ihre Rechte, Anreisezeit, Karte, Gespräch mit dem Personal und geprüfte Fakten von den Seiten des Flughafens.",
+    "basicHint": "Plan, Flugstatus, Ihre Rechte, Anreisezeit, Karte und Gespräch mit dem Personal. Über diesen Flughafen haben wir noch keine geprüften Fakten."
   },
   "board": {
     "title": "Abflugtafel",
-    "lead": "Die Bildschirme im Terminal zeigen dein Gate und den aktuellen Status. Sag uns, was auf deinem steht.",
+    "lead": "Die Bildschirme im Terminal zeigen Ihr Gate und den aktuellen Status. Sagen Sie uns, was dort steht.",
     "see": "Ich sehe mein Gate",
     "scan": "Abflugtafel scannen",
-    "privacy": "Das Foto wird auf deinem Handy gelesen und nie hochgeladen.",
-    "loadingEngine": "Textleser wird auf deinem Handy vorbereitet (nur beim ersten Mal)…",
+    "privacy": "Das Foto wird auf Ihrem Handy gelesen und nie hochgeladen.",
+    "loadingEngine": "Texterkennung wird auf Ihrem Handy vorbereitet (nur beim ersten Mal)…",
     "reading": "Foto wird gelesen… {pct}%",
     "cancel": "Abbrechen",
     "found": "{flight} gefunden. Bitte prüfen und bei Bedarf korrigieren:",
-    "fromPhoto": "Aus deinem Foto gelesen",
-    "typed": "Von dir eingegeben",
+    "fromPhoto": "Aus Ihrem Foto gelesen",
+    "typed": "Von Ihnen eingegeben",
     "matched": "Gelesene Zeile",
-    "notFound": "Wir konnten {flight} auf diesem Foto nicht finden. Tippe ein, was auf dem Bildschirm steht, oder mach ein schärferes Foto deiner Zeile.",
+    "notFound": "Wir konnten {flight} auf diesem Foto nicht finden. Tippen Sie ein, was auf dem Bildschirm steht, oder machen Sie ein schärferes Foto Ihrer Zeile.",
     "failed": "Das Foto konnte auf diesem Handy nicht gelesen werden. Tippe ein, was auf dem Bildschirm steht.",
     "status": "Status",
     "newTime": "Neue Abflugzeit",
     "confirm": "Speichern",
     "retake": "Anderes Foto versuchen",
-    "usingPhoto": "Anzeige, was wir aus deinem Foto gelesen haben ({time}).",
-    "usingTyped": "Anzeige, was du eingegeben hast ({time}).",
-    "note": "Es ersetzt den Flugstatus, bis du es entfernst.",
+    "usingPhoto": "Angezeigt wird, was wir aus Ihrem Foto gelesen haben ({time}).",
+    "usingTyped": "Angezeigt wird, was Sie eingegeben haben ({time}).",
+    "note": "Das ersetzt den Flugstatus, bis Sie es entfernen.",
     "edit": "Ändern",
     "clear": "Entfernen und Flugstatus verwenden"
   }

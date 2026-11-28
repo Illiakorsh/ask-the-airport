@@ -240,7 +240,9 @@
     "f4": "What if my flight is delayed?",
     "yourTicket": "Your ticket",
     "basicTitle": "We have no checked facts about {airport} yet",
-    "basicBody": "So we don't answer questions about this airport: a wrong answer could send you the wrong way. Your plan, flight status and rights still work. Airport staff can help, and we can help you ask them."
+    "basicBody": "So we don't answer questions about this airport: a wrong answer could send you the wrong way. Your plan, flight status and rights still work. Airport staff can help, and we can help you ask them.",
+    "basicFlightLead": "Ask about your flight: times, gate, your plan or your rights.",
+    "basicNoInfo": "We can only answer questions about your flight here. We have no checked facts about {airport} yet."
   },
   "staff": {
     "title": "Talk to staff",
@@ -428,7 +430,8 @@
     "noPoints": "OpenStreetMap has no mapped places for this airport yet. The map itself still works.",
     "noMatch": "No places match “{q}”.",
     "sheetExpand": "Show more of the list",
-    "sheetCollapse": "Show more of the map"
+    "sheetCollapse": "Show more of the map",
+    "noSim": "This airport has no mapped terminal yet, so we can't show where you are or walking times."
   },
   "tier": {
     "full": "Full guide",

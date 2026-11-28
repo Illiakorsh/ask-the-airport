@@ -18,7 +18,7 @@ import type { Locale } from "@/lib/types";
 type Dict = { [k: string]: string | Dict };
 const DICTS: Record<Locale, Dict> = { en, sk, uk, de, fr, es, zh, it, pl, pt, cs, hu, tr } as Record<Locale, Dict>;
 
-export const LOCALES: { code: Locale; label: string; speechTag: string }[] = [
+const ALL_LOCALES: { code: Locale; label: string; speechTag: string }[] = [
   { code: "en", label: "English", speechTag: "en-GB" },
   { code: "sk", label: "Slovenčina", speechTag: "sk-SK" },
   { code: "uk", label: "Українська", speechTag: "uk-UA" },
@@ -33,6 +33,16 @@ export const LOCALES: { code: Locale; label: string; speechTag: string }[] = [
   { code: "hu", label: "Magyar", speechTag: "hu-HU" },
   { code: "tr", label: "Türkçe", speechTag: "tr-TR" },
 ];
+
+/**
+ * Languages offered in the switcher. By default the four the demo and the team have checked by hand;
+ * the other nine translations stay in the code and come back with NEXT_PUBLIC_ALL_LOCALES=1 at build
+ * time. All dictionaries stay loaded either way: Talk to staff uses them for the staff side
+ * (ready-made phrases in Czech, Polish and so on at basic-guide airports).
+ */
+const CORE: Locale[] = ["en", "sk", "uk", "de"];
+export const LOCALES = process.env.NEXT_PUBLIC_ALL_LOCALES === "1" ? ALL_LOCALES : ALL_LOCALES.filter((l) => CORE.includes(l.code));
+export const isOfferedLocale = (x: unknown): x is Locale => LOCALES.some((l) => l.code === x);
 
 function lookup(d: Dict, key: string): string | undefined {
   let cur: string | Dict | undefined = d;

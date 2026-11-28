@@ -34,6 +34,11 @@ export interface AirportProfile {
   localLanguage: { code: Locale; speechTag: string; name: string; missing?: string };
   lat: number;
   lon: number;
+  /**
+   * Simulated "you are here" for the map, set by hand in the public departures area of the main
+   * terminal (checked on the map). Basic-guide airports compute one from OpenStreetMap instead.
+   */
+  simPoint?: { lat: number; lon: number };
   /** Official departures board, shown when we have no live status. */
   departuresUrl: string | null;
   website: string | null;
@@ -67,6 +72,8 @@ export const AIRPORT_PROFILES: Record<FullAirportCode, AirportProfile> = {
     // Routing target: departures road (Abflugstraße), not the airfield centre.
     lat: 48.1205,
     lon: 16.5615,
+    // Inside "Terminal 3 (check-in)" (OSM aeroway=terminal), the public departures hall.
+    simPoint: { lat: 48.119553, lon: 16.563254 },
     departuresUrl: "https://www.viennaairport.com/en/passengers/arrival__departure/departures",
     website: "https://www.viennaairport.com",
     minutes: {
@@ -99,6 +106,8 @@ export const AIRPORT_PROFILES: Record<FullAirportCode, AirportProfile> = {
     // Routing target: terminal access road (Bielych albatrosov), not the runway.
     lat: 48.6682,
     lon: 21.234,
+    // Inside the passenger terminal (OSM aeroway=terminal), on the landside entrance side by the "Letisko" bus stop.
+    simPoint: { lat: 48.672751, lon: 21.237058 },
     departuresUrl: "https://www.airportkosice.sk",
     website: "https://www.airportkosice.sk",
     minutes: {

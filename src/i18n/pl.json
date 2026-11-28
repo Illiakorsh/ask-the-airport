@@ -240,7 +240,9 @@
     "f4": "Co, jeśli mój lot jest opóźniony?",
     "yourTicket": "Bilet",
     "basicTitle": "Nie mamy jeszcze sprawdzonych informacji o lotnisku {airport}",
-    "basicBody": "Dlatego nie odpowiadamy na pytania o to lotnisko: błędna odpowiedź mogłaby skierować Cię w złą stronę. Twój plan, status lotu i prawa nadal działają. Personel lotniska może pomóc, a my możemy pomóc Ci ich zapytać."
+    "basicBody": "Dlatego nie odpowiadamy na pytania o to lotnisko: błędna odpowiedź mogłaby skierować Cię w złą stronę. Twój plan, status lotu i prawa nadal działają. Personel lotniska może pomóc, a my możemy pomóc Ci ich zapytać.",
+    "basicFlightLead": "Zapytaj o swój lot: godziny, bramkę, plan lub swoje prawa.",
+    "basicNoInfo": "Tutaj możemy odpowiadać tylko na pytania o Twój lot. Nie mamy jeszcze sprawdzonych informacji o {airport}."
   },
   "staff": {
     "title": "Rozmowa z obsługą",
@@ -425,7 +427,8 @@
     "noPoints": "OpenStreetMap nie ma jeszcze zmapowanych miejsc dla tego lotniska. Sama mapa nadal działa.",
     "noMatch": "Brak miejsc pasujących do „{q}”.",
     "sheetExpand": "Pokaż więcej listy",
-    "sheetCollapse": "Pokaż więcej mapy"
+    "sheetCollapse": "Pokaż więcej mapy",
+    "noSim": "To lotnisko nie ma jeszcze mapy terminala, więc nie możemy pokazać, gdzie jesteś, ani czasów dojścia."
   },
   "tier": {
     "full": "Pełny przewodnik",

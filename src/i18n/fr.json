@@ -240,7 +240,9 @@
     "f4": "Que faire si mon vol est retardé ?",
     "yourTicket": "Votre billet",
     "basicTitle": "Nous n'avons pas encore d'infos vérifiées sur {airport}",
-    "basicBody": "Nous ne répondons donc pas aux questions sur cet aéroport : une mauvaise réponse pourrait vous envoyer dans la mauvaise direction. Votre plan, l'état du vol et vos droits fonctionnent toujours. Le personnel de l'aéroport peut vous aider, et nous pouvons vous aider à leur poser la question."
+    "basicBody": "Nous ne répondons donc pas aux questions sur cet aéroport : une mauvaise réponse pourrait vous envoyer dans la mauvaise direction. Votre plan, l'état du vol et vos droits fonctionnent toujours. Le personnel de l'aéroport peut vous aider, et nous pouvons vous aider à leur poser la question.",
+    "basicFlightLead": "Posez vos questions sur votre vol : horaires, porte, votre plan ou vos droits.",
+    "basicNoInfo": "Ici, nous ne pouvons répondre qu'aux questions sur votre vol. Nous n'avons pas encore d'informations vérifiées sur {airport}."
   },
   "staff": {
     "title": "Parler au personnel",
@@ -425,7 +427,8 @@
     "noPoints": "OpenStreetMap n'a pas encore de lieux cartographiés pour cet aéroport. La carte elle-même fonctionne toujours.",
     "noMatch": "Aucun lieu ne correspond à « {q} ».",
     "sheetExpand": "Afficher plus de la liste",
-    "sheetCollapse": "Afficher plus de la carte"
+    "sheetCollapse": "Afficher plus de la carte",
+    "noSim": "Cet aéroport n'a pas encore de terminal cartographié, donc nous ne pouvons pas vous montrer où vous êtes ni les temps de marche."
   },
   "tier": {
     "full": "Guide complet",

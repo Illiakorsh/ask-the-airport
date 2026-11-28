@@ -1,5 +1,5 @@
 import { AIRPORT_PROFILES, isFullAirport } from "@/lib/airports";
-import { isAirportCode } from "@/lib/airport-index";
+import { getProfile, isAirportCode } from "@/lib/airport-index";
 import { chatJSON, llmConfigured } from "@/lib/llm";
 import { embedQuestion, retrieve, retrieveKeyword, type Hit } from "@/lib/retrieval";
 import { mapCategory, mapCategoryScores } from "@/lib/map-category";
@@ -36,10 +36,16 @@ export async function POST(req: Request) {
   const locale: Locale = body.locale && body.locale in LANG ? body.locale : "en";
   if (!isAirportCode(body.airport) || !question) return Response.json({ error: "bad_request" }, { status: 400 });
   const json = (o: object) => Response.json({ ...o, map });
-  // Basic-tier airports: we hold no verified facts, so airport questions are never answered.
+  // Basic-guide airports: we hold no verified airport facts, so airport questions are never answered.
+  // Questions about the passenger's own flight (time, gate, plan, rights) are, from the flight facts only.
   if (!isFullAirport(body.airport)) {
-    const map = { category: null, gate: null };
-    return Response.json({ status: "no_info", tier: "basic", answer: null, citations: [], map });
+    const noMap = { category: null, gate: null };
+    const flightFacts = isFlightContext(body.flight) ? buildFlightFacts(body.flight) : [];
+    const none = () => Response.json({ status: "no_info", tier: "basic", answer: null, citations: [], map: noMap });
+    if (!flightFacts.length || !llmConfigured()) return none();
+    const name = getProfile(body.airport)?.name ?? body.airport;
+    const r = await answerFrom(flightFacts, question, locale, name, true).catch(() => null);
+    return r ? Response.json({ ...r, tier: "basic", map: noMap }) : none();
   }
   const airport = body.airport;
 
@@ -72,27 +78,39 @@ export async function POST(req: Request) {
 
   // 2. Answer only from the given facts and cite their ids.
   const all: AnswerFact[] = [...flightFacts, ...hits.map((h) => publicFact(h.fact))];
+  try {
+    return json(await answerFrom(all, question, locale, AIRPORT_PROFILES[airport].name, false));
+  } catch {
+    if (!hits.length) return json({ status: "error", answer: null, citations: [] });
+    return json({ status: "offline", answer: null, citations: hits.slice(0, 3).map((h) => publicFact(h.fact)) });
+  }
+}
+
+/**
+ * Answers only from the given facts and keeps only citations the model actually used. With
+ * `flightOnly` (basic-guide airports) there are no airport facts at all, and anything about the
+ * airport itself must come back as unanswerable.
+ */
+async function answerFrom(all: AnswerFact[], question: string, locale: Locale, airportName: string, flightOnly: boolean) {
   const factsBlock = all.map((f) => `[${f.id}] ${f.text}`).join("\n");
-  const system = `You answer questions from a first-time air passenger about ${AIRPORT_PROFILES[airport].name}.
+  const system = `You answer questions from a first-time air passenger about ${flightOnly ? `their flight from ${airportName}` : airportName}.
 Use ONLY the facts below. Never use general knowledge, never guess, never add details that the facts do not state.
-Facts whose id starts with "flight-" describe the passenger's own flight right now; "law-" facts summarise EU passenger rights. Say "may be entitled" for rights. If you use a fact marked ESTIMATE, the answer itself must say the time is an estimate (e.g. "about 17:50, this is an estimate"). Mention a gate change if the facts state one.
+Facts whose id starts with "flight-" describe the passenger's own flight right now; "law-" facts summarise EU passenger rights. Say "may be entitled" for rights. If you use a fact marked ESTIMATE, the answer itself must say the time is an estimate (e.g. "about 17:50, this is an estimate"). Mention a gate change if the facts state one.${
+    flightOnly
+      ? `\nThere are NO facts about the airport itself (places, services, shops, rules, where things are). If the question is about the airport rather than this flight, its times, gate, plan or rights, set "answerable" to false.`
+      : ""
+  }
 If the facts do not answer the question, set "answerable" to false.
 Write the answer in ${LANG[locale]}, in plain simple words, at most 3 short sentences, no jargon.
 Return ONLY JSON: {"answerable": boolean, "answer": string, "cited_ids": [fact ids you used]}
 
 FACTS:
 ${factsBlock}`;
-  try {
-    const r = await chatJSON([{ role: "system", content: system }, { role: "user", content: question }], isAnswer, { effort: "low" });
-    const valid = new Set(all.map((f) => f.id));
-    const cited = r.cited_ids.filter((id) => valid.has(id));
-    if (!r.answerable || !cited.length || !r.answer.trim()) return json({ status: "no_info", answer: null, citations: [] });
-    const citations = all.filter((f) => cited.includes(f.id));
-    return json({ status: "answer", answer: r.answer.trim(), citations });
-  } catch {
-    if (!hits.length) return json({ status: "error", answer: null, citations: [] });
-    return json({ status: "offline", answer: null, citations: hits.slice(0, 3).map((h) => publicFact(h.fact)) });
-  }
+  const r = await chatJSON([{ role: "system", content: system }, { role: "user", content: question }], isAnswer, { effort: "low" });
+  const valid = new Set(all.map((f) => f.id));
+  const cited = r.cited_ids.filter((id) => valid.has(id));
+  if (!r.answerable || !cited.length || !r.answer.trim()) return { status: "no_info" as const, answer: null, citations: [] };
+  return { status: "answer" as const, answer: r.answer.trim(), citations: all.filter((f) => cited.includes(f.id)) };
 }
 
 /** A gate reference written in the question, e.g. "gate C35" / "Gate B 32" / "brána 4". */

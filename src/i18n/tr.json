@@ -240,7 +240,9 @@
     "f4": "Uçuşum rötar yaparsa ne olur?",
     "yourTicket": "Biletiniz",
     "basicTitle": "{airport} hakkında henüz doğrulanmış bilgimiz yok",
-    "basicBody": "Bu yüzden bu havalimanı hakkında soruları yanıtlamıyoruz: yanlış bir yanıt sizi yanlış yöne gönderebilir. Planınız, uçuş durumunuz ve haklarınız hâlâ çalışıyor. Havalimanı görevlileri yardımcı olabilir ve onlara sormanızda size yardımcı olabiliriz."
+    "basicBody": "Bu yüzden bu havalimanı hakkında soruları yanıtlamıyoruz: yanlış bir yanıt sizi yanlış yöne gönderebilir. Planınız, uçuş durumunuz ve haklarınız hâlâ çalışıyor. Havalimanı görevlileri yardımcı olabilir ve onlara sormanızda size yardımcı olabiliriz.",
+    "basicFlightLead": "Uçuşunuzla ilgili sorun: saatler, kapı, planınız veya haklarınız.",
+    "basicNoInfo": "Burada yalnızca uçuşunuzla ilgili soruları yanıtlayabiliriz. {airport} hakkında henüz doğrulanmış bilgimiz yok."
   },
   "staff": {
     "title": "Görevliyle konuş",
@@ -425,7 +427,8 @@
     "noPoints": "OpenStreetMap'te bu havalimanı için henüz haritalanmış yer yok. Harita hâlâ çalışıyor.",
     "noMatch": "“{q}” ile eşleşen yer yok.",
     "sheetExpand": "Listenin daha fazlasını göster",
-    "sheetCollapse": "Haritanın daha fazlasını göster"
+    "sheetCollapse": "Haritanın daha fazlasını göster",
+    "noSim": "Bu havalimanının henüz haritalanmış terminali yok, bu yüzden nerede olduğunuzu veya yürüme sürelerini gösteremiyoruz."
   },
   "tier": {
     "full": "Tam rehber",

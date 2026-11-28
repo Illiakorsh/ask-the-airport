@@ -240,7 +240,9 @@
     "f4": "Mi a teendő, ha a járatom késik?",
     "yourTicket": "Az Ön jegye",
     "basicTitle": "Erről a repülőtérről ({airport}) még nincsenek ellenőrzött tényeink",
-    "basicBody": "Ezért nem válaszolunk kérdésekre erről a repülőtérről: egy rossz válasz rossz irányba küldhet. A terved, a járat állapota és a jogaid továbbra is működnek. A repülőtér személyzete segíthet, és mi segíthetünk megkérdezni őket."
+    "basicBody": "Ezért nem válaszolunk kérdésekre erről a repülőtérről: egy rossz válasz rossz irányba küldhet. A terved, a járat állapota és a jogaid továbbra is működnek. A repülőtér személyzete segíthet, és mi segíthetünk megkérdezni őket.",
+    "basicFlightLead": "Kérdezz a járatodról: időpontok, kapu, a terveid vagy a jogaid.",
+    "basicNoInfo": "Itt csak a járatoddal kapcsolatos kérdésekre tudunk válaszolni. Még nincs ellenőrzött információnk a(z) {airport} repülőtérről."
   },
   "staff": {
     "title": "Beszéljen a személyzettel",
@@ -425,7 +427,8 @@
     "noPoints": "Az OpenStreetMap-en még nincsenek feltérképezett helyek ehhez a repülőtérhez. Maga a térkép továbbra is működik.",
     "noMatch": "Nincs találat erre: „{q}”.",
     "sheetExpand": "Több a listából",
-    "sheetCollapse": "Több a térképből"
+    "sheetCollapse": "Több a térképből",
+    "noSim": "Ennek a repülőtérnek még nincs feltérképezett terminálja, ezért nem tudjuk megmutatni, hol vagy, és mennyi a gyaloglási idő."
   },
   "tier": {
     "full": "Teljes útmutató",

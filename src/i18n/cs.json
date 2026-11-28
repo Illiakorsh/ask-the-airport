@@ -240,7 +240,9 @@
     "f4": "Co když bude můj let zpožděný?",
     "yourTicket": "Vaše letenka",
     "basicTitle": "O letišti {airport} zatím nemáme ověřená fakta",
-    "basicBody": "Proto na otázky o tomto letišti neodpovídáme: špatná odpověď by vás mohla poslat špatným směrem. Váš plán, stav letu a práva stále fungují. Personál letiště vám může pomoci a my vám můžeme pomoci se zeptat."
+    "basicBody": "Proto na otázky o tomto letišti neodpovídáme: špatná odpověď by vás mohla poslat špatným směrem. Váš plán, stav letu a práva stále fungují. Personál letiště vám může pomoci a my vám můžeme pomoci se zeptat.",
+    "basicFlightLead": "Zeptejte se na svůj let: časy, bránu, svůj plán nebo svá práva.",
+    "basicNoInfo": "Zde můžeme odpovídat pouze na otázky o vašem letu. O letišti {airport} zatím nemáme ověřené informace."
   },
   "staff": {
     "title": "Mluvit s personálem",
@@ -425,7 +427,8 @@
     "noPoints": "OpenStreetMap zatím nemá zmapovaná místa pro toto letiště. Mapa samotná stále funguje.",
     "noMatch": "Žádná místa neodpovídají „{q}“.",
     "sheetExpand": "Zobrazit více seznamu",
-    "sheetCollapse": "Zobrazit více mapy"
+    "sheetCollapse": "Zobrazit více mapy",
+    "noSim": "Toto letiště zatím nemá zmapovaný terminál, takže nemůžeme ukázat, kde jste, ani dobu chůze."
   },
   "tier": {
     "full": "Úplný průvodce",

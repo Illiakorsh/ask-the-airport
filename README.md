@@ -29,7 +29,8 @@ Someone who has never been in an airport does not know what happens in which ord
 | 7 | Crowding estimate | not built: it needs a full departures board, which would spend the live-status quota (see below) |
 | 8 | Airport map: full-height MapLibre map, flat by default (3D optional), OpenStreetMap points as category icons with clustering and labels at high zoom, a list sheet sorted by walking time from the passenger, search by name, floor selector where floors are tagged, blue dot from the device location or a labelled simulated position at the terminal, the passenger's gate highlighted, assistance mode ringing wheelchair-tagged points; "Show on map" from Ask | done |
 | 9 | Find your airport: any European airport with scheduled service (OurAirports). **Full guide** for Vienna and Košice; **Basic guide** elsewhere (see below) | done |
-| – | Language switcher: 13 languages (UI strings in `src/i18n/*.json`, answers generated in the selected language, source snippets kept in their original language) | done |
+| 10 | Departure screen: "I can see my gate" (type gate, status, new time) and "Scan the departure screen" (on-device OCR of a photo, row matched to the flight number, pre-filled for confirmation, labelled "Read from your photo"); shown instead of the flight status until removed | done |
+| – | Language switcher: English, Slovak, Ukrainian and German (UI strings in `src/i18n/*.json`, answers generated in the selected language, source snippets kept in their original language). Nine more translations (French, Spanish, Chinese, Italian, Polish, Portuguese, Czech, Hungarian, Turkish) are kept and switched on with `NEXT_PUBLIC_ALL_LOCALES=1` at build time; they are always used for the staff side of Talk to staff | done |
 
 ## Design
 
@@ -85,17 +86,22 @@ We checked the airports' own boards first. Vienna has a JSON departures feed, bu
 The start screen searches European airports with scheduled passenger service and an IATA code (527 airports, `data/airports/europe.json`, built by `node scripts/fetch-airports.mjs` from OurAirports). An uploaded ticket selects its departure airport automatically and says which guide applies.
 
 - **Full guide (VIE, KSC):** everything above, including hand-collected, cited airport facts in Ask, the timeline and the disruption screen.
-- **Basic guide (all other airports):** ticket to timeline (with the app's generic step estimates, labelled as estimates), flight status, disruption and passenger rights, travel time to the airport, the map, and Talk to staff in the country's main language. **Ask never answers airport-specific questions here**: the tab says we have no checked facts for the airport yet and offers Talk to staff; `/api/ask` refuses on the server too.
+- **Basic guide (all other airports):** ticket to timeline (with the app's generic step estimates, labelled as estimates), flight status, disruption and passenger rights, travel time to the airport, the map, and Talk to staff in the country's main language. **Ask never answers airport-specific questions here.** It answers only questions about the passenger's own flight (status, times, gate, the plan, EU rights) from the flight facts, says we have no checked facts for the airport, and offers Talk to staff; `/api/ask` enforces this on the server (`scripts/basic-ask-check.mjs`).
 - **Staff language** comes from a country table (`src/lib/countries.ts`). Where the app has no translation for that language (e.g. Dutch, Greek, Croatian), Talk to staff uses English and says so.
 - **Time zone** per airport comes from the same table, with the Canary Islands, Madeira and the Azores handled separately.
 
+### Departure screen
+
+Next to the flight status, the passenger can report what the terminal's departure screen says. **I can see my gate** takes gate, status and a new time. **Scan the departure screen** takes or picks a photo and reads it **on the phone** with Tesseract.js: the library, its WebAssembly core and the English model load only when a scan starts, from our own origin (`scripts/copy-ocr-assets.mjs`, about 7 MB the first time), and the photo is never uploaded. The image is converted to greyscale with stretched contrast (light-on-dark boards are inverted), read as a block of rows, and read again as sparse text if the flight is not found. `src/lib/board-parse.ts` finds the row with the passenger's flight number despite typical OCR confusions (O/0, I/1, S/5, B/8, a space inside the number) and takes gate, status words in the main European languages, and a second time as the new departure time. The result is pre-filled for the passenger to confirm or correct, labelled "Read from your photo"; if the flight is not on the photo, the app says so and opens the manual form. A saved entry replaces the flight status (its source tag says "Read from your photo" or "Entered by you") until the passenger removes it, and is cleared with the trip. A gate without any source reads "check airport screens".
+
 ### Airport map
 
-- **Points** come from OpenStreetMap. For Vienna and Košice they are collected at build time by `node scripts/fetch-poi.mjs` (Overpass API) into `data/airports/<code>/poi.json` with the retrieval date. For basic-guide airports, `/api/poi` asks Overpass on the first request and the checked result is cached at the CDN (fresh 1 day, then served stale up to a week while it refreshes) and in server memory, shared by all passengers; failures are never cached. The browser never queries Overpass. While points load the sheet shows a loading state; if Overpass fails or has nothing, the app says so and keeps the base map. Points per category: Vienna 266 (food 47, shops 38, toilets 27, medical 9, cash 16, information 10, gates 102, transport 17), Košice 25 (information 0, so that filter says "Nothing mapped here; ask staff").
+- **Map data** comes from OpenStreetMap: points by category, terminal outlines (`aeroway=terminal`, with names) and indoor outlines (`indoor=corridor/room/area`). `node scripts/fetch-poi.mjs` prefetches it at build time for Vienna and Košice (`data/airports/<code>/poi.json`, in the app bundle) and for the 20 busiest European airports (`data/airports/poi/<code>.json`, served by `/api/poi` from disk): LHR, IST, CDG, AMS, MAD, FRA, BCN, FCO, LGW, MUC, SAW, AYT, LIS, ORY, PMI, DUB, ATH, CPH, ZRH, MAN. So the demo never waits on Overpass. For any other airport `/api/poi` asks Overpass on the first request and the checked result is cached at the CDN (fresh 1 day, then served stale up to a week while it refreshes) and in server memory, shared by all passengers; failures are never cached. The browser never queries Overpass. While points load the sheet shows a loading state; if Overpass fails or has nothing, the app says so and keeps the base map. Points per category: Vienna 249 (food 44, shops 36, toilets 27, medical 2, cash 13, information 10, gates 102, transport 15; 14 terminal outlines, 41 indoor), Košice 24 (information 0, so that filter says "Nothing mapped here; ask staff"; 1 terminal).
+- **Buildings:** footprints are always drawn, flat or tilted, with a fill set apart from the ground and an outline, in both themes; terminals get a stronger fill, a dark outline and their OSM name. Indoor corridors and rooms appear faintly from zoom 17. The 3D toggle only adds height.
 - **Every point card** shows name, category, floor, opening hours and wheelchair tag as mapped (or "Not mapped"), with a source chip linking the OSM object. The map says it is community-mapped and may be incomplete.
 - **Floors:** Vienna has a floor selector (levels with at least 3 tagged points); Košice has only one tagged level, so no selector.
 - **Show on map:** `/api/ask` compares the question's `bge-m3` embedding with short multilingual descriptions of each category (`src/lib/map-category.ts`, threshold set with `scripts/map-category-check.mjs`: 39 of 40 labelled questions; the miss gives no link rather than a wrong one). This only chooses a link; it never produces an answer. A gate number in the question ("gate C35") selects that gate.
-- **Position:** the blue dot with its accuracy ring appears only when location permission is already granted or the passenger taps "Use my location"; the position stays in memory. Outside the airport area (more than 2.5 km from the terminal), and always in demo mode, the marker is a labelled "simulated position" at the terminal centre, with a note of the real distance. Walking times are straight-line distance × 1.3 at 80 m per minute, shown with "≈".
+- **Position:** the blue dot with its accuracy ring appears only when location permission is already granted or the passenger taps "Use my location"; the position stays in memory. Outside the airport area (more than 2.5 km from the terminal), and always in demo mode, the marker is a labelled "simulated position" with a note of the real distance. The simulated position is inside the main terminal's public area: set by hand for Vienna (Terminal 3 check-in hall) and Košice (landside entrance), checked on the map; for other airports a point guaranteed to lie inside the largest terminal polygon (an interior point, not the centroid, which can fall outside an L-shaped building), else the median of the mapped points, else no marker and no walking times. The map opens on that point. Walking times are straight-line distance × 1.3 at 80 m per minute, shown with "≈".
 - **Tiles:** OpenFreeMap public instance, no key; MapLibre GL is loaded only when the Map tab opens. Its worker file is copied to `public/maplibre/` before `dev` and `build` (`scripts/copy-map-worker.mjs`).
 
 ### Privacy
@@ -139,6 +145,20 @@ Model choice: `node --env-file=.env.local scripts/translate-bench.mjs` (deepseek
 ```bash
 node scripts/translate-check.mjs https://ask-the-airport.vercel.app   # or http://localhost:3000
 ```
+
+### Basic-guide airports: flight questions only
+
+`node scripts/basic-ask-check.mjs http://localhost:3000` sends seven questions for a Prague flight: 3 of 3 flight questions (gate, delay, boarding time) were answered citing only `flight-` facts, 4 of 4 airport questions (pharmacy, SIM card, wifi, smoking area) were refused.
+
+### Departure-screen scan
+
+A rendered departure board photographed at an angle (rotated, perspective, slight blur, JPEG, light text on dark): the row `21:10 XY 123 LONDON LUTON B12 DELAYED 21:55` was found in about 2 s in headless Chrome and gate B12, Delayed, 21:55 were pre-filled; a photo without the flight showed "couldn't find" and the manual form. No request during the scan carried the photo (all requests were GETs to our own origin). Parser unit cases: 7 of 7, including `0S712`, `XYl23` and `OS 0712`. Real photos in a terminal (glare, moiré, other fonts) have not been tested yet.
+
+### Design checks
+
+- Contrast: `node scripts/contrast-check.mjs`, 24 colour pairs × 2 themes, all WCAG AA.
+- Overflow: boarding pass and folded stub in all 13 locales at 360 and 390 px, in each state (on time, delayed +50, gate changed, cancelled): no overflow, clipping or overlap.
+- `docs/DEMO.md` walked through end to end in English, Ukrainian and German at 360 and 390 px (headless Chrome), all steps passing.
 
 ### User test (to be filled in)
 

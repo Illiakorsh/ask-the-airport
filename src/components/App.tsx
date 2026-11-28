@@ -6,7 +6,7 @@ import { FULL_REFS, isFullAirport, profileFor, type AirportRef } from "@/lib/air
 import { useFlightStatus, useNow, useStored } from "@/lib/hooks";
 import { DEFAULT_TRAVEL, type TravelState } from "@/lib/travel";
 import { formatClock } from "@/lib/time";
-import { I18nProvider, LOCALES, useI18n } from "@/i18n";
+import { I18nProvider, LOCALES, isOfferedLocale, useI18n } from "@/i18n";
 import { Home } from "./Home";
 import { Trip } from "./Trip";
 import { DemoPanel } from "./DemoPanel";
@@ -24,7 +24,9 @@ import { MapTab, type MapFocus } from "./MapTab";
 export type Tab = "trip" | "ask" | "map" | "staff";
 
 export default function App() {
-  const [locale, setLocale, ready] = useStored<Locale>("ata.locale", "en");
+  const [storedLocale, setLocale, ready] = useStored<Locale>("ata.locale", "en");
+  // A language saved while it was offered falls back to English once it is switched off.
+  const locale: Locale = isOfferedLocale(storedLocale) ? storedLocale : "en";
   useEffect(() => {
     document.documentElement.lang = locale;
   }, [locale]);

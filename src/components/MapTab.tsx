@@ -126,18 +126,25 @@ export function MapTab({
 
   const data = load.state === "ready" ? load.data : null;
   const all = useMemo(() => data?.pois ?? [], [data]);
-  const cLat = data?.centre.lat ?? airport.lat;
-  const cLon = data?.centre.lon ?? airport.lon;
+  // Simulated "you are here": set by hand for the full-guide airports (public departures area), else a
+  // point inside the largest mapped terminal, else the median of the mapped points; none without either.
+  const sim = airport.simPoint ?? data?.sim ?? null;
+  const cLat = sim?.lat ?? data?.centre.lat ?? airport.lat;
+  const cLon = sim?.lon ?? data?.centre.lon ?? airport.lon;
   const centre = useMemo(() => ({ lat: cLat, lon: cLon }), [cLat, cLon]);
+  const simLat = sim?.lat ?? null;
+  const simLon = sim?.lon ?? null;
 
-  // Marker: the real position inside the airport; otherwise (or in demo mode) a simulated one at the terminal.
+  // Marker: the real position inside the airport; otherwise (or in demo mode) the simulated one.
   const realKm = geo.state === "on" ? haversineKm(geo, centre) : null;
-  const me: Position = useMemo(
+  const me: Position | null = useMemo(
     () =>
       !demo && geo.state === "on" && realKm !== null && realKm <= INSIDE_KM
         ? { lat: geo.lat, lon: geo.lon, accuracy: geo.accuracy, simulated: false }
-        : { lat: centre.lat, lon: centre.lon, accuracy: null, simulated: true },
-    [demo, geo, realKm, centre],
+        : simLat !== null && simLon !== null
+          ? { lat: simLat, lon: simLon, accuracy: null, simulated: true }
+          : null,
+    [demo, geo, realKm, simLat, simLon],
   );
 
   const myGatePoi = useMemo(() => (myGate ? all.find((p) => p.category === "gates" && sameGate(p.ref ?? p.name, myGate)) ?? null : null), [all, myGate]);
@@ -168,7 +175,14 @@ export function MapTab({
     [all, category, level, q],
   );
   // The list: nearest first, by walking distance from the marker.
-  const sorted = useMemo(() => visible.map((p) => ({ p, km: haversineKm(me, p) })).sort((a, b) => a.km - b.km), [visible, me]);
+  // Without any marker there is nothing to measure from: alphabetical, no walking times.
+  const sorted = useMemo(
+    () =>
+      me
+        ? visible.map((p) => ({ p, km: haversineKm(me, p) as number | null })).sort((a, b) => a.km! - b.km!)
+        : visible.map((p) => ({ p, km: null as number | null })).sort((a, b) => (a.p.name ?? "").localeCompare(b.p.name ?? "")),
+    [visible, me],
+  );
   const counts = useMemo(() => {
     const c = Object.fromEntries(POI_CATEGORIES.map((k) => [k, 0])) as Record<PoiCategory, number>;
     for (const p of all) c[p.category]++;
@@ -223,7 +237,7 @@ export function MapTab({
   };
 
   const fmtDist = (km: number) => (km < 1 ? `${Math.max(10, Math.round((km * 1000) / 10) * 10)} m` : `${km.toFixed(1)} km`);
-  const meLabel = me.simulated ? t("map.simulated") : t("map.youAreHere");
+  const meLabel = me?.simulated ? t("map.simulated") : t("map.youAreHere");
   const emptyCategory = !!data && all.length > 0 && visible.length === 0;
   const name = airportName(airport, t);
   const hasGeo = typeof navigator !== "undefined" && "geolocation" in navigator;
@@ -247,6 +261,9 @@ export function MapTab({
           tilted={tilted}
           highlightAccess={highlightAccess}
           myGateId={myGatePoi?.id ?? null}
+          terminals={data?.terminals ?? null}
+          terminalLabels={data?.terminalLabels ?? null}
+          indoor={data?.indoor ?? null}
           me={me}
           meLabel={meLabel}
           bottomInset={sheetH}
@@ -332,9 +349,11 @@ export function MapTab({
               {t("map.useLocation")}
             </button>
           ) : null}
-          <button type="button" onClick={() => setRecenter((n) => n + 1)} aria-label={t("map.recenter")} title={t("map.recenter")} className="flex h-12 w-12 items-center justify-center rounded-full bg-card shadow-paper">
-            <Icon name="you" size={22} className={me.simulated ? "text-ink" : "text-[#1a73e8]"} />
-          </button>
+          {me ? (
+            <button type="button" onClick={() => setRecenter((n) => n + 1)} aria-label={t("map.recenter")} title={t("map.recenter")} className="flex h-12 w-12 items-center justify-center rounded-full bg-card shadow-paper">
+              <Icon name="you" size={22} className={me.simulated ? "text-ink" : "text-[#1a73e8]"} />
+            </button>
+          ) : null}
           <button type="button" onClick={() => setTilted((v) => !v)} aria-pressed={tilted} className="flex h-12 min-w-12 items-center justify-center gap-1 rounded-full bg-card px-3 text-[14px] font-extrabold shadow-paper">
             <Icon name={tilted ? "map" : "cube"} size={20} />
             {tilted ? t("map.flat") : t("map.tilt")}
@@ -367,12 +386,16 @@ export function MapTab({
         </button>
         <div className="flex shrink-0 items-baseline justify-between gap-2 px-4">
           <h2 className="display text-[21px] leading-tight font-extrabold">{data ? t("map.places", { n: visible.length }) : name}</h2>
-          {data && visible.length ? <span className="text-right text-[12px] font-bold text-muted">{t("map.nearestFirst")}</span> : null}
+          {data && visible.length && me ? <span className="text-right text-[12px] font-bold text-muted">{t("map.nearestFirst")}</span> : null}
         </div>
         <p className="flex shrink-0 items-start gap-1.5 px-4 pt-0.5 pb-2 text-[13px] leading-snug text-muted" data-position-note>
-          <Icon name="you" size={15} className={`mt-px shrink-0 ${me.simulated ? "" : "text-[#1a73e8]"}`} />
+          <Icon name="you" size={15} className={`mt-px shrink-0 ${me && !me.simulated ? "text-[#1a73e8]" : ""}`} />
           <span>
-            {me.simulated
+            {!me
+              ? load.state === "ready"
+                ? t("map.noSim")
+                : t("map.fetching")
+              : me.simulated
               ? demo
                 ? t("map.simDemo")
                 : realKm !== null
@@ -486,10 +509,12 @@ export function MapTab({
                               {p.id === myGatePoi?.id ? ` · ${t("map.yourGateShort")}` : ""}
                             </span>
                           </span>
-                          <span className="shrink-0 text-right tabular">
-                            <span className="block text-[15px] font-extrabold">≈ {t("map.walk", { min: walkMin(km) })}</span>
-                            <span className="block text-[12px] text-muted">{fmtDist(km)}</span>
-                          </span>
+                          {km !== null ? (
+                            <span className="shrink-0 text-right tabular">
+                              <span className="block text-[15px] font-extrabold">≈ {t("map.walk", { min: walkMin(km) })}</span>
+                              <span className="block text-[12px] text-muted">{fmtDist(km)}</span>
+                            </span>
+                          ) : null}
                         </button>
                         {on ? <PointDetails poi={p} retrieved={data?.retrieved_at ?? ""} /> : null}
                       </li>

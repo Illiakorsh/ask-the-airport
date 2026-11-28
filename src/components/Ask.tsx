@@ -64,8 +64,9 @@ export function Ask({
     }
   }
 
-  // Basic guide: no verified airport facts, so no answers at all; we send the passenger to staff.
-  if (airport.tier === "basic") {
+  // Basic guide without a flight: no verified airport facts and nothing else to answer from.
+  const basic = airport.tier === "basic";
+  if (basic && !flight) {
     return (
       <div className="space-y-4 pt-2">
         <h1 className="display text-[34px] leading-[1.02] font-extrabold">{t("ask.title", { airport: airportLabel })}</h1>
@@ -89,14 +90,27 @@ export function Ask({
     <div className="space-y-4 pt-2">
       <div>
         <h1 className="display text-[34px] leading-[1.02] font-extrabold">{t("ask.title", { airport: airportLabel })}</h1>
-        <p className="mt-2 text-[17px] text-muted">{t("ask.lead")}</p>
+        <p className="mt-2 text-[17px] text-muted">{basic ? t("ask.basicFlightLead") : t("ask.lead")}</p>
       </div>
+      {basic ? (
+        /* Basic guide: only questions about the passenger's own flight are answered. */
+        <div className="relative overflow-hidden rounded-xl border-2 border-dashed border-edge bg-card-2 p-3 pl-4" data-basic-ask>
+          <p className="flex flex-wrap items-center gap-2 text-[15px] font-bold">
+            <TierBadge tier="basic" size="sm" />
+            {t("ask.basicTitle", { airport: airportLabel })}
+          </p>
+          <button type="button" onClick={() => onAskStaff("")} className="mt-2 inline-flex min-h-10 items-center gap-1.5 text-[15px] font-bold text-link underline underline-offset-2">
+            <Icon name="people" size={18} />
+            {t("ask.talkToStaff", { lang: staffLang })}
+          </button>
+        </div>
+      ) : null}
 
       {items.length === 0 ? (
         <div>
           <p className="kicker">{t("ask.suggestions")}</p>
           <div className="mt-2 flex flex-wrap gap-2">
-            {(flight ? ["f1", "f2", "f3", "f4", "s1", "s3"] : ["s1", "s2", "s3", "s4"]).map((k) => (
+            {(basic ? ["f1", "f2", "f3", "f4"] : flight ? ["f1", "f2", "f3", "f4", "s1", "s3"] : ["s1", "s2", "s3", "s4"]).map((k) => (
               <button key={k} type="button" onClick={() => ask(t(`ask.${k}`))} className="min-h-11 rounded-full border-2 border-edge bg-card px-4 text-left text-[16px] font-semibold">
                 {t(`ask.${k}`)}
               </button>
@@ -135,7 +149,7 @@ export function Ask({
                 <span aria-hidden className="absolute inset-y-0 left-0 w-1.5 bg-warn" />
                 <p className="flex items-start gap-2 text-[18px] font-extrabold leading-snug">
                   <Icon name="info" size={22} className="mt-0.5 shrink-0" />
-                  {it.status === "error" ? t("ask.error") : t("ask.noInfo")}
+                  {it.status === "error" ? t("ask.error") : basic ? t("ask.basicNoInfo", { airport: airportLabel }) : t("ask.noInfo")}
                 </p>
                 <p className="mt-1 text-[15px]">{t("ask.noInfoHint")}</p>
                 <button

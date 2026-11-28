@@ -45,6 +45,10 @@ export interface MapCanvasProps {
   /** Assistance mode: ring wheelchair-tagged points and information desks. */
   highlightAccess: boolean;
   myGateId: string | null;
+  /** aeroway=terminal outlines and their name points, faint indoor outlines (OpenStreetMap). */
+  terminals: GeoJSON.FeatureCollection | null;
+  terminalLabels: GeoJSON.FeatureCollection | null;
+  indoor: GeoJSON.FeatureCollection | null;
   me: Position | null;
   meLabel: string;
   /** Pixels covered by the bottom sheet, kept clear when moving the camera. */
@@ -109,12 +113,12 @@ export default function MapCanvas(props: MapCanvasProps) {
   useEffect(() => {
     if (!el.current) return;
     const p = latest.current;
-    const bounds = new maplibregl.LngLatBounds();
-    for (const x of p.all) bounds.extend([x.lon, x.lat]);
     const m = new maplibregl.Map({
       container: el.current,
       style: p.dark ? STYLE.dark : STYLE.light,
-      ...(p.all.length > 1 ? { bounds, fitBoundsOptions: { padding: { top: 140, bottom: p.bottomInset + 20, left: 30, right: 30 } } } : { center: [p.centre.lon, p.centre.lat] as [number, number], zoom: 15.5 }),
+      // Open on the terminal (the simulated position sits inside it), not on every mapped point.
+      center: [p.centre.lon, p.centre.lat] as [number, number],
+      zoom: 16.3,
       pitch: p.tilted ? PITCH : 0,
       bearing: 0,
       maxPitch: 70,
@@ -124,7 +128,9 @@ export default function MapCanvas(props: MapCanvasProps) {
 
     m.on("style.load", () => {
       // The base style's own shop/restaurant icons would compete with ours; our points are the sourced ones.
-      for (const l of m.getStyle()?.layers ?? []) if ("source-layer" in l && l["source-layer"] === "poi") m.setLayoutProperty(l.id, "visibility", "none");
+      // Its buildings are replaced by ours, so footprints look the same flat and tilted, in both themes.
+      for (const l of m.getStyle()?.layers ?? [])
+        if ("source-layer" in l && (l["source-layer"] === "poi" || l["source-layer"] === "building")) m.setLayoutProperty(l.id, "visibility", "none");
       addIcons(m, icons.current);
       addOverlay(m, latest.current.dark);
       el.current?.querySelector(".maplibregl-ctrl-attrib")?.classList.remove("maplibregl-compact-show");
@@ -177,6 +183,16 @@ export default function MapCanvas(props: MapCanvasProps) {
     m.setFilter("poi-selected", ["all", ["!", ["has", "point_count"]], ["==", ["get", "id"], props.selectedId ?? ""]]);
   }, [props.visible, props.myGateId, props.highlightAccess, props.selectedId, styleTick]);
 
+  // Terminal and indoor outlines.
+  useEffect(() => {
+    const m = map.current;
+    if (!m || !m.getSource("terminals")) return;
+    const empty: GeoJSON.FeatureCollection = { type: "FeatureCollection", features: [] };
+    (m.getSource("terminals") as GeoJSONSource).setData(props.terminals ?? empty);
+    (m.getSource("terminal-labels") as GeoJSONSource).setData(props.terminalLabels ?? empty);
+    (m.getSource("indoor") as GeoJSONSource).setData(props.indoor ?? empty);
+  }, [props.terminals, props.terminalLabels, props.indoor, styleTick]);
+
   // The passenger's marker.
   useEffect(() => {
     const m = map.current;
@@ -186,16 +202,15 @@ export default function MapCanvas(props: MapCanvasProps) {
     (m.getSource("me-ring") as GeoJSONSource).setData(d.ring);
   }, [props.me, props.meLabel, styleTick]);
 
-  // Frame the airport once its points arrive (basic-tier points load after the map is created).
-  const framed = useRef(props.all.length > 1);
+  // Re-centre on the terminal once it is known (basic-guide data loads after the map is created).
+  const framedAt = useRef(`${props.centre.lat},${props.centre.lon}`);
   useEffect(() => {
     const m = map.current;
-    if (!m || framed.current || props.all.length < 2 || latest.current.selectedId) return;
-    framed.current = true;
-    const b = new maplibregl.LngLatBounds();
-    for (const x of props.all) b.extend([x.lon, x.lat]);
-    m.fitBounds(b, { padding: { top: 140, bottom: latest.current.bottomInset + 20, left: 30, right: 30 }, maxZoom: 17, duration: 600 });
-  }, [props.all, styleTick]);
+    const key = `${props.centre.lat},${props.centre.lon}`;
+    if (!m || framedAt.current === key || latest.current.selectedId) return;
+    framedAt.current = key;
+    m.easeTo({ center: [props.centre.lon, props.centre.lat], zoom: 16.3, padding: { top: 130, bottom: latest.current.bottomInset, left: 0, right: 0 }, duration: 600 });
+  }, [props.centre]);
 
   // Bring the selected point into view above the sheet.
   useEffect(() => {
@@ -236,8 +251,9 @@ export default function MapCanvas(props: MapCanvasProps) {
   );
 }
 
+/** Our own 3D layer only (the base style's is hidden); the toggle adds height and nothing else. */
 function extrusionLayers(m: MlMap) {
-  return (m.getStyle()?.layers ?? []).filter((l) => l.type === "fill-extrusion").map((l) => l.id);
+  return m.getLayer("ata-building-3d") ? ["ata-building-3d"] : [];
 }
 
 /** Category markers: our own pictograms, white on the category colour, rasterised at 2x. */
@@ -260,8 +276,41 @@ function addIcons(m: MlMap, host: HTMLDivElement | null) {
 /** Our layers on top of the base style. Safe to call after every style load. */
 function addOverlay(m: MlMap, dark: boolean) {
   const style = m.getStyle() as StyleSpecification;
-  // Some base styles (dark) have no 3D buildings; add them from the same OpenMapTiles source (shown only when tilted).
-  if (!extrusionLayers(m).length && style.sources?.openmaptiles) {
+  if (m.getSource("pois")) return;
+  const B = dark
+    ? { fill: "#2c3858", line: "#7d8bb3", term: "#45557f", termLine: "#f3eee2", indoor: "#c9d2ee", ink: "#f3eee2", paper: "#182031" }
+    : { fill: "#ddd4c2", line: "#8f846d", term: "#c9b48a", termLine: "#1a1d24", indoor: "#4b505e", ink: "#1a1d24", paper: "#fffdf7" };
+  // Below the base style's labels, so street and place names stay readable.
+  const before = style.layers?.find((l) => l.type === "symbol")?.id;
+
+  // Building footprints, always: a fill set apart from the ground and a visible outline.
+  if (style.sources?.openmaptiles) {
+    m.addLayer({ id: "ata-building", type: "fill", source: "openmaptiles", "source-layer": "building", minzoom: 13, paint: { "fill-color": B.fill, "fill-opacity": 0.95 } }, before);
+    m.addLayer({
+      id: "ata-building-line",
+      type: "line",
+      source: "openmaptiles",
+      "source-layer": "building",
+      minzoom: 14,
+      paint: { "line-color": B.line, "line-width": ["interpolate", ["linear"], ["zoom"], 14, 0.6, 18, 1.4] },
+    }, before);
+  }
+  // Terminals (OSM aeroway=terminal): stronger fill and outline, named where OSM has a name.
+  m.addSource("terminals", { type: "geojson", data: { type: "FeatureCollection", features: [] } });
+  m.addSource("terminal-labels", { type: "geojson", data: { type: "FeatureCollection", features: [] } });
+  m.addSource("indoor", { type: "geojson", data: { type: "FeatureCollection", features: [] } });
+  m.addLayer({ id: "ata-terminal", type: "fill", source: "terminals", paint: { "fill-color": B.term, "fill-opacity": 0.9 } }, before);
+  // Indoor corridors and rooms, faint, only when zoomed in.
+  m.addLayer({ id: "ata-indoor", type: "fill", source: "indoor", minzoom: 17, paint: { "fill-color": B.indoor, "fill-opacity": 0.06 } }, before);
+  m.addLayer({ id: "ata-indoor-line", type: "line", source: "indoor", minzoom: 17, paint: { "line-color": B.indoor, "line-opacity": 0.35, "line-width": 0.7 } }, before);
+  m.addLayer({
+    id: "ata-terminal-line",
+    type: "line",
+    source: "terminals",
+    paint: { "line-color": B.termLine, "line-width": ["interpolate", ["linear"], ["zoom"], 13, 1.2, 18, 2.6] },
+  }, before);
+  // Height only when tilted; the footprints above stay the same.
+  if (style.sources?.openmaptiles) {
     m.addLayer({
       id: "ata-building-3d",
       type: "fill-extrusion",
@@ -270,14 +319,13 @@ function addOverlay(m: MlMap, dark: boolean) {
       minzoom: 14,
       layout: { visibility: "none" },
       paint: {
-        "fill-extrusion-color": "#3a4150",
+        "fill-extrusion-color": B.fill,
         "fill-extrusion-height": ["coalesce", ["get", "render_height"], 8],
         "fill-extrusion-base": ["coalesce", ["get", "render_min_height"], 0],
-        "fill-extrusion-opacity": 0.75,
+        "fill-extrusion-opacity": 0.85,
       },
     });
   }
-  if (m.getSource("pois")) return;
   const font = ["Noto Sans Bold"];
   const ink = dark ? "#f3eee2" : "#1a1d24";
   const paper = dark ? "#182031" : "#fffdf7";
@@ -362,6 +410,15 @@ function addOverlay(m: MlMap, dark: boolean) {
       "text-optional": true,
     },
     paint: { "text-color": ink, "text-halo-color": paper, "text-halo-width": 1.8 },
+  });
+
+  m.addLayer({
+    id: "ata-terminal-label",
+    type: "symbol",
+    source: "terminal-labels",
+    minzoom: 14,
+    layout: { "text-field": ["get", "name"], "text-font": font, "text-size": ["interpolate", ["linear"], ["zoom"], 14, 12, 18, 16], "text-transform": "uppercase", "text-letter-spacing": 0.06, "text-max-width": 10 },
+    paint: { "text-color": B.ink, "text-halo-color": B.paper, "text-halo-width": 2 },
   });
 
   // The passenger: a standard blue dot, or an ink "simulated position" marker with its label.
