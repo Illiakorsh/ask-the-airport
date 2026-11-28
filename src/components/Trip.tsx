@@ -9,6 +9,8 @@ import { useI18n } from "@/i18n";
 import { Timeline } from "./Timeline";
 import { Disruption } from "./Disruption";
 import { Icon } from "./Icon";
+import { TravelPicker } from "./TravelPicker";
+import { chosenMinutes, type TravelState } from "@/lib/travel";
 
 type Banner = { tone: "warn" | "bad" | "info"; text: string } | null;
 
@@ -19,10 +21,9 @@ export function Trip({
   now,
   needsAssistance,
   setNeedsAssistance,
-  travelMinutes,
-  setTravelMinutes,
+  travel,
+  setTravel,
   onForget,
-  routeSlot,
 }: {
   ticket: Ticket;
   airport: AirportProfile;
@@ -30,10 +31,9 @@ export function Trip({
   now: Date;
   needsAssistance: boolean;
   setNeedsAssistance: (v: boolean) => void;
-  travelMinutes: number;
-  setTravelMinutes: (v: number) => void;
+  travel: TravelState;
+  setTravel: (fn: (p: TravelState) => TravelState) => void;
   onForget: () => void;
-  routeSlot?: React.ReactNode;
 }) {
   const { t } = useI18n();
   const tz = airport.timeZone;
@@ -74,6 +74,7 @@ export function Trip({
   const departure = status?.estimatedDeparture ? new Date(status.estimatedDeparture) : scheduled;
   const schengen = leavesSchengen(ticket.origin, ticket.destination);
   const km = distanceKm(ticket.origin, ticket.destination);
+  const travelMinutes = chosenMinutes(travel);
 
   const steps = useMemo(
     () =>
@@ -139,24 +140,8 @@ export function Trip({
         </Disruption>
       ) : (
         <>
-          <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
-            <h2 className="text-[24px] font-extrabold">{t("timeline.title")}</h2>
-            <label className="flex items-center text-[14px] font-bold text-muted">
-              {t("timeline.travel")}
-              <select
-                value={travelMinutes}
-                onChange={(e) => setTravelMinutes(Number(e.target.value))}
-                className="ml-2 min-h-10 rounded-lg border-2 border-line bg-card px-2 text-[16px] font-bold text-ink tabular"
-              >
-                {[15, 20, 30, 45, 60, 75, 90, 120].concat(travelMinutes && ![15, 20, 30, 45, 60, 75, 90, 120].includes(travelMinutes) ? [travelMinutes] : []).sort((a, b) => a - b).map((m) => (
-                  <option key={m} value={m}>
-                    {t("timeline.travelMin", { min: m })}
-                  </option>
-                ))}
-              </select>
-            </label>
-          </div>
-          {routeSlot}
+          <h2 className="text-[24px] font-extrabold">{t("timeline.title")}</h2>
+          <TravelPicker airport={airport} arriveAt={steps.find((x) => x.id === "arrive")?.at ?? departure} travel={travel} setTravel={setTravel} />
           {needsAssistance ? <p className="rounded-lg bg-link-soft p-3 text-[15px] font-semibold">{t("timeline.assistanceOn")}</p> : null}
           {timeline}
         </>

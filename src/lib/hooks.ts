@@ -3,28 +3,35 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import type { AirportCode, FlightStatus, Ticket } from "./types";
 
 /** localStorage-backed state. Returns `ready=false` until loaded, so SSR and first paint match. */
-export function useStored<T>(key: string, initial: T): [T, (v: T | ((p: T) => T)) => void, boolean] {
+export function useStored<T>(
+  key: string,
+  initial: T,
+  storageKind: "local" | "session" = "local",
+): [T, (v: T | ((p: T) => T)) => void, boolean] {
+  const store = () => (storageKind === "session" ? sessionStorage : localStorage);
   const [value, setValue] = useState<T>(initial);
   const [ready, setReady] = useState(false);
   useEffect(() => {
     try {
-      const raw = localStorage.getItem(key);
+      const raw = store().getItem(key);
       // eslint-disable-next-line react-hooks/set-state-in-effect -- hydrate from storage after mount
       if (raw !== null) setValue(JSON.parse(raw) as T);
     } catch {}
     setReady(true);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [key]);
   const set = useCallback(
     (v: T | ((p: T) => T)) => {
       setValue((prev) => {
         const next = typeof v === "function" ? (v as (p: T) => T)(prev) : v;
         try {
-          if (next === null || next === undefined) localStorage.removeItem(key);
-          else localStorage.setItem(key, JSON.stringify(next));
+          if (next === null || next === undefined) store().removeItem(key);
+          else store().setItem(key, JSON.stringify(next));
         } catch {}
         return next;
       });
     },
+    // eslint-disable-next-line react-hooks/exhaustive-deps
     [key],
   );
   return [value, set, ready];

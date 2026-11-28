@@ -25,7 +25,7 @@ Someone who has never been in an airport does not know what happens in which ord
 | 3 | Disruption re-planning with EU 261/2004 and 1107/2006 rights, accessibility toggle | done |
 | 4 | Ask the airport: sourced Q&A with citations, "I don't know" when nothing relevant is found | done |
 | 5 | Talk to staff (German / Slovak, speech in and out, typed fallback, ready-made phrases) | done |
-| 6 | Route to the airport: travel time from the device location (OSRM, no key) or chosen manually | done |
+| 6 | Route to the airport: choose car, public transport, walking or taxi. Car, taxi and walking are estimated from the OSRM route (walking at 4.5 km/h); public transport is never estimated (no timetable source), so the passenger enters it. Manual time for every mode, "Open in Google Maps" per mode | done |
 | 7 | Crowding estimate | not built: it needs a full departures board, which would spend the live-status quota (see below) |
 | – | Language switcher: English, Slovak, Ukrainian, German (UI strings in `src/i18n/*.json`, answers generated in the selected language, source snippets kept in their original language) | done |
 
@@ -77,7 +77,7 @@ The ticket PDF is read in memory in `/api/ticket`; nothing is written to disk or
 | AeroDataBox | Live flight status (when a key is configured) | https://aerodatabox.com | Basic plan: non-commercial use, attribution required. Credited next to the flight status. |
 | Vienna Airport website and *Vienna Airport Guide 2026* (PDF) | Airport facts for Vienna in `data/airports/vie/` (135 facts, retrieved 2026-11-28), each linking the exact page it came from | https://www.viennaairport.com | © Flughafen Wien AG, all rights reserved; see [terms of use](https://www.viennaairport.com/en/website_terms_of_use) and [imprint](https://www.viennaairport.com/en/imprint). **Note:** the terms prohibit automated reading of the site and reuse of its texts needs the operator's consent. Our facts are short paraphrases with attribution, not copied text; we have not yet obtained that consent and will remove the data if Flughafen Wien AG objects. |
 | Košice Airport website | Departures board link only; no facts collected (site refuses automated access) | https://www.airportkosice.sk | — |
-| OSRM demo server (Project OSRM) with OpenStreetMap data | Driving time to the airport, on request only | https://router.project-osrm.org, https://www.openstreetmap.org/copyright | Map data © OpenStreetMap contributors, ODbL. The demo server is for light use; coordinates are rounded to ~100 m and not stored. |
+| OSRM demo server (Project OSRM) with OpenStreetMap data | Driving time and route distance to the airport, on request only | https://router.project-osrm.org, https://www.openstreetmap.org/copyright | Map data © OpenStreetMap contributors, ODbL. The demo server is for light use; coordinates are rounded to ~100 m and not stored. |
 | Atkinson Hyperlegible Next | Typeface | https://fonts.google.com/specimen/Atkinson+Hyperlegible+Next | SIL Open Font License 1.1 |
 
 All icons were drawn for this project. Airport coordinates in `src/lib/geo.ts` are approximate and used only to decide Schengen exit and EU 261 distance bands. Step durations in the timeline are our own planning estimates and are labelled as such in the app.

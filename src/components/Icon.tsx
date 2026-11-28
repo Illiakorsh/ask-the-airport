@@ -33,6 +33,10 @@ const P: Record<string, React.ReactNode> = {
   chevron: <path d="M9 6l6 6-6 6" />,
   phone: <path d="M5 3.5h4l1.5 4.5-2.2 1.5a11 11 0 0 0 6.2 6.2l1.5-2.2 4.5 1.5v4A2 2 0 0 1 18.5 21 15.5 15.5 0 0 1 3 5.5a2 2 0 0 1 2-2z" />,
   law: <><path d="M12 3v18M7 21h10M4 7h16" /><path d="M6.5 7 3.5 14a3 3 0 0 0 6 0zM17.5 7l-3 7a3 3 0 0 0 6 0z" /></>,
+  car: <><path d="M4 16v-4l2-5h12l2 5v4" /><path d="M3 12h18v5H3z" /><circle cx="7.5" cy="17.5" r="1.8" fill="currentColor" stroke="none" /><circle cx="16.5" cy="17.5" r="1.8" fill="currentColor" stroke="none" /></>,
+  bus: <><rect x="5" y="3" width="14" height="15" rx="2.5" /><path d="M5 11h14M9 21v-3M15 21v-3" /><circle cx="8.5" cy="14.5" r="1.1" fill="currentColor" stroke="none" /><circle cx="15.5" cy="14.5" r="1.1" fill="currentColor" stroke="none" /></>,
+  taxi: <><path d="M9.5 4h5l.8 3" /><path d="M4 16v-4l2-5h12l2 5v4" /><path d="M3 12h18v5H3z" /><circle cx="7.5" cy="17.5" r="1.8" fill="currentColor" stroke="none" /><circle cx="16.5" cy="17.5" r="1.8" fill="currentColor" stroke="none" /></>,
+  external: <><path d="M14 4h6v6M20 4l-9 9" /><path d="M18 14v6H4V6h6" /></>,
   route: <><circle cx="6" cy="18" r="2.5" /><circle cx="18" cy="6" r="2.5" /><path d="M8.5 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.5" /></>,
 };
 

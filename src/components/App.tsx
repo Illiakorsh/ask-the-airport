@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import type { AirportCode, Locale, Ticket } from "@/lib/types";
 import { AIRPORT_PROFILES, isAirportCode } from "@/lib/airports";
 import { useFlightStatus, useNow, useStored } from "@/lib/hooks";
+import { DEFAULT_TRAVEL, type TravelState } from "@/lib/travel";
 import { formatClock } from "@/lib/time";
 import { I18nProvider, LOCALES, useI18n } from "@/i18n";
 import { Home } from "./Home";
@@ -13,7 +14,6 @@ import { SourceChip, UpdatedStamp } from "./SourceChip";
 import { Icon, type IconName } from "./Icon";
 import { Ask } from "./Ask";
 import { Staff } from "./Staff";
-import { RouteTime } from "./RouteTime";
 
 export type Tab = "trip" | "ask" | "staff";
 
@@ -34,7 +34,8 @@ function Shell({ locale, setLocale, ready }: { locale: Locale; setLocale: (l: Lo
   const [airport, setAirport] = useStored<AirportCode>("ata.airport", "VIE");
   const [ticket, setTicket] = useStored<Ticket | null>("ata.ticket", null);
   const [prm, setPrm] = useStored<boolean>("ata.prm", false);
-  const [travel, setTravel] = useStored<number>("ata.travel", 45);
+  // Travel mode and minutes persist for the browser session only.
+  const [travel, setTravel] = useStored<TravelState>("ata.travelMode", DEFAULT_TRAVEL, "session");
   const [demo, setDemo] = useStored<boolean>("ata.demo", false);
   const [step, setStep] = useStored<number>("ata.step", 0);
   const [clockOffset, setClockOffset] = useStored<number>("ata.clock", 0);
@@ -187,9 +188,8 @@ function Shell({ locale, setLocale, ready }: { locale: Locale; setLocale: (l: Lo
                 now={now}
                 needsAssistance={prm}
                 setNeedsAssistance={setPrm}
-                travelMinutes={travel}
-                setTravelMinutes={setTravel}
-                routeSlot={<RouteTime airport={profile} onMinutes={setTravel} />}
+                travel={travel}
+                setTravel={setTravel}
                 onForget={() => {
                   setTicket(null);
                   setStep(0);
