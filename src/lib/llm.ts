@@ -1,0 +1,133 @@
+import "server-only";
+
+/** Switch models here. The endpoint is OpenAI-compatible. */
+export const MODELS = {
+  chat: "gpt-oss-120b",
+  chatFallbacks: ["glm-5.3-flash", "deepseek-v4.1-flash"],
+  /** Fastest model returning valid ticket JSON in scripts/llm-bench.mjs (~245 ms with reasoning_effort "low"). */
+  extract: ["glm-5.3-flash", "gpt-oss-120b", "deepseek-v4.1-flash"],
+  embedding: "bge-m3",
+} as const;
+
+type Msg = { role: "system" | "user" | "assistant"; content: string };
+
+function cfg() {
+  const base = process.env.LLM_BASE_URL?.replace(/\/+$/, "");
+  const key = process.env.LLM_API_KEY;
+  if (!base || !key) return null;
+  return { base, key };
+}
+
+export function llmConfigured(): boolean {
+  return cfg() !== null;
+}
+
+async function post(path: string, body: unknown, timeoutMs: number) {
+  const c = cfg();
+  if (!c) throw new Error("LLM not configured");
+  const res = await fetch(`${c.base}${path}`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", Authorization: `Bearer ${c.key}` },
+    body: JSON.stringify(body),
+    signal: AbortSignal.timeout(timeoutMs),
+    cache: "no-store",
+  });
+  if (!res.ok) throw new Error(`LLM HTTP ${res.status}`);
+  return res.json();
+}
+
+export type Effort = "low" | "medium" | "high";
+
+/** Models known (at runtime) to reject `reasoning_effort`; we stop sending it to them. */
+const noEffort = new Set<string>();
+
+async function chatOnce(model: string, messages: Msg[], temperature: number, maxTokens: number, effort?: Effort) {
+  const body: Record<string, unknown> = { model, messages, temperature, max_tokens: maxTokens };
+  if (effort && !noEffort.has(model)) body.reasoning_effort = effort;
+  try {
+    return await post("/chat/completions", body, 45000);
+  } catch (e) {
+    // Endpoint may not accept reasoning_effort for this model: retry once without it.
+    if (body.reasoning_effort && e instanceof Error && /HTTP 4\d\d/.test(e.message)) {
+      noEffort.add(model);
+      delete body.reasoning_effort;
+      return post("/chat/completions", body, 45000);
+    }
+    throw e;
+  }
+}
+
+/**
+ * Chat completion. gpt-oss-120b is a reasoning model: reasoning tokens count against max_tokens and arrive in
+ * message.reasoning_content, which we never return. A null answer or finish_reason "length" is a failure:
+ * we retry once with a higher limit, then move to the next model.
+ */
+export async function chat(
+  messages: Msg[],
+  opts: { model?: string; temperature?: number; maxTokens?: number; effort?: Effort } = {},
+): Promise<string> {
+  const models = opts.model ? [opts.model] : [MODELS.chat, ...MODELS.chatFallbacks];
+  const base = Math.max(2000, opts.maxTokens ?? 2000);
+  let lastErr: unknown;
+  for (const model of models) {
+    for (const limit of [base, base * 2]) {
+      try {
+        const data = await chatOnce(model, messages, opts.temperature ?? 0.2, limit, opts.effort);
+        const choice = data?.choices?.[0];
+        const content: string | null | undefined = choice?.message?.content;
+        if (choice?.finish_reason !== "length" && content && content.trim()) return content.trim();
+        lastErr = new Error(`${model}: ${choice?.finish_reason === "length" ? "hit token limit" : "empty answer"}`);
+      } catch (e) {
+        lastErr = e;
+        break; // transport/HTTP error: next model, not a bigger limit
+      }
+    }
+  }
+  throw lastErr instanceof Error ? lastErr : new Error("LLM failed");
+}
+
+/** Pull the first JSON object out of a model answer (models sometimes wrap it in prose or fences). */
+export function parseJsonObject<T>(text: string): T | null {
+  const fenced = text.match(/```(?:json)?\s*([\s\S]*?)```/);
+  const candidate = fenced ? fenced[1] : text;
+  const start = candidate.indexOf("{");
+  const end = candidate.lastIndexOf("}");
+  if (start < 0 || end <= start) return null;
+  try {
+    return JSON.parse(candidate.slice(start, end + 1)) as T;
+  } catch {
+    return null;
+  }
+}
+
+/** Ask for strict JSON; tries each chat model until one returns parseable, valid JSON. */
+export async function chatJSON<T>(
+  messages: Msg[],
+  validate: (x: unknown) => x is T,
+  opts: { effort?: Effort; models?: readonly string[] } = {},
+): Promise<T> {
+  const effort = opts.effort ?? "low";
+  let lastErr: unknown = new Error("no valid JSON");
+  for (const model of opts.models ?? [MODELS.chat, ...MODELS.chatFallbacks]) {
+    try {
+      const text = await chat(messages, { model, temperature: 0, effort });
+      const obj = parseJsonObject<unknown>(text);
+      if (obj && validate(obj)) return obj;
+      lastErr = new Error(`invalid JSON from ${model}`);
+    } catch (e) {
+      lastErr = e;
+    }
+  }
+  throw lastErr;
+}
+
+export async function embed(texts: string[]): Promise<number[][]> {
+  const out: number[][] = [];
+  for (let i = 0; i < texts.length; i += 64) {
+    const data = await post("/embeddings", { model: MODELS.embedding, input: texts.slice(i, i + 64) }, 30000);
+    const rows = (data?.data ?? []) as { index: number; embedding: number[] }[];
+    rows.sort((a, b) => a.index - b.index).forEach((r) => out.push(r.embedding));
+  }
+  if (out.length !== texts.length) throw new Error("embedding count mismatch");
+  return out;
+}

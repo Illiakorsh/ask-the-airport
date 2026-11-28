@@ -1,0 +1,34 @@
+# Stage demo: 5 minutes
+
+Uses the `scenario` provider, so nothing depends on a real flight or on venue Wi-Fi quality beyond loading the app.
+
+## Before you go on stage
+
+1. Open the deployed app on the demo phone with **`?demo=1`** at the end of the URL (for example `https://<app>.vercel.app/?demo=1`). A round yellow-ringed clock button appears bottom right: that is the hidden demo control.
+2. If a flight is already loaded, tap **Remove this flight** at the bottom of the plan.
+3. Open the demo control and tap **Reset**. Close it.
+4. Language: **English**. Airport: **Košice**. Accessibility toggle: off.
+5. Mirror the phone to the projector. On desktop, the app is a centred phone-width column.
+
+## Script
+
+| Time | Say | Do |
+|---|---|---|
+| 0:00 | "Jana has never flown. Her flight leaves Košice for London in about two and a half hours." | Show the home screen. |
+| 0:20 | "She adds her boarding pass. It's read in memory and never stored, and we don't even read her name." | Tap **Try a sample flight** (generates a sample boarding-pass PDF with today's date and sends it through the same upload pipeline). On a laptop you can instead tap **Add your ticket (PDF)** and pick a downloaded `/api/demo-ticket` PDF. |
+| 0:40 | "She gets one plan, counted back from departure. The step she should do now is yellow, like airport signs. London is outside Schengen, so passport control is in the plan." | Scroll the timeline. Tap **What happens here?** on *Security check*. |
+| 1:10 | "Every fact says where it comes from and when. The flight status says it's a recorded demo scenario, with an updated time. Times we estimate ourselves are labelled as estimates." | Point at the status bar source chip and "UPDATED HH:MM". |
+| 1:30 | "Now the flight is delayed." | Demo control → **2. Delayed 50 min**, close it. Banner appears; header shows +50 min and the new time. |
+| 1:45 | "The app doesn't just show red. It tells her what to do, and it's honest: at 50 minutes she isn't entitled to meals yet. For a 1,571 km flight that starts at 3 hours, and here's the article of the law." | Scroll to *What you may be entitled to*; tap **Reg. 261/2004 · Article 6** to show the verbatim text. Tap **Show my updated plan**. |
+| 2:15 | "Gate change." | Demo control → **3. Gate change**. Banner: gate 4 (was 2). |
+| 2:30 | "And now the hard case from the brief: the flight is cancelled and Jana uses a wheelchair." | Demo control → **4. Cancelled**. Turn on **I use a wheelchair or need assistance**. |
+| 2:45 | "First step: tell any staff member; the airline must give her priority. Her choice of refund or new flight, meals, hotel, compensation, each with its conditions and the article. Košice doesn't publish an assistance number we could verify, so we say so instead of making one up." | Scroll through *What to do now*, *Assistance contact*, rights cards. |
+| 3:20 | "She has a question the airport doesn't answer online." | Tab **Ask** → type *Is there a pharmacy?* → "I don't have reliable information on that", with **Ask staff in Slovak**. |
+| 3:50 | "So we help her ask a person." | Tap **Ask staff in Slovak**. The sentence appears large in Slovak; tap **Play aloud**. Then **Listen to staff reply** (or let staff type) → translated into English. |
+| 4:30 | Close: "Jana always knows the next step, sees where every fact comes from, and gets 'ask staff' instead of a guess." | Switch language to Українська to show the UI and answers follow the passenger. |
+
+## If something goes wrong
+
+- **No network for the LLM:** the sample ticket is still parsed by pattern matching; Ask shows matching facts verbatim; Talk to staff offers ready-made Slovak phrases.
+- **Microphone not supported** (e.g. Firefox): the mic button is hidden; staff type the reply.
+- **Wrong time of day:** the sample ticket always departs ~2.5 h after it is generated. The demo control's **clock offset** slider shifts the app's clock to show later steps highlighted.

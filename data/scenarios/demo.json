@@ -1,0 +1,18 @@
+{
+  "description": "Scripted demo flight for the stage demo. Replays on time -> delayed 50 min -> gate change -> cancelled. Not a real flight.",
+  "flight": {
+    "flightNumber": "XY123",
+    "airline": "Demo Air (sample)",
+    "origin": "KSC",
+    "destination": "LTN",
+    "departureInMinutes": 150,
+    "checkedBaggage": true,
+    "checkInDesks": "3–4"
+  },
+  "steps": [
+    { "label": "On time", "status": "on_time", "delayMinutes": 0, "gate": "2", "note": null },
+    { "label": "Delayed 50 min", "status": "delayed", "delayMinutes": 50, "gate": "2", "note": "Late arrival of the incoming aircraft." },
+    { "label": "Gate change", "status": "delayed", "delayMinutes": 50, "gate": "4", "previousGate": "2", "note": "Gate changed from 2 to 4." },
+    { "label": "Cancelled", "status": "cancelled", "delayMinutes": 0, "gate": null, "note": "Flight cancelled by the airline." }
+  ]
+}

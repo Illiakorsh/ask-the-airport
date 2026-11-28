@@ -1,0 +1,240 @@
+{
+  "app": {
+    "name": "Ask the Airport",
+    "tagline": "From your front door to the gate, one step at a time.",
+    "language": "Language",
+    "theme": "Theme",
+    "themeLight": "Light",
+    "themeDark": "Dark"
+  },
+  "nav": { "trip": "My trip", "ask": "Ask", "staff": "Talk to staff" },
+  "airport": {
+    "choose": "Which airport are you flying from?",
+    "VIE": "Vienna",
+    "KSC": "Košice",
+    "VIEfull": "Vienna International Airport",
+    "KSCfull": "Košice International Airport"
+  },
+  "home": {
+    "title": "Your flight, explained",
+    "lead": "Add your ticket and we will tell you when to leave home and what to do at each step.",
+    "upload": "Add your ticket (PDF)",
+    "uploadHint": "Boarding pass or e-ticket",
+    "privacy": "Your ticket is read in memory and never stored. We do not read your name.",
+    "orType": "No PDF? Type your flight",
+    "flightNumber": "Flight number",
+    "flightNumberHint": "Letters and numbers on your ticket, for example OS712",
+    "date": "Date",
+    "departureTime": "Departure time",
+    "destination": "Flying to (airport code, optional)",
+    "destinationHint": "3 letters on your ticket, for example LTN for London Luton",
+    "bags": "Do you have a suitcase to check in?",
+    "bagsYes": "Yes",
+    "bagsNo": "No, only hand luggage",
+    "bagsUnknown": "Not sure",
+    "continue": "Show my plan",
+    "sample": "Try a sample flight",
+    "sampleHint": "Košice → London, departing in about 2 hours",
+    "reading": "Reading your ticket…",
+    "readFailed": "We could not read this file. Please type your flight instead.",
+    "checkDetails": "Please check what we found",
+    "foundBy_llm": "Read from your ticket by AI. Please check it.",
+    "foundBy_pattern": "Read from your ticket. Please check it.",
+    "notSupported": "This app currently covers departures from Vienna (VIE) and Košice (KSC).",
+    "required": "Please fill in this field"
+  },
+  "status": {
+    "on_time": "On time",
+    "delayed": "Delayed",
+    "cancelled": "Cancelled",
+    "boarding": "Boarding",
+    "departed": "Departed",
+    "unknown": "No live status",
+    "gate": "Gate",
+    "gateTbd": "not yet",
+    "updated": "updated {time}",
+    "checked": "checked {time}",
+    "departs": "Departs",
+    "newTime": "New time",
+    "source": "Status from",
+    "noLive": "We have no live status for this flight. Times below come from your ticket. Check the departure screens in the airport.",
+    "board": "Official departures board",
+    "unavailable": "Live status unavailable",
+    "unavailableSince": "Live status unavailable · last update {time}",
+    "delayedBy": "+{min} min"
+  },
+  "banner": {
+    "delayed": "Your flight is delayed by {min} minutes. New departure {time}. Your plan has been updated.",
+    "gate": "Gate changed: now gate {gate} (was {old}).",
+    "cancelled": "Your flight has been cancelled. Here is what to do now.",
+    "back": "Your flight status changed: {status}.",
+    "dismiss": "OK, got it"
+  },
+  "timeline": {
+    "title": "Your plan",
+    "now": "Now",
+    "next": "Next",
+    "done": "Done",
+    "whatHappens": "What happens here?",
+    "estimate": "Time is our estimate, add extra if you can.",
+    "beforeStart": "You do not need to do anything yet. Your first step is at {time}.",
+    "after": "Your gate has closed.",
+    "travel": "Travel time to the airport",
+    "travelMin": "{min} min",
+    "assistanceToggle": "I use a wheelchair or need assistance",
+    "assistanceOn": "Assistance plan is on. We added time and an assistance step.",
+    "sourceEstimate": "Ask the Airport estimate",
+    "forget": "Remove this flight"
+  },
+  "steps": {
+    "leave_home": {
+      "title": "Leave home",
+      "do": "Leave for the airport now.",
+      "explain": "Airports ask you to arrive well before your flight, because check-in, security and walking to the gate all take time and queues can be long. Take your passport or ID card and your ticket."
+    },
+    "arrive": {
+      "title": "Arrive at the airport",
+      "do": "Go into the departures hall and look for the screens.",
+      "explain": "Departure screens list every flight by time and flight number. Find your flight number: the screen tells you which check-in desk to use and, later, which gate. If anything is unclear, the information desk can help."
+    },
+    "assistance": {
+      "title": "Meet your assistance",
+      "do": "Go to the assistance help point or tell the check-in staff that you need assistance.",
+      "explain": "In the EU, airports must help passengers with reduced mobility free of charge, from arrival to your seat on the plane. Help works best if you told your airline at least 48 hours before the flight, but you can still ask on the day."
+    },
+    "checkin": {
+      "title": "Check in and drop your bag",
+      "do": "Go to your airline's check-in desk and hand over your suitcase.",
+      "do_no_bags": "If you already checked in online, skip the desk and go to security.",
+      "do_unknown_bags": "If you have a suitcase, drop it at your airline's desk. If not and you checked in online, go to security.",
+      "explain": "Check-in confirms you are on the flight. Staff weigh your suitcase and give you a receipt. Keep the receipt: you need it if your bag gets lost. Your hand luggage stays with you."
+    },
+    "security": {
+      "title": "Security check",
+      "do": "Follow the signs to security and have your boarding pass ready.",
+      "explain": "Everyone passes through security. You put your hand luggage, jacket, belt and metal items in a tray, and you walk through a scanner. Rules for liquids differ between airports, so ask us about this airport in the Ask tab."
+    },
+    "passport": {
+      "title": "Passport control",
+      "do": "Show your passport or ID card at passport control.",
+      "do_maybe": "If you see passport control on the way, show your passport or ID card there.",
+      "explain": "Your flight leaves the Schengen area, so an officer checks your passport before you can go to the gate. Queues can be long at busy times.",
+      "explain_maybe": "We could not tell if your flight leaves the Schengen area, so we planned time for passport control to be safe."
+    },
+    "walk_gate": {
+      "title": "Walk to your gate",
+      "do": "Check the screens for your gate number and walk there.",
+      "explain": "The gate is the door where you board the plane. Gate numbers appear on screens about an hour before departure and can change, so check again on the way. Shops and toilets are on the way to the gates."
+    },
+    "boarding": {
+      "title": "Boarding starts",
+      "do": "Stay at your gate and listen for your flight number.",
+      "explain": "Staff check your boarding pass and passport at the gate. Then you walk or take a bus to the plane. Groups may board in order, so follow the announcements."
+    },
+    "gate_closes": {
+      "title": "Gate closes",
+      "do": "Be through the gate before this time.",
+      "explain": "After the gate closes you cannot board, even if the plane is still there. This is the airline's rule, not the airport's."
+    }
+  },
+  "disruption": {
+    "title": "What to do now",
+    "delayedTitle": "Your flight is delayed",
+    "cancelledTitle": "Your flight is cancelled",
+    "stayCalm": "You are not on your own. These are your next steps.",
+    "rightsTitle": "What you may be entitled to",
+    "rightsNote": "Under EU rules. Whether you qualify depends on details we cannot check, so ask your airline.",
+    "notLegal": "Information, not legal advice. The airline decides first; national enforcement bodies handle complaints.",
+    "conditions": "Conditions",
+    "mayBe": "You may be entitled to",
+    "readArticle": "Read the law",
+    "showPlan": "Show my updated plan",
+    "hidePlan": "Hide plan",
+    "whereToGo": "Where to go",
+    "unknownPlace": "We do not have reliable information on where this is at {airport}. Ask at the information desk.",
+    "delay": {
+      "s1": "Do not leave the airport area. Your flight can still leave earlier than the new time if things change.",
+      "s2": "Keep checking the departure screens and messages from your airline.",
+      "s3": "Keep receipts for food and drinks you buy while you wait.",
+      "s4": "If the delay grows to several hours, ask your airline for meal vouchers."
+    },
+    "cancel": {
+      "s1": "Do not go home yet, and do not go through security again.",
+      "s2": "Go to your airline's desk (ticket or transfer desk). If you cannot find it, ask at the information desk.",
+      "s3": "Ask for a new flight or your money back. The airline must let you choose.",
+      "s4": "If you already dropped a suitcase, ask where to collect it.",
+      "s5": "If you have to wait, ask for food, drinks and, if needed overnight, a hotel. Keep all receipts."
+    },
+    "prm": {
+      "s0": "Tell any staff member that you need assistance. You do not need to queue: the airline must give you priority.",
+      "contact": "Assistance contact",
+      "noContact": "We do not have a verified assistance phone number for {airport}. Ask any airport staff member or the information desk to call assistance for you."
+    }
+  },
+  "rights": {
+    "care": { "title": "Meals, drinks and two calls or emails", "cond": "When the delay is at least 2 h (flights up to 1500 km), 3 h (1500–3500 km) or 4 h (longer), or the flight is cancelled." },
+    "hotel": { "title": "Hotel and transport to it", "cond": "When you have to wait overnight for the new departure." },
+    "refund": { "title": "Your money back or a new flight", "cond": "When the flight is cancelled, or delayed by at least 5 hours (refund)." },
+    "compensation": { "title": "Compensation of €250, €400 or €600", "cond": "Depends on distance. Not owed if you were told 14 days or more in advance, or if the cancellation was caused by extraordinary circumstances (such as bad weather)." },
+    "priority": { "title": "Priority and care for passengers with reduced mobility", "cond": "Airlines must give priority to people with reduced mobility and their companions." },
+    "assistance": { "title": "Free assistance at the airport", "cond": "For passengers with reduced mobility. Best if you notified the airline 48 hours ahead, but the airport must make reasonable efforts even without notice." },
+    "scope": "These rules apply because your flight departs from an airport in the EU.",
+    "distance": "Your flight is about {km} km.",
+    "distanceUnknown": "We do not know the flight distance, so we show all conditions.",
+    "notYet": "At the current delay, EU rules do not yet require meals. That starts at {h} hours for your flight."
+  },
+  "ask": {
+    "title": "Ask {airport}",
+    "lead": "Ask about services, opening hours, security rules, left luggage or getting to the city.",
+    "placeholder": "For example: Is there a pharmacy?",
+    "send": "Ask",
+    "thinking": "Looking in airport information…",
+    "noInfo": "I don't have reliable information on that.",
+    "noInfoHint": "Staff at the information desk can help. We can help you ask them.",
+    "talkToStaff": "Ask staff in {lang}",
+    "sources": "Sources",
+    "retrieved": "checked {date}",
+    "original": "Original",
+    "error": "Something went wrong. Please try again or ask staff.",
+    "offline": "The answer service is not available right now. These are the matching facts from the airport's website:",
+    "suggestions": "Try asking"
+  },
+  "staff": {
+    "title": "Talk to staff",
+    "lead": "Write or say what you need. We turn it into a polite sentence in {lang} that you can show or play to staff.",
+    "yourQuestion": "What do you want to ask?",
+    "placeholder": "For example: Where can I get help with my wheelchair?",
+    "make": "Make sentence in {lang}",
+    "showThis": "Show this to staff",
+    "speak": "Play aloud",
+    "listen": "Listen to staff reply",
+    "listening": "Listening… ask staff to speak now",
+    "stop": "Stop",
+    "typeReply": "Or let staff type the reply here",
+    "replyPlaceholder": "Staff can type here in {lang}",
+    "translate": "Translate reply",
+    "theySaid": "Staff said",
+    "meaning": "In your language",
+    "noMic": "Voice input is not supported in this browser. Staff can type the reply instead.",
+    "noVoice": "This browser cannot play the sentence aloud. Show the screen instead.",
+    "phrases": "Ready-made phrases",
+    "error": "Translation is not available right now. Use a ready-made phrase.",
+    "working": "Translating…",
+    "readyMade": {
+      "help": "Excuse me, can you help me, please?",
+      "cancelled": "My flight was cancelled. Where should I go?",
+      "wheelchair": "I use a wheelchair. I need assistance, please.",
+      "gate": "Where is my gate?",
+      "bag": "Where can I collect my suitcase?"
+    }
+  },
+  "demo": {
+    "title": "Demo control",
+    "step": "Scenario step",
+    "next": "Next event",
+    "reset": "Reset",
+    "clock": "Clock offset",
+    "loadSample": "Load sample ticket"
+  },
+  "common": { "close": "Close", "back": "Back", "loading": "Loading…", "minutes": "min" }
+}
