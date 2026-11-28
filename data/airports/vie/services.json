@@ -1,0 +1,206 @@
+{
+  "airport": "VIE",
+  "topic": "services",
+  "facts": [
+    {
+      "id": "vie-services-pharmacy",
+      "text": "The pharmacy at Vienna Airport is in Terminal 1, Level 1, in the arcade corridor; phone +43 1 7007-35305.",
+      "source_url": "https://viennaairport.com/en/passengers/airport/medical_care",
+      "source_name": "Vienna Airport – Medical care",
+      "retrieved_at": "2026-11-28",
+      "lang": "en"
+    },
+    {
+      "id": "vie-services-medical-centre",
+      "text": "The Medical Centre in the Vienna Airport Terminal 1 Arcade is staffed when needed for acute and emergency cases, and emergency care is provided by the Vienna Airport Rescue Service.",
+      "source_url": "https://viennaairport.com/en/passengers/airport/medical_care",
+      "source_name": "Vienna Airport – Medical care",
+      "retrieved_at": "2026-11-28",
+      "lang": "en"
+    },
+    {
+      "id": "vie-services-emergency-doctor",
+      "text": "At Vienna Airport an emergency ambulance with an emergency doctor and two paramedics is available around the clock; contact the medical team at +43 1 7007-22245 or medical-center@viennaairport.com.",
+      "source_url": "https://viennaairport.com/en/passengers/airport/medical_care",
+      "source_name": "Vienna Airport – Medical care",
+      "retrieved_at": "2026-11-28",
+      "lang": "en"
+    },
+    {
+      "id": "vie-services-defibrillators",
+      "text": "Many lay defibrillators (AED devices) are available at Vienna Airport for emergencies.",
+      "source_url": "https://viennaairport.com/en/passengers/airport/medical_care",
+      "source_name": "Vienna Airport – Medical care",
+      "retrieved_at": "2026-11-28",
+      "lang": "en"
+    },
+    {
+      "id": "vie-services-health-center",
+      "text": "The Health Center Vienna Airport (Office Park 3, Building 2, 4th floor; +43 1 7007-24900) is open Monday and Tuesday 08:00-14:00, Wednesday 08:00-18:30 and Thursday 08:00-19:00, and closed Friday to Sunday; it also offers vaccinations.",
+      "source_url": "https://viennaairport.com/en/passengers/airport/medical_care",
+      "source_name": "Vienna Airport – Medical care",
+      "retrieved_at": "2026-11-28",
+      "lang": "en"
+    },
+    {
+      "id": "vie-services-dentist",
+      "text": "A dental practice is located in the Vienna Airport Health Center, Office Park 3, Building 2, 4th floor; phone +43 1 700 73 45 10.",
+      "source_url": "https://viennaairport.com/en/passengers/airport/medical_care",
+      "source_name": "Vienna Airport – Medical care",
+      "retrieved_at": "2026-11-28",
+      "lang": "en"
+    },
+    {
+      "id": "vie-services-atms-public",
+      "text": "Public ATMs (cash dispensers) at Vienna Airport are in the arrivals area, Terminal 1, Terminal 2, Terminal 3, car park 8 and the VIP/GAC main entrance; passengers with boarding passes also find ATMs at the D, F and G gates.",
+      "source_url": "https://viennaairport.com/en/passengers/shops__restaurants/cash_dispensers",
+      "source_name": "Vienna Airport – Cash dispensers",
+      "retrieved_at": "2026-11-28",
+      "lang": "en"
+    },
+    {
+      "id": "vie-services-atm-cards",
+      "text": "Vienna Airport ATMs accept cards including Maestro, Visa, Mastercard, Cirrus, Diners Club, American Express, JCB, UnionPay and VPay.",
+      "source_url": "https://viennaairport.com/en/passengers/shops__restaurants/cash_dispensers",
+      "source_name": "Vienna Airport – Cash dispensers",
+      "retrieved_at": "2026-11-28",
+      "lang": "en"
+    },
+    {
+      "id": "vie-services-currency-exchange",
+      "text": "Interchange currency exchange counters at Vienna Airport are in the public area (arrivals, Terminal 1 and Terminal 3) and past security at the D gates and G gates.",
+      "source_url": "https://www.viennaairport.com/jart/prj3/va/uploads/data-uploads/Passagier/N/Vienna_Airport_Guide_2026_EN.pdf",
+      "source_name": "Vienna Airport – Your Airport Guide (PDF, edition 10/2026)",
+      "retrieved_at": "2026-11-28",
+      "lang": "en"
+    },
+    {
+      "id": "vie-services-vat-refund",
+      "text": "Non-EU residents at Vienna Airport can claim a VAT refund (minimum €75.01 per invoice): validate export goods via DEV Wi-Fi on your phone or at a DEV self-service kiosk, then collect the refund in cash at Interchange or to your credit card.",
+      "source_url": "https://www.viennaairport.com/jart/prj3/va/uploads/data-uploads/Passagier/N/Vienna_Airport_Guide_2026_EN.pdf",
+      "source_name": "Vienna Airport – Your Airport Guide (PDF, edition 10/2026)",
+      "retrieved_at": "2026-11-28",
+      "lang": "en"
+    },
+    {
+      "id": "vie-services-food-overview",
+      "text": "Vienna Airport has restaurants and cafés in both the public area and past security, ranging from Austrian cuisine to international classics, fast food and gourmet dining.",
+      "source_url": "https://viennaairport.com/en/shops-restaurants",
+      "source_name": "Vienna Airport – Shops & Restaurants",
+      "retrieved_at": "2026-11-28",
+      "lang": "en"
+    },
+    {
+      "id": "vie-services-food-public-area",
+      "text": "In the public arrivals area of Vienna Airport, open without a boarding pass, you can find for example Billa Corso (self-service hot meals and salad bar), Burger King, Starbucks, Costa Coffee and a Wiener Würstelstand.",
+      "source_url": "https://www.viennaairport.com/jart/prj3/va/uploads/data-uploads/Passagier/N/Vienna_Airport_Guide_2026_EN.pdf",
+      "source_name": "Vienna Airport – Your Airport Guide (PDF, edition 10/2026)",
+      "retrieved_at": "2026-11-28",
+      "lang": "en"
+    },
+    {
+      "id": "vie-services-prayer-room",
+      "text": "The prayer room in Vienna Airport Terminal 3 (Level 2) is open to the public around the clock and to members of all religions; further prayer rooms accessible only with a boarding pass are in Terminal 3 Level 3 (non-Schengen) and in the Plaza.",
+      "source_url": "https://viennaairport.com/en/passengers/airport/prayer_room_1",
+      "source_name": "Vienna Airport – Prayer room",
+      "retrieved_at": "2026-11-28",
+      "lang": "en"
+    },
+    {
+      "id": "vie-services-chaplaincy",
+      "text": "The airport chaplaincy office in Vienna Airport Terminal 3 (Level 2) is open Monday to Saturday 10:00-13:00 and Sunday 07:30-09:30; Catholic Sunday Mass is held at 08:00 in Terminal 3, Level 2.",
+      "source_url": "https://viennaairport.com/en/passengers/airport/prayer_room_1",
+      "source_name": "Vienna Airport – Prayer room",
+      "retrieved_at": "2026-11-28",
+      "lang": "en"
+    },
+    {
+      "id": "vie-services-baby-changing",
+      "text": "Baby changing stations at Vienna Airport are in almost all accessible and family toilets and in large toilets such as in the baggage reclaim hall, the arrivals hall and the shop and restaurant area at the entrance to Gates F and G.",
+      "source_url": "https://viennaairport.com/en/passengers/arrival__departure/travelling_with_children",
+      "source_name": "Vienna Airport – Travelling with children",
+      "retrieved_at": "2026-11-28",
+      "lang": "en"
+    },
+    {
+      "id": "vie-services-family-washrooms",
+      "text": "Vienna Airport has 46 barrier-free washrooms for passengers with reduced mobility and families across all terminals, equipped with baby changing tables and emergency buttons.",
+      "source_url": "https://viennaairport.com/en/passengers/airport/accessible_travel/accessible_facilities",
+      "source_name": "Vienna Airport – Accessible facilities",
+      "retrieved_at": "2026-11-28",
+      "lang": "en"
+    },
+    {
+      "id": "vie-services-free-strollers",
+      "text": "Vienna Airport lends baby strollers free of charge from security to the gate: at the bulky luggage counters in Terminal 1 and Terminal 3, right after security at the F gates, at G04 and before G16 and G32, after passport control at the D gates, and next to Relay at the C gates.",
+      "source_url": "https://viennaairport.com/en/passengers/arrival__departure/travelling_with_children",
+      "source_name": "Vienna Airport – Travelling with children",
+      "retrieved_at": "2026-11-28",
+      "lang": "en"
+    },
+    {
+      "id": "vie-services-kids-zones",
+      "text": "Vienna Airport has free Kids Zones in the Entertainment Gate at F03 (about 70 m², ages 0-10), at Gate C42 (ages 2-10) and at D31-36 (ages 2-10).",
+      "source_url": "https://viennaairport.com/en/passengers/arrival__departure/travelling_with_children",
+      "source_name": "Vienna Airport – Travelling with children",
+      "retrieved_at": "2026-11-28",
+      "lang": "en"
+    },
+    {
+      "id": "vie-services-smoking-areas",
+      "text": "Smoking areas at Vienna Airport past security: in the Vienna Lounge (Gates C/D), on the right on the way to Gates C, at F34 and F35, and right past G16 and G32.",
+      "source_url": "https://www.viennaairport.com/jart/prj3/va/uploads/data-uploads/Passagier/N/Vienna_Airport_Guide_2026_EN.pdf",
+      "source_name": "Vienna Airport – Your Airport Guide (PDF, edition 10/2026)",
+      "retrieved_at": "2026-11-28",
+      "lang": "en"
+    },
+    {
+      "id": "vie-services-lost-property-report",
+      "text": "If you lose something in the Vienna Airport terminals, on the airport grounds, on the City Airport Train (CAT) or on an arriving aircraft, file a lost property report with the online form; the Contact Center gives no information about lost items by phone.",
+      "source_url": "https://viennaairport.com/en/passengers/airport/lost_property__baggage/lost_property_office",
+      "source_name": "Vienna Airport – Lost property office",
+      "retrieved_at": "2026-11-28",
+      "lang": "en"
+    },
+    {
+      "id": "vie-services-lost-property-hours",
+      "text": "The Vienna Airport lost property office is open Monday to Sunday, 05:30-23:00; found items are collected at the Airport Service Counter in the arrivals hall, Terminal 3 / Level 0, with the lost property confirmation and a valid photo ID.",
+      "source_url": "https://viennaairport.com/en/passengers/airport/lost_property__baggage/lost_property_office",
+      "source_name": "Vienna Airport – Lost property office",
+      "retrieved_at": "2026-11-28",
+      "lang": "en"
+    },
+    {
+      "id": "vie-services-lost-property-fees",
+      "text": "Vienna Airport lost property fees range from free (e.g. bank cards, medication) to €30 (laptop, tablet), plus €0.50 per day from the 8th day (max €15); payment by card or online only.",
+      "source_url": "https://viennaairport.com/en/passengers/airport/lost_property__baggage/lost_property_office",
+      "source_name": "Vienna Airport – Lost property office",
+      "retrieved_at": "2026-11-28",
+      "lang": "en"
+    },
+    {
+      "id": "vie-services-lost-property-retention",
+      "text": "Vienna Airport keeps non-perishable lost items worth over €100 for 12 months and all other items for 6 months.",
+      "source_url": "https://viennaairport.com/en/passengers/airport/lost_property__baggage/lost_property_office",
+      "source_name": "Vienna Airport – Lost property office",
+      "retrieved_at": "2026-11-28",
+      "lang": "en"
+    },
+    {
+      "id": "vie-services-lost-on-departing-flight",
+      "text": "Items left on an aircraft that departed from Vienna are not handled by the Vienna Airport lost property office; contact the destination airport or your airline.",
+      "source_url": "https://viennaairport.com/en/passengers/airport/lost_property__baggage/lost_property_office",
+      "source_name": "Vienna Airport – Lost property office",
+      "retrieved_at": "2026-11-28",
+      "lang": "en"
+    },
+    {
+      "id": "vie-services-lounges",
+      "text": "Vienna Airport has the SKY Lounge in Terminal 3 and the VIENNA Lounge in Terminal 1, which can be booked via the VIE-Shop.",
+      "source_url": "https://viennaairport.com/en/passengers/arrival__departure/baggage/baggage_services",
+      "source_name": "Vienna Airport – Baggage Services",
+      "retrieved_at": "2026-11-28",
+      "lang": "en"
+    }
+  ]
+}

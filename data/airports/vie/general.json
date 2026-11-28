@@ -1,0 +1,183 @@
+{
+  "airport": "VIE",
+  "topic": "general",
+  "facts": [
+    {
+      "id": "vie-general-terminals",
+      "text": "Vienna Airport (VIE) has three terminals: Terminal 1, Terminal 1A and Terminal 3. Your airline determines which terminal you check in at.",
+      "source_url": "https://viennaairport.com/en/passengers/airport/check-in",
+      "source_name": "Vienna Airport – Check-in",
+      "retrieved_at": "2026-11-28",
+      "lang": "en"
+    },
+    {
+      "id": "vie-general-terminal-gates",
+      "text": "At Vienna Airport, Terminal 1 leads to Gates B, C and D, and Terminal 3 leads to Gates F and G.",
+      "source_url": "https://viennaairport.com/en/passengers/airport/check-in",
+      "source_name": "Vienna Airport – Check-in",
+      "retrieved_at": "2026-11-28",
+      "lang": "en"
+    },
+    {
+      "id": "vie-general-arrival-time-standard",
+      "text": "Vienna Airport asks passengers to arrive 2 hours before departure for domestic flights and for international flights of up to 6 hours flight time.",
+      "source_url": "https://viennaairport.com/en/passengers/airport/check-in",
+      "source_name": "Vienna Airport – Check-in",
+      "retrieved_at": "2026-11-28",
+      "lang": "en"
+    },
+    {
+      "id": "vie-general-arrival-time-long-haul",
+      "text": "Vienna Airport asks passengers to arrive 3 hours before departure for international flights of 6 hours or more, and for flights to Tel Aviv, New York and Toronto.",
+      "source_url": "https://viennaairport.com/en/passengers/airport/check-in",
+      "source_name": "Vienna Airport – Check-in",
+      "retrieved_at": "2026-11-28",
+      "lang": "en"
+    },
+    {
+      "id": "vie-general-holiday-checkin-delays",
+      "text": "At Vienna Airport, check-in can take longer than usual during busy travel periods around public holidays and school holidays, so travellers should allow enough time for check-in, bag drop and other formalities.",
+      "source_url": "https://viennaairport.com/passagiere",
+      "source_name": "Vienna Airport – Passagiere",
+      "retrieved_at": "2026-11-28",
+      "lang": "de",
+      "original": "Bei verstärkter Reisetätigkeit zu Feiertagen und Ferien können Check-in-Vorgänge mehr Zeit in Anspruch nehmen als üblich. Wir empfehlen Reisenden, ausreichend Zeit für Check-in, Gepäckaufgabe und andere Reiseformalitäten einzuplanen."
+    },
+    {
+      "id": "vie-general-online-checkin",
+      "text": "For flights from Vienna Airport you can check in online on your airline's website, up to 48 hours before departure depending on the airline.",
+      "source_url": "https://viennaairport.com/en/passengers/airport/check-in",
+      "source_name": "Vienna Airport – Check-in",
+      "retrieved_at": "2026-11-28",
+      "lang": "en"
+    },
+    {
+      "id": "vie-general-boarding-pass-qr",
+      "text": "After online check-in for a Vienna Airport departure you receive a boarding pass as a scannable QR code by email or SMS (or can print it); you scan it at the security checkpoint and need it again at the gate.",
+      "source_url": "https://viennaairport.com/en/passengers/airport/check-in",
+      "source_name": "Vienna Airport – Check-in",
+      "retrieved_at": "2026-11-28",
+      "lang": "en"
+    },
+    {
+      "id": "vie-general-self-checkin-kiosks",
+      "text": "Self check-in machines in Terminal 1 and Terminal 3 at Vienna Airport print boarding passes and baggage tags; you can identify yourself with a credit or frequent flyer card, your last name, your booking code, or by scanning your passport.",
+      "source_url": "https://viennaairport.com/en/passengers/airport/check-in",
+      "source_name": "Vienna Airport – Check-in",
+      "retrieved_at": "2026-11-28",
+      "lang": "en"
+    },
+    {
+      "id": "vie-general-checkin-counter",
+      "text": "At Vienna Airport, the check-in counter for your flight and airline is shown on the screens in the departure hall up to 3 hours before departure. Have your passport ready, possibly your ticket with flight number, and a valid visa if needed.",
+      "source_url": "https://viennaairport.com/en/passengers/airport/check-in",
+      "source_name": "Vienna Airport – Check-in",
+      "retrieved_at": "2026-11-28",
+      "lang": "en"
+    },
+    {
+      "id": "vie-general-checkin-counter-hours",
+      "text": "Check-in counter opening hours at Vienna Airport vary depending on the airline and destination; contact your airline for details.",
+      "source_url": "https://viennaairport.com/en/passengers/airport/check-in",
+      "source_name": "Vienna Airport – Check-in",
+      "retrieved_at": "2026-11-28",
+      "lang": "en"
+    },
+    {
+      "id": "vie-general-bag-drop-options",
+      "text": "At Vienna Airport you can drop your checked baggage using the self check-in machines or at the airline's staffed check-in counter.",
+      "source_url": "https://viennaairport.com/en/passengers/airport/check-in",
+      "source_name": "Vienna Airport – Check-in",
+      "retrieved_at": "2026-11-28",
+      "lang": "en"
+    },
+    {
+      "id": "vie-general-late-night-checkin",
+      "text": "Some airlines offer Late Night Check-in at Vienna Airport, letting you check in and drop off luggage the day before your flight and go straight to security on the day of travel; ask your airline about times and conditions.",
+      "source_url": "https://viennaairport.com/en/passengers/airport/check-in",
+      "source_name": "Vienna Airport – Check-in",
+      "retrieved_at": "2026-11-28",
+      "lang": "en"
+    },
+    {
+      "id": "vie-general-free-wifi",
+      "text": "Vienna Airport offers free WLAN / Wi-Fi internet access for everyone.",
+      "source_url": "https://viennaairport.com/en/passengers/airport",
+      "source_name": "Vienna Airport – Comfort & Services",
+      "retrieved_at": "2026-11-28",
+      "lang": "en"
+    },
+    {
+      "id": "vie-general-wifi-restaurants",
+      "text": "The Vienna Airport Wi-Fi can be used in all airport restaurants, round the clock and free of charge.",
+      "source_url": "https://viennaairport.com/en/restaurants",
+      "source_name": "Vienna Airport – Restaurants",
+      "retrieved_at": "2026-11-28",
+      "lang": "en"
+    },
+    {
+      "id": "vie-general-service-counters",
+      "text": "Vienna Airport has two Airport Service counters on the departures level (Terminal 1 and Terminal 3) and one in the arrivals hall, where staff give passengers advice and assistance and airport services can be booked.",
+      "source_url": "https://viennaairport.com/en/passengers/airport/airport-info_1",
+      "source_name": "Vienna Airport – Airport-Info",
+      "retrieved_at": "2026-11-28",
+      "lang": "en"
+    },
+    {
+      "id": "vie-general-service-counter-levels",
+      "text": "The Vienna Airport service counters are located in Terminal 1 (Departures, Level 1) and Terminal 3 (Arrivals, Level 0, and Departures, Level 1).",
+      "source_url": "https://www.viennaairport.com/jart/prj3/va/uploads/data-uploads/Passagier/N/Vienna_Airport_Guide_2026_EN.pdf",
+      "source_name": "Vienna Airport – Your Airport Guide (PDF, edition 10/2026)",
+      "retrieved_at": "2026-11-28",
+      "lang": "en"
+    },
+    {
+      "id": "vie-general-service-email",
+      "text": "Service enquiries to Vienna Airport can be sent by email to services@viennaairport.com.",
+      "source_url": "https://viennaairport.com/en/passengers/airport/airport-info_1",
+      "source_name": "Vienna Airport – Airport-Info",
+      "retrieved_at": "2026-11-28",
+      "lang": "en"
+    },
+    {
+      "id": "vie-general-contact-center",
+      "text": "The Vienna Airport Contact Center & Flight Information line is +43-1-7007-0, available from 6 a.m. to 10 p.m.; questions about your flight are answered there.",
+      "source_url": "https://viennaairport.com/en/contact",
+      "source_name": "Vienna Airport – Contact",
+      "retrieved_at": "2026-11-28",
+      "lang": "en"
+    },
+    {
+      "id": "vie-general-emergency-numbers",
+      "text": "Vienna Airport emergency numbers: fire department +43-1-7007-122, police +43-1-7007-133, ambulance +43-1-7007-144.",
+      "source_url": "https://viennaairport.com/en/contact",
+      "source_name": "Vienna Airport – Contact",
+      "retrieved_at": "2026-11-28",
+      "lang": "en"
+    },
+    {
+      "id": "vie-general-gate-display",
+      "text": "At Vienna Airport, your departure gate is displayed on the flight information monitors and website at least 70 minutes before departure.",
+      "source_url": "https://viennaairport.com/en/passengers/arrival__departure/transfer",
+      "source_name": "Vienna Airport – Connecting Flights",
+      "retrieved_at": "2026-11-28",
+      "lang": "en"
+    },
+    {
+      "id": "vie-general-transit-area-access",
+      "text": "At Vienna Airport, access to the area after the boarding pass check requires a valid boarding pass; it is not permitted for gate visits, except for parents for accompanying purposes (registered with the airline), shop suppliers and staff with valid ID.",
+      "source_url": "https://viennaairport.com/en/contact",
+      "source_name": "Vienna Airport – Contact",
+      "retrieved_at": "2026-11-28",
+      "lang": "en"
+    },
+    {
+      "id": "vie-general-transfer-shuttle",
+      "text": "A free transfer shuttle bus at Vienna Airport runs between the C/D piers and the F/G piers daily from 5:30 a.m. to 11:30 p.m., about every 10 minutes, with a transfer time of about 4 minutes.",
+      "source_url": "https://viennaairport.com/en/passengers/arrival__departure/transfer",
+      "source_name": "Vienna Airport – Connecting Flights",
+      "retrieved_at": "2026-11-28",
+      "lang": "en"
+    }
+  ]
+}

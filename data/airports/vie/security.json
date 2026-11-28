@@ -1,0 +1,190 @@
+{
+  "airport": "VIE",
+  "topic": "security",
+  "facts": [
+    {
+      "id": "vie-security-liquids-2000ml",
+      "text": "At the Vienna Airport security check, liquids in containers of up to 2000 ml and electrical/electronic devices may remain in your cabin bag.",
+      "source_url": "https://viennaairport.com/en/passengers/airport/security_control",
+      "source_name": "Vienna Airport – Security check",
+      "retrieved_at": "2026-11-28",
+      "lang": "en"
+    },
+    {
+      "id": "vie-security-personal-items",
+      "text": "At the Vienna Airport security check, personal items you carry (e.g. keys, wallet) go into your cabin bag, and outer clothing such as jackets and scarves is placed under the cabin bag in the tray.",
+      "source_url": "https://viennaairport.com/en/passengers/airport/security_control",
+      "source_name": "Vienna Airport – Security check",
+      "retrieved_at": "2026-11-28",
+      "lang": "en"
+    },
+    {
+      "id": "vie-security-thermos",
+      "text": "Thermos flasks must be empty when presented at the Vienna Airport security check; they can be refilled afterwards.",
+      "source_url": "https://viennaairport.com/en/passengers/airport/security_control",
+      "source_name": "Vienna Airport – Security check",
+      "retrieved_at": "2026-11-28",
+      "lang": "en"
+    },
+    {
+      "id": "vie-security-fragile-items",
+      "text": "Tell the Vienna Airport security staff about fragile items such as musical instruments or analogue films so they can be checked appropriately.",
+      "source_url": "https://viennaairport.com/en/passengers/airport/security_control",
+      "source_name": "Vienna Airport – Security check",
+      "retrieved_at": "2026-11-28",
+      "lang": "en"
+    },
+    {
+      "id": "vie-security-metal-detector",
+      "text": "All passengers at Vienna Airport security pass through a metal detector gate and are checked further if necessary; people with pacemakers should speak to the checkpoint staff.",
+      "source_url": "https://viennaairport.com/en/passengers/airport/security_control",
+      "source_name": "Vienna Airport – Security check",
+      "retrieved_at": "2026-11-28",
+      "lang": "en"
+    },
+    {
+      "id": "vie-security-xray-explosives",
+      "text": "At Vienna Airport security, cabin bags, liquids, electronic devices and items such as prams are X-rayed, and passengers and baggage may be given an explosives test at any time.",
+      "source_url": "https://viennaairport.com/en/passengers/airport/security_control",
+      "source_name": "Vienna Airport – Security check",
+      "retrieved_at": "2026-11-28",
+      "lang": "en"
+    },
+    {
+      "id": "vie-security-large-liquids",
+      "text": "All liquids are screened at Vienna Airport security; carrying large quantities of liquids makes additional screening, and therefore delays, more likely.",
+      "source_url": "https://viennaairport.com/en/passengers/airport/security_control",
+      "source_name": "Vienna Airport – Security check",
+      "retrieved_at": "2026-11-28",
+      "lang": "en"
+    },
+    {
+      "id": "vie-security-spreadable-food",
+      "text": "According to Vienna Airport's prohibited items list, hard sausage is allowed in hand luggage, but spreadable sausage only in containers of up to 100 ml in a 1-litre plastic bag.",
+      "source_url": "https://viennaairport.com/prohibited_items",
+      "source_name": "Vienna Airport – Prohibited items",
+      "retrieved_at": "2026-11-28",
+      "lang": "en"
+    },
+    {
+      "id": "vie-security-allowed-examples",
+      "text": "Vienna Airport's prohibited items list allows in hand luggage: disposable razors, umbrellas, solid food, solid lipstick, hair dryers, empty bottles, walking aids, solid medicines and Sachertorte; razor blades are prohibited in hand luggage.",
+      "source_url": "https://viennaairport.com/prohibited_items",
+      "source_name": "Vienna Airport – Prohibited items",
+      "retrieved_at": "2026-11-28",
+      "lang": "en"
+    },
+    {
+      "id": "vie-security-batteries-matches",
+      "text": "According to Vienna Airport, conventional and rechargeable (lithium-ion) batteries as in phones and cameras are allowed; matches are allowed in hand luggage, but survival lighters are prohibited in luggage.",
+      "source_url": "https://viennaairport.com/prohibited_items",
+      "source_name": "Vienna Airport – Prohibited items",
+      "retrieved_at": "2026-11-28",
+      "lang": "en"
+    },
+    {
+      "id": "vie-security-national-ban",
+      "text": "Under the Austrian Aviation Security Act, weapons, ammunition, war material, and shooting and explosive devices of all kinds are prohibited at Vienna Airport; if found in hand luggage or checked baggage, the police must be informed immediately.",
+      "source_url": "https://viennaairport.com/prohibited_items",
+      "source_name": "Vienna Airport – Prohibited items",
+      "retrieved_at": "2026-11-28",
+      "lang": "en"
+    },
+    {
+      "id": "vie-security-eu-lists",
+      "text": "The items that may not be carried in cabin baggage or hold baggage at Vienna Airport are listed in Attachments 4-C and 5-B of EU Regulation 2015/1998, available as PDFs on the Vienna Airport prohibited items page.",
+      "source_url": "https://viennaairport.com/prohibited_items",
+      "source_name": "Vienna Airport – Prohibited items",
+      "retrieved_at": "2026-11-28",
+      "lang": "en"
+    },
+    {
+      "id": "vie-security-not-listed-items",
+      "text": "At Vienna Airport, items and liquids not on the published list, or within the stated limits, may still be classified as prohibited for security reasons and rejected at the checkpoint.",
+      "source_url": "https://viennaairport.com/prohibited_items",
+      "source_name": "Vienna Airport – Prohibited items",
+      "retrieved_at": "2026-11-28",
+      "lang": "en"
+    },
+    {
+      "id": "vie-security-prohibited-item-options",
+      "text": "If a prohibited item is found at Vienna Airport security, VIAS can help you check it in afterwards, store it in a depot, or post it (max. A4 envelope) to an address of your choice; extra costs apply, and the Security Service Counters are at the checkpoints in Terminal 1 and Terminal 3.",
+      "source_url": "https://viennaairport.com/en/passengers/airport/security_control",
+      "source_name": "Vienna Airport – Security check",
+      "retrieved_at": "2026-11-28",
+      "lang": "en"
+    },
+    {
+      "id": "vie-security-dangerous-goods",
+      "text": "Dangerous goods such as mobility devices with built-in lithium batteries, avalanche backpacks, dry ice and car batteries are subject to airline-specific rules at Vienna Airport; check with your airline and tell them at check-in if you carry life jackets, avalanche backpacks or lithium batteries.",
+      "source_url": "https://viennaairport.com/en/passengers/airport/security_control",
+      "source_name": "Vienna Airport – Security check",
+      "retrieved_at": "2026-11-28",
+      "lang": "en"
+    },
+    {
+      "id": "vie-security-purchases-on-board",
+      "text": "Shopping, snacks and drinks bought at Vienna Airport after the boarding pass check and security may be taken on board in addition to your hand luggage; duty-free liquids such as perfume and spirits are packed in marked plastic bags at the checkout.",
+      "source_url": "https://viennaairport.com/en/approvedtofly",
+      "source_name": "Vienna Airport – Food and shopping may be taken on board",
+      "retrieved_at": "2026-11-28",
+      "lang": "en"
+    },
+    {
+      "id": "vie-security-ombudsman",
+      "text": "Vienna Airport's independent Security Ombudsman Service handles suggestions, complaints and questions about security checks only by email at ombudsstelle-sicherheit@viennaairport.com.",
+      "source_url": "https://viennaairport.com/en/passengers/airport/security_control",
+      "source_name": "Vienna Airport – Security check",
+      "retrieved_at": "2026-11-28",
+      "lang": "en"
+    },
+    {
+      "id": "vie-security-id-required",
+      "text": "When flying from Vienna Airport, even within the Schengen area and EU, you must carry a passport or valid identity card; a driver's licence is not a valid travel document.",
+      "source_url": "https://viennaairport.com/en/contact",
+      "source_name": "Vienna Airport – Contact",
+      "retrieved_at": "2026-11-28",
+      "lang": "en"
+    },
+    {
+      "id": "vie-security-passport-control-transfer",
+      "text": "At Vienna Airport, passport control is required when connecting from a Schengen airport to a non-Schengen destination or vice versa; it is normally not required if both airports are in Schengen, or if both are outside Schengen and you stay in the transit area.",
+      "source_url": "https://viennaairport.com/en/passengers/arrival__departure/transfer",
+      "source_name": "Vienna Airport – Connecting Flights",
+      "retrieved_at": "2026-11-28",
+      "lang": "en"
+    },
+    {
+      "id": "vie-security-ees-what",
+      "text": "The EU Entry/Exit System (EES) at Vienna Airport digitally records non-EU citizens at Schengen external borders, collecting biometric data such as fingerprints and facial images and gradually replacing passport stamping; it affects short-stay (C) visa holders and visa-exempt third-country nationals.",
+      "source_url": "https://viennaairport.com/en/passengers/arrival__departure/entry-exit_system",
+      "source_name": "Vienna Airport – Entry-Exit System",
+      "retrieved_at": "2026-11-28",
+      "lang": "en"
+    },
+    {
+      "id": "vie-security-ees-tips",
+      "text": "At Vienna Airport border control, EES-required travellers aged 12 and over should use the self-service pre-registration systems where available, and EU citizens aged 14 and over can use automated passport control where available; for EU citizens the process is unchanged.",
+      "source_url": "https://viennaairport.com/en/passengers/arrival__departure/entry-exit_system",
+      "source_name": "Vienna Airport – Entry-Exit System",
+      "retrieved_at": "2026-11-28",
+      "lang": "en"
+    },
+    {
+      "id": "vie-security-cash-declaration",
+      "text": "When entering or leaving the EU through Vienna Airport with more than €10,000 in cash or equivalent (e.g. traveller's cheques, gold), you must declare it to customs; forms are available at the customs counters or customs office.",
+      "source_url": "https://viennaairport.com/en/passengers/airport/customs",
+      "source_name": "Vienna Airport – Customs",
+      "retrieved_at": "2026-11-28",
+      "lang": "en"
+    },
+    {
+      "id": "vie-security-customs-office",
+      "text": "The customs office at Vienna Airport is in the arrivals hall on level 0 and gives information on travel, import and export regulations.",
+      "source_url": "https://viennaairport.com/en/passengers/airport/customs",
+      "source_name": "Vienna Airport – Customs",
+      "retrieved_at": "2026-11-28",
+      "lang": "en"
+    }
+  ]
+}

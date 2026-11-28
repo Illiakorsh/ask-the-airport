@@ -1,0 +1,150 @@
+{
+  "airport": "VIE",
+  "topic": "baggage",
+  "facts": [
+    {
+      "id": "vie-baggage-storage-location-hours",
+      "text": "Vienna Airport's Baggage Storage, Safe & Cloakroom service is in Terminal 3 and open daily from 5:30 a.m. to 11:30 p.m.",
+      "source_url": "https://viennaairport.com/en/passengers/arrival__departure/baggage/baggage_services",
+      "source_name": "Vienna Airport – Baggage Services",
+      "retrieved_at": "2026-11-28",
+      "lang": "en"
+    },
+    {
+      "id": "vie-baggage-storage-prices",
+      "text": "Vienna Airport baggage storage costs per calendar day: €5.00 per piece of hand luggage, €10.00 per piece of check-in luggage, €8.00 per safe, and €3.00 per clothing unit (e.g. coat, shoes, scarf, hat).",
+      "source_url": "https://viennaairport.com/en/passengers/arrival__departure/baggage/baggage_services",
+      "source_name": "Vienna Airport – Baggage Services",
+      "retrieved_at": "2026-11-28",
+      "lang": "en"
+    },
+    {
+      "id": "vie-baggage-storage-duration",
+      "text": "Luggage can be stored at Vienna Airport's baggage storage for up to 12 months; enquiries go to services@viennaairport.com.",
+      "source_url": "https://viennaairport.com/en/passengers/arrival__departure/baggage/baggage_services",
+      "source_name": "Vienna Airport – Baggage Services",
+      "retrieved_at": "2026-11-28",
+      "lang": "en"
+    },
+    {
+      "id": "vie-baggage-storage-counters-guide",
+      "text": "According to the Vienna Airport guide, luggage storage is available at the counter in Terminals 1 and 3.",
+      "source_url": "https://www.viennaairport.com/jart/prj3/va/uploads/data-uploads/Passagier/N/Vienna_Airport_Guide_2026_EN.pdf",
+      "source_name": "Vienna Airport – Your Airport Guide (PDF, edition 10/2026)",
+      "retrieved_at": "2026-11-28",
+      "lang": "en"
+    },
+    {
+      "id": "vie-baggage-large-luggage-storage",
+      "text": "Large luggage can be stored at Vienna Airport in the Baggage Service Center in Terminal 1 or at the bulky baggage counter in Terminal 3.",
+      "source_url": "https://viennaairport.com/en/passengers/arrival__departure/baggage/bulky_baggage__sports_equipment",
+      "source_name": "Vienna Airport – Bulky baggage & sports equipment",
+      "retrieved_at": "2026-11-28",
+      "lang": "en"
+    },
+    {
+      "id": "vie-baggage-bulky-baggage",
+      "text": "Bulky items such as surfboards, golf clubs, bicycles or musical instruments are checked in at the large baggage counters in Terminal 1 and Terminal 3 at Vienna Airport, after getting a tag at check-in and paying any airline fee.",
+      "source_url": "https://viennaairport.com/en/passengers/arrival__departure/baggage/bulky_baggage__sports_equipment",
+      "source_name": "Vienna Airport – Bulky baggage & sports equipment",
+      "retrieved_at": "2026-11-28",
+      "lang": "en"
+    },
+    {
+      "id": "vie-baggage-large-baggage-counter-hours",
+      "text": "The large baggage counters in Vienna Airport Terminal 1 and Terminal 3 are open 24 hours a day, 7 days a week; bicycle boxes cost €40.00 (or €49.00 for 'carton plus') with no reservation needed.",
+      "source_url": "https://viennaairport.com/en/passengers/arrival__departure/baggage/baggage_services",
+      "source_name": "Vienna Airport – Baggage Services",
+      "retrieved_at": "2026-11-28",
+      "lang": "en"
+    },
+    {
+      "id": "vie-baggage-wrapping",
+      "text": "Baggage wrapping at Vienna Airport is available at both baggage corners in Terminal 1 and at the Airport Services counter in Terminal 3 (Departures): €15 per hand luggage, €20 per checked bag, €30 for XL items.",
+      "source_url": "https://viennaairport.com/en/passengers/arrival__departure/baggage/baggage_services",
+      "source_name": "Vienna Airport – Baggage Services",
+      "retrieved_at": "2026-11-28",
+      "lang": "en"
+    },
+    {
+      "id": "vie-baggage-porter",
+      "text": "The Vienna Airport porter service costs €69 online (3 bags included) or €89 at the Airport Services counter, plus €6 per extra bag; email requests must be sent to services@viennaairport.com at least 72 hours before departure.",
+      "source_url": "https://viennaairport.com/en/passengers/arrival__departure/baggage/baggage_services",
+      "source_name": "Vienna Airport – Baggage Services",
+      "retrieved_at": "2026-11-28",
+      "lang": "en"
+    },
+    {
+      "id": "vie-baggage-trolleys",
+      "text": "Self-service luggage trolleys at Vienna Airport need a coin deposit (€1, €0.50, CZK 5, HUF 100, CHF 1 or US 25 cents), refunded on return.",
+      "source_url": "https://viennaairport.com/en/passengers/arrival__departure/baggage/baggage_services",
+      "source_name": "Vienna Airport – Baggage Services",
+      "retrieved_at": "2026-11-28",
+      "lang": "en"
+    },
+    {
+      "id": "vie-baggage-not-arrived",
+      "text": "If your checked baggage has not arrived at Vienna Airport, contact the organisation that handles baggage for your airline; the 'Baggage not arrived' page lists which one applies to each airline.",
+      "source_url": "https://viennaairport.com/en/passengers/airport/baggage_not_arrived_1",
+      "source_name": "Vienna Airport – Baggage not arrived",
+      "retrieved_at": "2026-11-28",
+      "lang": "en"
+    },
+    {
+      "id": "vie-baggage-aas-lost-found",
+      "text": "AAS Vienna lost and found (for some airlines at Vienna Airport): phone +43 6648356044, email lostandfound_vie@aas.aero, open 10:00 a.m. to 4:00 p.m.",
+      "source_url": "https://viennaairport.com/en/passengers/airport/baggage_not_arrived_1",
+      "source_name": "Vienna Airport – Baggage not arrived",
+      "retrieved_at": "2026-11-28",
+      "lang": "en"
+    },
+    {
+      "id": "vie-baggage-austrian-arrival-services",
+      "text": "Austrian Airlines arrival services at Vienna Airport handle missing baggage for Austrian flights: email arrival.services.vie@austrian.com, listed hours 05:00 a.m. to 00:00 (midnight), plus austrian.com/gepaeck.",
+      "source_url": "https://viennaairport.com/en/passengers/airport/baggage_not_arrived_1",
+      "source_name": "Vienna Airport – Baggage not arrived",
+      "retrieved_at": "2026-11-28",
+      "lang": "en"
+    },
+    {
+      "id": "vie-baggage-vie-handling-lost",
+      "text": "Vienna Airport Ground Handling Services lost baggage (for the airlines it handles): phone +43 1 700722624, email arrival.services@viennaairport.com, open 09:00 a.m. to 5:00 p.m.",
+      "source_url": "https://viennaairport.com/en/passengers/airport/baggage_not_arrived_1",
+      "source_name": "Vienna Airport – Baggage not arrived",
+      "retrieved_at": "2026-11-28",
+      "lang": "en"
+    },
+    {
+      "id": "vie-baggage-lost-in-flight-airline",
+      "text": "If your checked baggage is lost on the flight to Vienna, contact your airline; the Vienna Airport lost property office handles items lost in the terminals, grounds, CAT and arriving aircraft cabins.",
+      "source_url": "https://viennaairport.com/en/passengers/airport/lost_property__baggage/lost_property_office",
+      "source_name": "Vienna Airport – Lost property office",
+      "retrieved_at": "2026-11-28",
+      "lang": "en"
+    },
+    {
+      "id": "vie-baggage-checked-not-allowed",
+      "text": "Explosive, flammable, corrosive or magnetic substances are not allowed in checked baggage at Vienna Airport.",
+      "source_url": "https://viennaairport.com/en/passengers/airport/baggage",
+      "source_name": "Vienna Airport – Baggage",
+      "retrieved_at": "2026-11-28",
+      "lang": "en"
+    },
+    {
+      "id": "vie-baggage-packing-tips",
+      "text": "Vienna Airport advises labelling suitcases with name and address, keeping valuables, important documents and medication in hand luggage, locking suitcases, and removing old tags from previous trips.",
+      "source_url": "https://viennaairport.com/en/passengers/airport/security_control",
+      "source_name": "Vienna Airport – Security check",
+      "retrieved_at": "2026-11-28",
+      "lang": "en"
+    },
+    {
+      "id": "vie-baggage-allowance-airline",
+      "text": "Your baggage allowance at Vienna Airport is set by your airline and ticket fare and is shown in your ticket or booking confirmation; every airline sets a maximum weight and size.",
+      "source_url": "https://viennaairport.com/en/passengers/airport/security_control",
+      "source_name": "Vienna Airport – Security check",
+      "retrieved_at": "2026-11-28",
+      "lang": "en"
+    }
+  ]
+}

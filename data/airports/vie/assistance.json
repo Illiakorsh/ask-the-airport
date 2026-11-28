@@ -1,0 +1,206 @@
+{
+  "airport": "VIE",
+  "topic": "assistance",
+  "facts": [
+    {
+      "id": "vie-assistance-prm-services",
+      "text": "Vienna Airport offers passengers with reduced mobility (PRM) a personal escort, barrier-free stopping and parking spaces, parking discounts and apron transfer between terminal and aircraft.",
+      "source_url": "https://viennaairport.com/en/prm",
+      "source_name": "Vienna Airport – Accessible travel (PRM service)",
+      "retrieved_at": "2026-11-28",
+      "lang": "en"
+    },
+    {
+      "id": "vie-assistance-prm-free-24h",
+      "text": "All PRM assistance services at Vienna Airport are free of charge and available around the clock.",
+      "source_url": "https://viennaairport.com/en/prm",
+      "source_name": "Vienna Airport – Accessible travel (PRM service)",
+      "retrieved_at": "2026-11-28",
+      "lang": "en"
+    },
+    {
+      "id": "vie-assistance-how-to-book",
+      "text": "To book PRM assistance at Vienna Airport, tell your travel company or airline at least 48 hours before departure and state your mobility category (e.g. WCHR, WCHS, WCHC) when booking.",
+      "source_url": "https://viennaairport.com/en/prm",
+      "source_name": "Vienna Airport – Accessible travel (PRM service)",
+      "retrieved_at": "2026-11-28",
+      "lang": "en"
+    },
+    {
+      "id": "vie-assistance-no-booking",
+      "text": "If you have not pre-registered for assistance at Vienna Airport, go to your airline's check-in desk; you will still get help, but it may take longer.",
+      "source_url": "https://viennaairport.com/en/prm",
+      "source_name": "Vienna Airport – Accessible travel (PRM service)",
+      "retrieved_at": "2026-11-28",
+      "lang": "en"
+    },
+    {
+      "id": "vie-assistance-airline-forwarding",
+      "text": "For Vienna Airport PRM assistance, the airline forwards your request at least 36 hours before departure; missing or incorrect details can cause significant delays.",
+      "source_url": "https://viennaairport.com/en/passengers/airport/accessible_travel/prm_quality_standards",
+      "source_name": "Vienna Airport – PRM Quality Standards",
+      "retrieved_at": "2026-11-28",
+      "lang": "en"
+    },
+    {
+      "id": "vie-assistance-mobility-desks",
+      "text": "Vienna Airport has two Mobility Services Desks in Terminal 3: one on Level 0 (arrivals) and one on Level 1 (departures).",
+      "source_url": "https://viennaairport.com/en/passengers/accessible_travel/directions_to_the_tactile_guidance_system",
+      "source_name": "Vienna Airport – Directions to the tactile guidance system",
+      "retrieved_at": "2026-11-28",
+      "lang": "en"
+    },
+    {
+      "id": "vie-assistance-call-point",
+      "text": "Each Mobility Services Desk at Vienna Airport has a lowered counter with a telephone handset and an intercom call button; lift the handset or press the button to request assistance, also at short notice, 24/7.",
+      "source_url": "https://viennaairport.com/en/passengers/accessible_travel/directions_to_the_tactile_guidance_system",
+      "source_name": "Vienna Airport – Directions to the tactile guidance system",
+      "retrieved_at": "2026-11-28",
+      "lang": "en"
+    },
+    {
+      "id": "vie-assistance-tactile-guidance",
+      "text": "A tactile guidance system leads from the Terminal 3 entrances to the Vienna Airport mobility counters, which have an induction hearing loop and screens in Austrian and International Sign Language.",
+      "source_url": "https://viennaairport.com/en/passengers/airport/accessible_travel/accessible_facilities",
+      "source_name": "Vienna Airport – Accessible facilities",
+      "retrieved_at": "2026-11-28",
+      "lang": "en"
+    },
+    {
+      "id": "vie-assistance-tactile-routes",
+      "text": "Vienna Airport publishes step-by-step tactile routes from the taxi rank, drop-off points and the ÖBB and CAT platforms to the mobility desks; there are no routes to bus stops.",
+      "source_url": "https://viennaairport.com/en/passengers/accessible_travel/directions_to_the_tactile_guidance_system",
+      "source_name": "Vienna Airport – Directions to the tactile guidance system",
+      "retrieved_at": "2026-11-28",
+      "lang": "en"
+    },
+    {
+      "id": "vie-assistance-arrival-by-car",
+      "text": "If you are dropped off at Vienna Airport, use the marked free spaces near the terminal and arrivals hall, then report to the mobility service in the arrivals hall or Terminal 3, or to your airline's check-in counter.",
+      "source_url": "https://viennaairport.com/en/prm",
+      "source_name": "Vienna Airport – Accessible travel (PRM service)",
+      "retrieved_at": "2026-11-28",
+      "lang": "en"
+    },
+    {
+      "id": "vie-assistance-parking-intercom",
+      "text": "If you need help entering or leaving a Vienna Airport car park, press the intercom button at the entry or exit barriers to reach staff.",
+      "source_url": "https://viennaairport.com/en/prm",
+      "source_name": "Vienna Airport – Accessible travel (PRM service)",
+      "retrieved_at": "2026-11-28",
+      "lang": "en"
+    },
+    {
+      "id": "vie-assistance-accessible-parking",
+      "text": "Accessible parking at Vienna Airport: 18 spaces in Car Park 3 (deck 2), 18 in Car Park 4 (deck 0), 31 in Parking C and 6 in short-term K3, plus 3 drop-off spaces each at Terminal 1/1A/2 and Terminal 3.",
+      "source_url": "https://viennaairport.com/en/passengers/arrival__parking/disabled-accessible_parking",
+      "source_name": "Vienna Airport – Accessible parking",
+      "retrieved_at": "2026-11-28",
+      "lang": "en"
+    },
+    {
+      "id": "vie-assistance-parking-discount",
+      "text": "Disabled drivers get 50% off the standard rate in P3, P4 and Parking C at Vienna Airport (not for online bookings), and 50% off the first 2 hours in K3 and at departures; show a disability parking ID at the P Service Point or the Information Desks.",
+      "source_url": "https://viennaairport.com/en/passengers/arrival__parking/disabled-accessible_parking",
+      "source_name": "Vienna Airport – Accessible parking",
+      "retrieved_at": "2026-11-28",
+      "lang": "en"
+    },
+    {
+      "id": "vie-assistance-parking-questions",
+      "text": "For questions about accessible parking at Vienna Airport, call +43-1-7007-0 or use the contact form.",
+      "source_url": "https://viennaairport.com/en/passengers/arrival__parking/disabled-accessible_parking",
+      "source_name": "Vienna Airport – Accessible parking",
+      "retrieved_at": "2026-11-28",
+      "lang": "en"
+    },
+    {
+      "id": "vie-assistance-apron-transfer",
+      "text": "Vienna Airport's apron transfer service uses specially equipped minibuses to take passengers with reduced mobility between terminals, or between terminal and aircraft.",
+      "source_url": "https://viennaairport.com/en/prm",
+      "source_name": "Vienna Airport – Accessible travel (PRM service)",
+      "retrieved_at": "2026-11-28",
+      "lang": "en"
+    },
+    {
+      "id": "vie-assistance-short-waits",
+      "text": "Vienna Airport guarantees passengers with reduced mobility shorter waiting times at check-in, security and the gate.",
+      "source_url": "https://viennaairport.com/en/prm",
+      "source_name": "Vienna Airport – Accessible travel (PRM service)",
+      "retrieved_at": "2026-11-28",
+      "lang": "en"
+    },
+    {
+      "id": "vie-assistance-wait-standards",
+      "text": "For pre-registered PRM passengers departing Vienna Airport, 80% wait at most 10 minutes and all are picked up within 30 minutes; for unregistered passengers, all are picked up within 45 minutes.",
+      "source_url": "https://viennaairport.com/en/passengers/airport/accessible_travel/prm_quality_standards",
+      "source_name": "Vienna Airport – PRM Quality Standards",
+      "retrieved_at": "2026-11-28",
+      "lang": "en"
+    },
+    {
+      "id": "vie-assistance-provider",
+      "text": "Flughafen Wien AG has commissioned VIAS to provide PRM assistance at Vienna Airport under EU Regulation (EC) 1107/2006, which makes airports responsible for this assistance.",
+      "source_url": "https://viennaairport.com/en/passengers/airport/accessible_travel/prm_quality_standards",
+      "source_name": "Vienna Airport – PRM Quality Standards",
+      "retrieved_at": "2026-11-28",
+      "lang": "en"
+    },
+    {
+      "id": "vie-assistance-mobility-aids",
+      "text": "At Vienna Airport, mobility aids such as electric wheelchairs are handled on the ground if notified 48 hours in advance and if space and dangerous-goods rules allow; damaged or lost aids are temporarily replaced.",
+      "source_url": "https://viennaairport.com/en/passengers/airport/accessible_travel/prm_quality_standards",
+      "source_name": "Vienna Airport – PRM Quality Standards",
+      "retrieved_at": "2026-11-28",
+      "lang": "en"
+    },
+    {
+      "id": "vie-assistance-sign-language",
+      "text": "Deaf passengers at Vienna Airport are escorted on request, and staff at the mobility desk are trained in sign language.",
+      "source_url": "https://viennaairport.com/en/passengers/airport/accessible_travel/prm_quality_standards",
+      "source_name": "Vienna Airport – PRM Quality Standards",
+      "retrieved_at": "2026-11-28",
+      "lang": "en"
+    },
+    {
+      "id": "vie-assistance-aira-app",
+      "text": "Blind and low-vision passengers can use the Aira app free of charge at Vienna Airport to reach a trained visual interpreter via their phone camera (English, French and Spanish; iOS and Android).",
+      "source_url": "https://viennaairport.com/en/passengers/airport/disabled-accessible_travel",
+      "source_name": "Vienna Airport – Accessible travel",
+      "retrieved_at": "2026-11-28",
+      "lang": "en"
+    },
+    {
+      "id": "vie-assistance-sunflower",
+      "text": "Hidden Disabilities Sunflower products are available at the Vienna Airport service counters in Terminal 1, Terminal 3 Level 0 and Terminal 3 Level 1 from 05:30 to 22:15; the Sunflower does not give fast track, lounge or PRM priority.",
+      "source_url": "https://viennaairport.com/en/passengers/airport/disabled-accessible_travel",
+      "source_name": "Vienna Airport – Accessible travel",
+      "retrieved_at": "2026-11-28",
+      "lang": "en"
+    },
+    {
+      "id": "vie-assistance-prm-family-security",
+      "text": "Vienna Airport has a separate PRM and family entrance to security in Terminal 1, and a wide accessible PRM and family entrance at the Terminal 3 boarding pass control.",
+      "source_url": "https://viennaairport.com/en/passengers/airport/accessible_travel/accessible_facilities",
+      "source_name": "Vienna Airport – Accessible facilities",
+      "retrieved_at": "2026-11-28",
+      "lang": "en"
+    },
+    {
+      "id": "vie-assistance-accessible-kiosks",
+      "text": "Every 10th self-service check-in kiosk at Vienna Airport is lower and can be approached from the side for wheelchair users.",
+      "source_url": "https://viennaairport.com/en/passengers/airport/accessible_travel/accessible_facilities",
+      "source_name": "Vienna Airport – Accessible facilities",
+      "retrieved_at": "2026-11-28",
+      "lang": "en"
+    },
+    {
+      "id": "vie-assistance-accessible-transport",
+      "text": "CAT (City Airport Train) trains have ground-level entrances, wide aisles and dedicated PRM areas, and Vienna Airport Lines and Postbus buses have ramps or wheelchair lifts and wheelchair spaces.",
+      "source_url": "https://viennaairport.com/en/passengers/airport/accessible_travel/accessible_facilities",
+      "source_name": "Vienna Airport – Accessible facilities",
+      "retrieved_at": "2026-11-28",
+      "lang": "en"
+    }
+  ]
+}

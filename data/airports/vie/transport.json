@@ -1,0 +1,182 @@
+{
+  "airport": "VIE",
+  "topic": "transport",
+  "facts": [
+    {
+      "id": "vie-transport-cat-coaches",
+      "text": "The City Airport Train (CAT) between Vienna Airport and Wien Mitte is temporarily operating with premium coaches (buses) instead of trains.",
+      "source_url": "https://viennaairport.com/en/passengers/arrival__parking/city_airport_train_cat",
+      "source_name": "Vienna Airport – City Airport Train / CAT",
+      "retrieved_at": "2026-11-28",
+      "lang": "en"
+    },
+    {
+      "id": "vie-transport-cat-journey",
+      "text": "The CAT runs non-stop between Vienna Airport and Wien Mitte (Landstraße, on underground lines U3/U4) in 21 minutes.",
+      "source_url": "https://viennaairport.com/en/passengers/arrival__parking/city_airport_train_cat",
+      "source_name": "Vienna Airport – City Airport Train / CAT",
+      "retrieved_at": "2026-11-28",
+      "lang": "en"
+    },
+    {
+      "id": "vie-transport-cat-frequency",
+      "text": "The CAT from Vienna Airport runs every 12 minutes between 7 a.m. and 7 p.m. and otherwise every 15 minutes.",
+      "source_url": "https://viennaairport.com/en/passengers/arrival__parking/city_airport_train_cat",
+      "source_name": "Vienna Airport – City Airport Train / CAT",
+      "retrieved_at": "2026-11-28",
+      "lang": "en"
+    },
+    {
+      "id": "vie-transport-cat-hours",
+      "text": "The CAT runs daily between 05:30 and 23:37; the timetable lists the first departure from the airport at 06:10 and the last at 23:37, and the first from Wien Mitte at 05:30 and the last at 23:07.",
+      "source_url": "https://viennaairport.com/en/passengers/arrival__parking/city_airport_train_cat",
+      "source_name": "Vienna Airport – City Airport Train / CAT",
+      "retrieved_at": "2026-11-28",
+      "lang": "en"
+    },
+    {
+      "id": "vie-transport-cat-fares",
+      "text": "CAT fares between Vienna Airport and Wien Mitte are €14.90 one way and €24.90 return; 'CAT by bus' currently gives a 20% discount on tickets bought online.",
+      "source_url": "https://viennaairport.com/en/passengers/arrival__parking/city_airport_train_cat",
+      "source_name": "Vienna Airport – City Airport Train / CAT",
+      "retrieved_at": "2026-11-28",
+      "lang": "en"
+    },
+    {
+      "id": "vie-transport-cat-children-validity",
+      "text": "Children under 15 travel free on the CAT; online CAT tickets are valid for 6 months, tickets from the ticket office or machines for 30 days.",
+      "source_url": "https://viennaairport.com/en/passengers/arrival__parking/city_airport_train_cat",
+      "source_name": "Vienna Airport – City Airport Train / CAT",
+      "retrieved_at": "2026-11-28",
+      "lang": "en"
+    },
+    {
+      "id": "vie-transport-cat-tickets",
+      "text": "CAT tickets can be bought online, from CAT sales staff or ticket machines, and at the dedicated CAT counter in the Vienna Airport arrivals hall.",
+      "source_url": "https://viennaairport.com/en/passengers/arrival__parking/city_airport_train_cat",
+      "source_name": "Vienna Airport – City Airport Train / CAT",
+      "retrieved_at": "2026-11-28",
+      "lang": "en"
+    },
+    {
+      "id": "vie-transport-cat-wien-mitte",
+      "text": "The CAT stop at Wien Mitte is about a 10-minute walk from St Stephen's Cathedral and connects to tram, underground, bus and taxi.",
+      "source_url": "https://viennaairport.com/en/passengers/arrival__parking/city_airport_train_cat",
+      "source_name": "Vienna Airport – City Airport Train / CAT",
+      "retrieved_at": "2026-11-28",
+      "lang": "en"
+    },
+    {
+      "id": "vie-transport-cat-wifi",
+      "text": "The CAT coaches have free Wi-Fi, e-papers, power sockets and USB ports.",
+      "source_url": "https://viennaairport.com/en/passengers/arrival__parking/city_airport_train_cat",
+      "source_name": "Vienna Airport – City Airport Train / CAT",
+      "retrieved_at": "2026-11-28",
+      "lang": "en"
+    },
+    {
+      "id": "vie-transport-s7",
+      "text": "The S7 suburban train (Schnellbahn) runs from Vienna Airport to Wien Mitte in 25 minutes, every 30 minutes, with extra trains in rush hour.",
+      "source_url": "https://viennaairport.com/en/passengers/arrival__parking/s-bahn__suburban_railway",
+      "source_name": "Vienna Airport – Rail connections",
+      "retrieved_at": "2026-11-28",
+      "lang": "en"
+    },
+    {
+      "id": "vie-transport-railjet-hbf",
+      "text": "The ÖBB Railjet runs from Vienna Airport to Wien Hauptbahnhof (Vienna Central Station) in 15 minutes, every 30 minutes, and continues directly to St. Pölten, Linz, Salzburg, Innsbruck, Bregenz and Graz.",
+      "source_url": "https://viennaairport.com/en/passengers/arrival__parking/s-bahn__suburban_railway",
+      "source_name": "Vienna Airport – Rail connections",
+      "retrieved_at": "2026-11-28",
+      "lang": "en"
+    },
+    {
+      "id": "vie-transport-rail-fare",
+      "text": "Train fares from Vienna Airport to Wien Mitte or Wien Hauptbahnhof start from €4.10, including travel on the whole Vienna public transport network.",
+      "source_url": "https://viennaairport.com/en/passengers/arrival__parking/s-bahn__suburban_railway",
+      "source_name": "Vienna Airport – Rail connections",
+      "retrieved_at": "2026-11-28",
+      "lang": "en"
+    },
+    {
+      "id": "vie-transport-obb-tickets",
+      "text": "The ÖBB ticket counter is in the Vienna Airport arrivals hall, and ticket machines are in the arrivals hall, the passages to the platforms and on the platforms.",
+      "source_url": "https://viennaairport.com/en/passengers/arrival__parking/s-bahn__suburban_railway",
+      "source_name": "Vienna Airport – Rail connections",
+      "retrieved_at": "2026-11-28",
+      "lang": "en"
+    },
+    {
+      "id": "vie-transport-platform-access",
+      "text": "The train platforms at Vienna Airport are reached directly from the arrivals hall on a short, barrier-free and weather-protected route; ÖBB and CAT platforms are on Level U2, two floors below street level.",
+      "source_url": "https://viennaairport.com/en/passengers/arrival__parking/s-bahn__suburban_railway",
+      "source_name": "Vienna Airport – Rail connections",
+      "retrieved_at": "2026-11-28",
+      "lang": "en"
+    },
+    {
+      "id": "vie-transport-vab-lines",
+      "text": "Vienna Airport Bus lines: VAB1 to Westbahnhof via Hauptbahnhof (40 min), VAB2 to Morzinplatz/Schwedenplatz (20 min), VAB3 to Donauzentrum via VIC (40 min), VAB4 to Karlsplatz (25 min), VAB5 to Praterstern (30 min).",
+      "source_url": "https://viennaairport.com/en/passengers/arrival__parking/bus_connections",
+      "source_name": "Vienna Airport – Bus",
+      "retrieved_at": "2026-11-28",
+      "lang": "en"
+    },
+    {
+      "id": "vie-transport-vab-city-24h",
+      "text": "The Vienna Airport Bus reaches central Vienna (Morzinplatz/Schwedenplatz) around the clock in about 20 minutes, with half-hourly connections from Westbahnhof and Hauptbahnhof.",
+      "source_url": "https://viennaairport.com/en/passengers/arrival__parking/bus_connections",
+      "source_name": "Vienna Airport – Bus",
+      "retrieved_at": "2026-11-28",
+      "lang": "en"
+    },
+    {
+      "id": "vie-transport-bus-stops",
+      "text": "Bus platforms for Vienna Airport buses and regional buses, as well as the taxi ranks, are on Level 0 (arrivals level, street level).",
+      "source_url": "https://viennaairport.com/en/passengers/accessible_travel/directions_to_the_tactile_guidance_system",
+      "source_name": "Vienna Airport – Directions to the tactile guidance system",
+      "retrieved_at": "2026-11-28",
+      "lang": "en"
+    },
+    {
+      "id": "vie-transport-international-buses",
+      "text": "International buses from Vienna Airport (FlixBus, RegioJet, Slovak Lines) go to cities including Bratislava, Budapest, Prague, Brno, Munich and Zagreb.",
+      "source_url": "https://viennaairport.com/en/passengers/arrival__parking/bus_connections",
+      "source_name": "Vienna Airport – Bus",
+      "retrieved_at": "2026-11-28",
+      "lang": "en"
+    },
+    {
+      "id": "vie-transport-taxi-rank",
+      "text": "For a taxi or limousine from Vienna Airport, use only the taxi rank directly in front of the arrivals hall or the 'City Transfer' counters in the arrivals hall.",
+      "source_url": "https://viennaairport.com/en/passengers/arrival__parking/taxis__limousines",
+      "source_name": "Vienna Airport – Taxis & Limousines",
+      "retrieved_at": "2026-11-28",
+      "lang": "en"
+    },
+    {
+      "id": "vie-transport-taxi-touts",
+      "text": "Vienna Airport advises not to accept taxi offers from people approaching you in the arrivals hall; this is unauthorised solicitation, often without a business licence.",
+      "source_url": "https://viennaairport.com/en/passengers/arrival__parking/taxis__limousines",
+      "source_name": "Vienna Airport – Taxis & Limousines",
+      "retrieved_at": "2026-11-28",
+      "lang": "en"
+    },
+    {
+      "id": "vie-transport-taxi-companies",
+      "text": "Taxi and limousine companies at Vienna Airport: Airport Driver +43-1-22822, ATS Airport Transfer Service +43-1-7007-35905, Flughafentaxi ttc +43-1-7007-33141, and 40100 +43-1-40100.",
+      "source_url": "https://viennaairport.com/en/passengers/arrival__parking/taxis__limousines",
+      "source_name": "Vienna Airport – Taxis & Limousines",
+      "retrieved_at": "2026-11-28",
+      "lang": "en"
+    },
+    {
+      "id": "vie-transport-drop-off-ramp",
+      "text": "On the Vienna Airport departure ramp, each vehicle gets 10 minutes of free stopping once per day; from the second entry, €2.90 per 15 minutes is charged.",
+      "source_url": "https://viennaairport.com/en/passengers/arrival__parking",
+      "source_name": "Vienna Airport – Arrival & Parking",
+      "retrieved_at": "2026-11-28",
+      "lang": "en"
+    }
+  ]
+}
