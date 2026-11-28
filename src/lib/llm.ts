@@ -31,6 +31,10 @@ export function llmConfigured(): boolean {
   return cfg() !== null;
 }
 
+/** Tokens used by this server process (read by the evaluation harness through /api/eval/usage). */
+const usage = { requests: 0, tokens: 0 };
+export const usageTotals = () => ({ ...usage });
+
 async function post(path: string, body: unknown, timeoutMs: number) {
   const c = cfg();
   if (!c) throw new Error("LLM not configured");
@@ -41,8 +45,11 @@ async function post(path: string, body: unknown, timeoutMs: number) {
     signal: AbortSignal.timeout(timeoutMs),
     cache: "no-store",
   });
+  usage.requests++;
   if (!res.ok) throw new Error(`LLM HTTP ${res.status}`);
-  return res.json();
+  const data = await res.json();
+  usage.tokens += Number(data?.usage?.total_tokens ?? data?.usage?.prompt_tokens ?? 0);
+  return data;
 }
 
 export type Effort = "low" | "medium" | "high";

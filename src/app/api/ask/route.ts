@@ -31,7 +31,10 @@ function isFlightContext(x: unknown): x is FlightContext {
 }
 
 export async function POST(req: Request) {
-  const body = (await req.json().catch(() => ({}))) as { airport?: string; question?: string; locale?: Locale; flight?: unknown };
+  const body = (await req.json().catch(() => ({}))) as { airport?: string; question?: string; locale?: Locale; flight?: unknown; evalModels?: string[] };
+  // Evaluation only (scripts/eval): answer the same retrieval with several models. Ignored unless the
+  // server runs with EVAL_MODE=1, which is never set on Vercel.
+  const evalModels = process.env.EVAL_MODE === "1" && Array.isArray(body.evalModels) ? body.evalModels.filter((m) => typeof m === "string").slice(0, 3) : null;
   const question = (body.question ?? "").trim().slice(0, 500);
   const locale: Locale = body.locale && body.locale in LANG ? body.locale : "en";
   if (!isAirportCode(body.airport) || !question) return Response.json({ error: "bad_request" }, { status: 400 });
@@ -44,6 +47,12 @@ export async function POST(req: Request) {
     const none = () => Response.json({ status: "no_info", tier: "basic", answer: null, citations: [], map: noMap });
     if (!flightFacts.length || !llmConfigured()) return none();
     const name = getProfile(body.airport)?.name ?? body.airport;
+    if (evalModels) {
+      const results = Object.fromEntries(
+        await Promise.all(evalModels.map(async (m) => [m, await answerFrom(flightFacts, question, locale, name, true, m).catch((e) => ({ status: "error", error: String(e) }))])),
+      );
+      return Response.json({ eval: true, tier: "basic", results, offered: flightFacts });
+    }
     const r = await answerFrom(flightFacts, question, locale, name, true).catch(() => null);
     return r ? Response.json({ ...r, tier: "basic", map: noMap }) : none();
   }
@@ -78,6 +87,13 @@ export async function POST(req: Request) {
 
   // 2. Answer only from the given facts and cite their ids.
   const all: AnswerFact[] = [...flightFacts, ...hits.map((h) => publicFact(h.fact))];
+  if (evalModels) {
+    const results: Record<string, unknown> = {};
+    for (const m of evalModels) {
+      results[m] = await answerFrom(all, question, locale, AIRPORT_PROFILES[airport].name, false, m).catch((e) => ({ status: "error", error: String(e) }));
+    }
+    return json({ eval: true, mode, results, offered: all });
+  }
   try {
     return json(await answerFrom(all, question, locale, AIRPORT_PROFILES[airport].name, false));
   } catch {
@@ -91,7 +107,7 @@ export async function POST(req: Request) {
  * `flightOnly` (basic-guide airports) there are no airport facts at all, and anything about the
  * airport itself must come back as unanswerable.
  */
-async function answerFrom(all: AnswerFact[], question: string, locale: Locale, airportName: string, flightOnly: boolean) {
+async function answerFrom(all: AnswerFact[], question: string, locale: Locale, airportName: string, flightOnly: boolean, model?: string) {
   const factsBlock = all.map((f) => `[${f.id}] ${f.text}`).join("\n");
   const system = `You answer questions from a first-time air passenger about ${flightOnly ? `their flight from ${airportName}` : airportName}.
 Use ONLY the facts below. Never use general knowledge, never guess, never add details that the facts do not state.
@@ -106,7 +122,7 @@ Return ONLY JSON: {"answerable": boolean, "answer": string, "cited_ids": [fact i
 
 FACTS:
 ${factsBlock}`;
-  const r = await chatJSON([{ role: "system", content: system }, { role: "user", content: question }], isAnswer, { effort: "low" });
+  const r = await chatJSON([{ role: "system", content: system }, { role: "user", content: question }], isAnswer, { effort: "low", ...(model ? { models: [model] } : {}) });
   const valid = new Set(all.map((f) => f.id));
   const cited = r.cited_ids.filter((id) => valid.has(id));
   if (!r.answerable || !cited.length || !r.answer.trim()) return { status: "no_info" as const, answer: null, citations: [] };

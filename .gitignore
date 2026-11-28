@@ -43,3 +43,8 @@ next-env.d.ts
 !.env.example
 /public/maplibre/
 /public/tesseract/
+# evaluation working files (summary.md and clusters.json are committed)
+/eval/state.json
+/eval/results/*.jsonl
+/eval/results/questions.json
+/eval-pilot/
