@@ -254,7 +254,8 @@
       "wheelchair": "Jsem na invalidním vozíku. Potřebuji prosím asistenci.",
       "gate": "Kde je moje brána?",
       "bag": "Kde si mohu vyzvednout kufr?"
-    }
+    },
+    "specialChars": "Speciální písmena"
   },
   "demo": {
     "title": "Ovládání ukázky",
@@ -265,11 +266,9 @@
     "loadSample": "Načíst ukázkovou letenku"
   },
   "route": {
-    "use": "Použít moji polohu k určení doby cesty",
     "locating": "Hledáme trasu…",
-    "result": "Asi {min} min autem ({km} km). Přidali jsme čas na dopravu a cestu do terminálu.",
-    "error": "Trasu se nepodařilo zjistit. Vyberte prosím dobu cesty výše.",
-    "denied": "Poloha je vypnutá. Vyberte prosím dobu cesty výše.",
+    "error": "Trasu se nepodařilo zjistit. Nastavte prosím čas sami.",
+    "denied": "Poloha je vypnutá. Nastavte prosím čas sami.",
     "privacy": "Vaše poloha se použije jen jednou k výpočtu trasy a neukládá se."
   },
   "lang": {
@@ -281,5 +280,30 @@
     "back": "Zpět",
     "loading": "Načítání…",
     "minutes": "min"
+  },
+  "travel": {
+    "title": "Jak se dostanete na letiště?",
+    "locate": "Použít moji polohu",
+    "update": "Aktualizovat podle mé polohy",
+    "mode": {
+      "car": "Auto",
+      "transit": "Veřejná doprava",
+      "walk": "Pěšky",
+      "taxi": "Taxi"
+    },
+    "estimate": "odhad",
+    "yours": "váš čas",
+    "leaveAt": "Vyrazte z domova v {time}",
+    "checkTimetable": "Podívejte se do jízdního řádu",
+    "needLocation": "Pro odhad použijte svou polohu",
+    "transitNote": "Nemáme data z jízdních řádů, proto nevíme, jak dlouho trvá cesta veřejnou dopravou. Podívejte se do jízdního řádu a dobu cesty vyberte níže. Do té doby počítáme s {min} min.",
+    "manual": "Nastavit čas ručně",
+    "useEstimate": "Použít odhad",
+    "openMaps": "Otevřít v Mapách Google",
+    "how": {
+      "car": "Asi {min} min autem ({km} km) a k tomu čas na dopravu a parkování.",
+      "taxi": "Asi {min} min autem ({km} km) a k tomu čas na dopravu a vystoupení.",
+      "walk": "{km} km při rychlosti chůze 4,5 km/h."
+    }
   }
 }

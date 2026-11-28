@@ -254,7 +254,8 @@
       "wheelchair": "Uso cadeira de rodas. Preciso de assistência, por favor.",
       "gate": "Onde fica a minha porta de embarque?",
       "bag": "Onde posso levantar a minha mala?"
-    }
+    },
+    "specialChars": "Letras especiais"
   },
   "demo": {
     "title": "Controlo da demonstração",
@@ -265,11 +266,9 @@
     "loadSample": "Carregar bilhete de exemplo"
   },
   "route": {
-    "use": "Usar a minha localização para calcular o tempo de viagem",
     "locating": "A procurar o caminho…",
-    "result": "Cerca de {min} min de carro ({km} km). Acrescentámos tempo para o trânsito e para entrar no terminal.",
-    "error": "Não conseguimos obter um caminho. Escolha o tempo de viagem acima.",
-    "denied": "A localização está desligada. Escolha o tempo de viagem acima.",
+    "error": "Não conseguimos obter um caminho. Defina o tempo manualmente.",
+    "denied": "A localização está desligada. Defina o tempo manualmente.",
     "privacy": "A sua localização é usada uma vez para calcular o caminho e não é guardada."
   },
   "lang": {
@@ -281,5 +280,30 @@
     "back": "Voltar",
     "loading": "A carregar…",
     "minutes": "min"
+  },
+  "travel": {
+    "title": "Como vai chegar ao aeroporto?",
+    "locate": "Usar a minha localização",
+    "update": "Atualizar com a minha localização",
+    "mode": {
+      "car": "Carro",
+      "transit": "Transportes públicos",
+      "walk": "A pé",
+      "taxi": "Táxi"
+    },
+    "estimate": "estimativa",
+    "yours": "o seu tempo",
+    "leaveAt": "Saia de casa às {time}",
+    "checkTimetable": "Consulte os horários",
+    "needLocation": "Use a sua localização para estimar",
+    "transitNote": "Não temos dados de horários, por isso não sabemos quanto tempo demoram os transportes públicos. Consulte os horários e escolha o tempo de viagem abaixo. Até lá, planeamos com {min} min.",
+    "manual": "Definir o tempo manualmente",
+    "useEstimate": "Usar a estimativa",
+    "openMaps": "Abrir no Google Maps",
+    "how": {
+      "car": "Cerca de {min} min de carro ({km} km), mais tempo para o trânsito e o estacionamento.",
+      "taxi": "Cerca de {min} min de carro ({km} km), mais tempo para o trânsito e para sair do táxi.",
+      "walk": "{km} km a um ritmo de caminhada de 4,5 km/h."
+    }
   }
 }

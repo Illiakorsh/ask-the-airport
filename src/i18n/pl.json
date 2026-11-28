@@ -254,7 +254,8 @@
       "wheelchair": "Poruszam się na wózku inwalidzkim. Proszę o pomoc.",
       "gate": "Gdzie jest moje wyjście do samolotu?",
       "bag": "Gdzie mogę odebrać walizkę?"
-    }
+    },
+    "specialChars": "Znaki specjalne"
   },
   "demo": {
     "title": "Sterowanie demo",
@@ -265,11 +266,9 @@
     "loadSample": "Wczytaj przykładowy bilet"
   },
   "route": {
-    "use": "Użyj mojej lokalizacji, aby ustalić czas dojazdu",
     "locating": "Szukamy trasy…",
-    "result": "Około {min} min samochodem ({km} km). Doliczyliśmy czas na korki i dojście do terminalu.",
-    "error": "Nie udało się wyznaczyć trasy. Proszę wybrać czas dojazdu powyżej.",
-    "denied": "Lokalizacja jest wyłączona. Proszę wybrać czas dojazdu powyżej.",
+    "error": "Nie udało się wyznaczyć trasy. Proszę ustawić czas samodzielnie.",
+    "denied": "Lokalizacja jest wyłączona. Proszę ustawić czas samodzielnie.",
     "privacy": "Lokalizacja jest użyta jeden raz do wyznaczenia trasy i nie jest zapisywana."
   },
   "lang": {
@@ -281,5 +280,30 @@
     "back": "Wstecz",
     "loading": "Ładowanie…",
     "minutes": "min"
+  },
+  "travel": {
+    "title": "Jak dotrą Państwo na lotnisko?",
+    "locate": "Użyj mojej lokalizacji",
+    "update": "Zaktualizuj według mojej lokalizacji",
+    "mode": {
+      "car": "Samochód",
+      "transit": "Transport publiczny",
+      "walk": "Pieszo",
+      "taxi": "Taksówka"
+    },
+    "estimate": "szacunek",
+    "yours": "własny czas",
+    "leaveAt": "Proszę wyjść z domu o {time}",
+    "checkTimetable": "Proszę sprawdzić rozkład jazdy",
+    "needLocation": "Proszę użyć lokalizacji, aby oszacować",
+    "transitNote": "Nie mamy danych z rozkładów jazdy, więc nie wiemy, ile trwa dojazd transportem publicznym. Proszę sprawdzić rozkład jazdy i wybrać czas dojazdu poniżej. Do tego czasu liczymy {min} min.",
+    "manual": "Ustaw czas samodzielnie",
+    "useEstimate": "Użyj szacunku",
+    "openMaps": "Otwórz w Mapach Google",
+    "how": {
+      "car": "Około {min} min samochodem ({km} km) plus czas na korki i parkowanie.",
+      "taxi": "Około {min} min samochodem ({km} km) plus czas na korki i wysiadanie.",
+      "walk": "{km} km w tempie marszu 4,5 km/h."
+    }
   }
 }

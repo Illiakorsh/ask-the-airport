@@ -254,7 +254,8 @@
       "wheelchair": "Som na invalidnom vozíku a potrebujem asistenciu, prosím.",
       "gate": "Kde nájdem svoju bránu?",
       "bag": "Kde si môžem vyzdvihnúť svoj kufor?"
-    }
+    },
+    "specialChars": "Špeciálne písmená"
   },
   "demo": {
     "title": "Ovládanie ukážky",
@@ -265,11 +266,9 @@
     "loadSample": "Načítať ukážkovú letenku"
   },
   "route": {
-    "use": "Nastaviť čas cesty podľa mojej polohy",
     "locating": "Hľadáme trasu…",
-    "result": "Približne {min} min autom ({km} km). Pridali sme čas na dopravu a cestu do terminálu.",
-    "error": "Trasu sa nepodarilo nájsť. Vyberte, prosím, čas cesty vyššie.",
-    "denied": "Poloha je vypnutá. Vyberte, prosím, čas cesty vyššie.",
+    "error": "Trasu sa nepodarilo nájsť. Nastavte, prosím, čas sami.",
+    "denied": "Poloha je vypnutá. Nastavte, prosím, čas sami.",
     "privacy": "Vašu polohu použijeme iba raz na výpočet trasy a neukladáme ju."
   },
   "lang": {
@@ -281,5 +280,33 @@
     "back": "Späť",
     "loading": "Načítava sa…",
     "minutes": "min"
+  },
+  "travel": {
+    "title": "Ako sa dostanete na letisko?",
+    "locate": "Použiť moju polohu",
+    "update": "Aktualizovať podľa mojej polohy",
+    "mode": {
+      "car": "Auto",
+      "transit": "Verejná doprava",
+      "walk": "Pešo",
+      "taxi": "Taxi"
+    },
+    "estimate": "odhad",
+    "yours": "váš čas",
+    "leaveAt": "Vyrazte z domu o {time}",
+    "checkTimetable": "Pozrite si cestovný poriadok",
+    "needLocation": "Na odhad použite svoju polohu",
+    "transitNote": "Nemáme údaje z cestovných poriadkov, preto nevieme povedať, ako dlho trvá cesta verejnou dopravou. Pozrite si cestovný poriadok a čas cesty vyberte nižšie. Dovtedy počítame s {min} min.",
+    "manual": "Nastaviť čas ručne",
+    "useEstimate": "Použiť odhad",
+    "openMaps": "Otvoriť v Mapách Google",
+    "how": {
+      "car": "Približne {min} min autom ({km} km) plus čas na dopravu a parkovanie.",
+      "taxi": "Približne {min} min autom ({km} km) plus čas na dopravu a vystúpenie.",
+      "walk": "{km} km pri rýchlosti chôdze 4,5 km/h."
+    }
+  },
+  "staffSide": {
+    "typeHere": "Napíšte odpoveď sem, prosím"
   }
 }

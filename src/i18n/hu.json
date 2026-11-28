@@ -254,7 +254,8 @@
       "wheelchair": "Kerekesszéket használok. Segítségre van szükségem, kérem.",
       "gate": "Hol van a kapum?",
       "bag": "Hol vehetem át a bőröndömet?"
-    }
+    },
+    "specialChars": "Különleges betűk"
   },
   "demo": {
     "title": "Bemutató vezérlése",
@@ -265,11 +266,9 @@
     "loadSample": "Mintajegy betöltése"
   },
   "route": {
-    "use": "Helyzetem használata az utazási idő beállításához",
     "locating": "Útvonal keresése…",
-    "result": "Kb. {min} perc autóval ({km} km). Hozzáadtunk időt a forgalomra és a terminálba jutásra.",
-    "error": "Nem sikerült útvonalat tervezni. Kérjük, válassza ki fent az utazási időt.",
-    "denied": "A helymeghatározás ki van kapcsolva. Kérjük, válassza ki fent az utazási időt.",
+    "error": "Nem sikerült útvonalat tervezni. Kérjük, állítsa be az időt kézzel.",
+    "denied": "A helymeghatározás ki van kapcsolva. Kérjük, állítsa be az időt kézzel.",
     "privacy": "A helyzetét csak egyszer használjuk az útvonal kiszámításához, és nem tároljuk."
   },
   "lang": {
@@ -281,5 +280,30 @@
     "back": "Vissza",
     "loading": "Betöltés…",
     "minutes": "perc"
+  },
+  "travel": {
+    "title": "Hogyan jut el a repülőtérre?",
+    "locate": "Helyzetem használata",
+    "update": "Frissítés a helyzetem alapján",
+    "mode": {
+      "car": "Autó",
+      "transit": "Tömegközlekedés",
+      "walk": "Gyalog",
+      "taxi": "Taxi"
+    },
+    "estimate": "becslés",
+    "yours": "saját idő",
+    "leaveAt": "Induljon el otthonról {time}-kor",
+    "checkTimetable": "Nézze meg a menetrendet",
+    "needLocation": "A becsléshez használja a helyzetét",
+    "transitNote": "Nincsenek menetrendi adataink, ezért nem tudjuk megmondani, mennyi ideig tart az út tömegközlekedéssel. Nézze meg a menetrendet, és lent válassza ki az utazási időt. Addig {min} perccel számolunk.",
+    "manual": "Idő beállítása kézzel",
+    "useEstimate": "Becslés használata",
+    "openMaps": "Megnyitás a Google Térképben",
+    "how": {
+      "car": "Kb. {min} perc autóval ({km} km), plusz idő a forgalomra és a parkolásra.",
+      "taxi": "Kb. {min} perc autóval ({km} km), plusz idő a forgalomra és a kiszállásra.",
+      "walk": "{km} km 4,5 km/h-s gyalogos tempóval."
+    }
   }
 }

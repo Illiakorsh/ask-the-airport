@@ -254,7 +254,8 @@
       "wheelchair": "Sono in sedia a rotelle. Ho bisogno di assistenza, per favore.",
       "gate": "Dov'è il mio gate?",
       "bag": "Dove posso ritirare la mia valigia?"
-    }
+    },
+    "specialChars": "Lettere speciali"
   },
   "demo": {
     "title": "Controllo demo",
@@ -265,11 +266,9 @@
     "loadSample": "Carica biglietto di esempio"
   },
   "route": {
-    "use": "Usa la mia posizione per il tempo di viaggio",
     "locating": "Cerco il percorso…",
-    "result": "Circa {min} min in auto ({km} km). Abbiamo aggiunto tempo per il traffico e per entrare nel terminal.",
-    "error": "Non siamo riusciti a calcolare il percorso. Scelga il tempo di viaggio qui sopra.",
-    "denied": "La posizione è disattivata. Scelga il tempo di viaggio qui sopra.",
+    "error": "Non siamo riusciti a calcolare il percorso. Imposti il tempo da sé.",
+    "denied": "La posizione è disattivata. Imposti il tempo da sé.",
     "privacy": "La sua posizione viene usata una sola volta per calcolare il percorso e non viene salvata."
   },
   "lang": {
@@ -281,5 +280,30 @@
     "back": "Indietro",
     "loading": "Caricamento…",
     "minutes": "min"
+  },
+  "travel": {
+    "title": "Come arriverà in aeroporto?",
+    "locate": "Usa la mia posizione",
+    "update": "Aggiorna con la mia posizione",
+    "mode": {
+      "car": "Auto",
+      "transit": "Mezzi pubblici",
+      "walk": "A piedi",
+      "taxi": "Taxi"
+    },
+    "estimate": "stima",
+    "yours": "il suo tempo",
+    "leaveAt": "Esca di casa alle {time}",
+    "checkTimetable": "Controlli l'orario",
+    "needLocation": "Usi la sua posizione per una stima",
+    "transitNote": "Non abbiamo dati sugli orari, quindi non possiamo dire quanto tempo richiedono i mezzi pubblici. Controlli l'orario e scelga il tempo di viaggio qui sotto. Nel frattempo calcoliamo {min} min.",
+    "manual": "Imposta il tempo manualmente",
+    "useEstimate": "Usa la stima",
+    "openMaps": "Apri in Google Maps",
+    "how": {
+      "car": "Circa {min} min in auto ({km} km), più il tempo per il traffico e il parcheggio.",
+      "taxi": "Circa {min} min in auto ({km} km), più il tempo per il traffico e la discesa.",
+      "walk": "{km} km a un passo di 4,5 km/h."
+    }
   }
 }

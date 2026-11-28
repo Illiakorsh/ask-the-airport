@@ -254,7 +254,8 @@
       "wheelchair": "Je suis en fauteuil roulant. J'ai besoin d'assistance, s'il vous plaît.",
       "gate": "Où se trouve ma porte d'embarquement ?",
       "bag": "Où puis-je récupérer ma valise ?"
-    }
+    },
+    "specialChars": "Lettres spéciales"
   },
   "demo": {
     "title": "Contrôle de la démo",
@@ -265,11 +266,9 @@
     "loadSample": "Charger un billet d'exemple"
   },
   "route": {
-    "use": "Utiliser ma position pour le temps de trajet",
     "locating": "Recherche de l'itinéraire…",
-    "result": "Environ {min} min en voiture ({km} km). Nous avons ajouté du temps pour la circulation et pour entrer dans le terminal.",
-    "error": "Nous n'avons pas pu calculer d'itinéraire. Veuillez choisir votre temps de trajet ci-dessus.",
-    "denied": "La localisation est désactivée. Veuillez choisir votre temps de trajet ci-dessus.",
+    "error": "Nous n'avons pas pu calculer d'itinéraire. Veuillez régler le temps vous-même.",
+    "denied": "La localisation est désactivée. Veuillez régler le temps vous-même.",
     "privacy": "Votre position est utilisée une seule fois pour calculer l'itinéraire et n'est pas enregistrée."
   },
   "lang": {
@@ -281,5 +280,30 @@
     "back": "Retour",
     "loading": "Chargement…",
     "minutes": "min"
+  },
+  "travel": {
+    "title": "Comment allez-vous à l'aéroport ?",
+    "locate": "Utiliser ma position",
+    "update": "Mettre à jour avec ma position",
+    "mode": {
+      "car": "Voiture",
+      "transit": "Transports en commun",
+      "walk": "À pied",
+      "taxi": "Taxi"
+    },
+    "estimate": "estimation",
+    "yours": "votre temps",
+    "leaveAt": "Partez de chez vous à {time}",
+    "checkTimetable": "Consultez les horaires",
+    "needLocation": "Utilisez votre position pour une estimation",
+    "transitNote": "Nous n'avons pas de données d'horaires, nous ne pouvons donc pas dire combien de temps prennent les transports en commun. Consultez les horaires et choisissez votre temps de trajet ci-dessous. En attendant, nous comptons {min} min.",
+    "manual": "Régler le temps vous-même",
+    "useEstimate": "Utiliser l'estimation",
+    "openMaps": "Ouvrir dans Google Maps",
+    "how": {
+      "car": "Environ {min} min en voiture ({km} km), plus du temps pour la circulation et le stationnement.",
+      "taxi": "Environ {min} min en voiture ({km} km), plus du temps pour la circulation et la dépose.",
+      "walk": "{km} km à une allure de marche de 4,5 km/h."
+    }
   }
 }

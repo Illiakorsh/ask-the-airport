@@ -7,7 +7,11 @@
     "themeLight": "Light",
     "themeDark": "Dark"
   },
-  "nav": { "trip": "My trip", "ask": "Ask", "staff": "Talk to staff" },
+  "nav": {
+    "trip": "My trip",
+    "ask": "Ask",
+    "staff": "Talk to staff"
+  },
   "airport": {
     "choose": "Which airport are you flying from?",
     "VIE": "Vienna",
@@ -172,12 +176,30 @@
     }
   },
   "rights": {
-    "care": { "title": "Meals, drinks and two calls or emails", "cond": "When the delay is at least 2 h (flights up to 1500 km), 3 h (1500–3500 km) or 4 h (longer), or the flight is cancelled." },
-    "hotel": { "title": "Hotel and transport to it", "cond": "When you have to wait overnight for the new departure." },
-    "refund": { "title": "Your money back or a new flight", "cond": "When the flight is cancelled, or delayed by at least 5 hours (refund)." },
-    "compensation": { "title": "Compensation of €250, €400 or €600", "cond": "Depends on distance. Not owed if you were told 14 days or more in advance, or if the cancellation was caused by extraordinary circumstances (such as bad weather)." },
-    "priority": { "title": "Priority and care for passengers with reduced mobility", "cond": "Airlines must give priority to people with reduced mobility and their companions." },
-    "assistance": { "title": "Free assistance at the airport", "cond": "For passengers with reduced mobility. Best if you notified the airline 48 hours ahead, but the airport must make reasonable efforts even without notice." },
+    "care": {
+      "title": "Meals, drinks and two calls or emails",
+      "cond": "When the delay is at least 2 h (flights up to 1500 km), 3 h (1500–3500 km) or 4 h (longer), or the flight is cancelled."
+    },
+    "hotel": {
+      "title": "Hotel and transport to it",
+      "cond": "When you have to wait overnight for the new departure."
+    },
+    "refund": {
+      "title": "Your money back or a new flight",
+      "cond": "When the flight is cancelled, or delayed by at least 5 hours (refund)."
+    },
+    "compensation": {
+      "title": "Compensation of €250, €400 or €600",
+      "cond": "Depends on distance. Not owed if you were told 14 days or more in advance, or if the cancellation was caused by extraordinary circumstances (such as bad weather)."
+    },
+    "priority": {
+      "title": "Priority and care for passengers with reduced mobility",
+      "cond": "Airlines must give priority to people with reduced mobility and their companions."
+    },
+    "assistance": {
+      "title": "Free assistance at the airport",
+      "cond": "For passengers with reduced mobility. Best if you notified the airline 48 hours ahead, but the airport must make reasonable efforts even without notice."
+    },
     "scope": "These rules apply because your flight departs from an airport in the EU.",
     "distance": "Your flight is about {km} km.",
     "distanceUnknown": "We do not know the flight distance, so we show all conditions.",
@@ -232,7 +254,8 @@
       "wheelchair": "I use a wheelchair. I need assistance, please.",
       "gate": "Where is my gate?",
       "bag": "Where can I collect my suitcase?"
-    }
+    },
+    "specialChars": "Special letters"
   },
   "demo": {
     "title": "Demo control",
@@ -243,13 +266,47 @@
     "loadSample": "Load sample ticket"
   },
   "route": {
-    "use": "Use my location to set travel time",
     "locating": "Finding the route…",
-    "result": "About {min} min by car ({km} km). We added time for traffic and getting into the terminal.",
-    "error": "We could not get a route. Please choose your travel time above.",
-    "denied": "Location is off. Please choose your travel time above.",
+    "error": "We could not get a route. Please set the time yourself.",
+    "denied": "Location is off. Please set the time yourself.",
     "privacy": "Your location is used once to calculate the route and is not stored."
   },
-  "lang": { "sk": "Slovak", "de": "German" },
-  "common": { "close": "Close", "back": "Back", "loading": "Loading…", "minutes": "min" }
+  "lang": {
+    "sk": "Slovak",
+    "de": "German"
+  },
+  "common": {
+    "close": "Close",
+    "back": "Back",
+    "loading": "Loading…",
+    "minutes": "min"
+  },
+  "travel": {
+    "title": "How will you get to the airport?",
+    "locate": "Use my location",
+    "update": "Update from my location",
+    "mode": {
+      "car": "Car",
+      "transit": "Public transport",
+      "walk": "Walking",
+      "taxi": "Taxi"
+    },
+    "estimate": "estimate",
+    "yours": "your time",
+    "leaveAt": "Leave home at {time}",
+    "checkTimetable": "Check the timetable",
+    "needLocation": "Use your location to estimate",
+    "transitNote": "We have no timetable data, so we cannot say how long public transport takes. Check the timetable and choose your travel time below. Until then we plan with {min} min.",
+    "manual": "Set the time yourself",
+    "useEstimate": "Use the estimate",
+    "openMaps": "Open in Google Maps",
+    "how": {
+      "car": "About {min} min driving ({km} km), plus time for traffic and parking.",
+      "taxi": "About {min} min driving ({km} km), plus time for traffic and drop-off.",
+      "walk": "{km} km at a walking pace of 4.5 km/h."
+    }
+  },
+  "staffSide": {
+    "typeHere": "Please type your reply here"
+  }
 }

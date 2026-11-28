@@ -254,7 +254,8 @@
       "wheelchair": "Ich sitze im Rollstuhl und bräuchte bitte Unterstützung.",
       "gate": "Wo finde ich mein Gate?",
       "bag": "Wo kann ich meinen Koffer abholen?"
-    }
+    },
+    "specialChars": "Sonderzeichen"
   },
   "demo": {
     "title": "Demo-Steuerung",
@@ -265,11 +266,9 @@
     "loadSample": "Beispielticket laden"
   },
   "route": {
-    "use": "Fahrzeit über meinen Standort ermitteln",
     "locating": "Route wird gesucht…",
-    "result": "Etwa {min} Min. mit dem Auto ({km} km). Wir haben Zeit für Verkehr und den Weg ins Terminal eingeplant.",
-    "error": "Wir konnten keine Route finden. Bitte wählen Sie Ihre Fahrzeit oben aus.",
-    "denied": "Standort ist ausgeschaltet. Bitte wählen Sie Ihre Fahrzeit oben aus.",
+    "error": "Wir konnten keine Route finden. Bitte legen Sie die Zeit selbst fest.",
+    "denied": "Standort ist ausgeschaltet. Bitte legen Sie die Zeit selbst fest.",
     "privacy": "Ihr Standort wird einmal zur Berechnung der Route verwendet und nicht gespeichert."
   },
   "lang": {
@@ -281,5 +280,33 @@
     "back": "Zurück",
     "loading": "Wird geladen…",
     "minutes": "Min."
+  },
+  "travel": {
+    "title": "Wie kommen Sie zum Flughafen?",
+    "locate": "Meinen Standort verwenden",
+    "update": "Mit meinem Standort aktualisieren",
+    "mode": {
+      "car": "Auto",
+      "transit": "Öffentliche Verkehrsmittel",
+      "walk": "Zu Fuß",
+      "taxi": "Taxi"
+    },
+    "estimate": "Schätzung",
+    "yours": "Ihre Zeit",
+    "leaveAt": "Fahren Sie um {time} von zu Hause los",
+    "checkTimetable": "Fahrplan prüfen",
+    "needLocation": "Für eine Schätzung Ihren Standort verwenden",
+    "transitNote": "Wir haben keine Fahrplandaten und können daher nicht sagen, wie lange die Fahrt mit öffentlichen Verkehrsmitteln dauert. Prüfen Sie den Fahrplan und wählen Sie unten Ihre Fahrzeit. Bis dahin planen wir mit {min} Min.",
+    "manual": "Zeit selbst festlegen",
+    "useEstimate": "Schätzung verwenden",
+    "openMaps": "In Google Maps öffnen",
+    "how": {
+      "car": "Etwa {min} Min. mit dem Auto ({km} km), plus Zeit für Verkehr und Parken.",
+      "taxi": "Etwa {min} Min. mit dem Auto ({km} km), plus Zeit für Verkehr und Aussteigen.",
+      "walk": "{km} km bei einem Gehtempo von 4,5 km/h."
+    }
+  },
+  "staffSide": {
+    "typeHere": "Bitte schreiben Sie Ihre Antwort hier"
   }
 }

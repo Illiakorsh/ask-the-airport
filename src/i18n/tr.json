@@ -254,7 +254,8 @@
       "wheelchair": "Tekerlekli sandalye kullanıyorum. Yardıma ihtiyacım var, lütfen.",
       "gate": "Kapım nerede?",
       "bag": "Bavulumu nereden alabilirim?"
-    }
+    },
+    "specialChars": "Özel harfler"
   },
   "demo": {
     "title": "Demo kontrolü",
@@ -265,11 +266,9 @@
     "loadSample": "Örnek bileti yükle"
   },
   "route": {
-    "use": "Yolculuk süresi için konumumu kullan",
     "locating": "Rota bulunuyor…",
-    "result": "Arabayla yaklaşık {min} dk ({km} km). Trafik ve terminale giriş için ek süre ekledik.",
-    "error": "Rota bulamadık. Lütfen yukarıdan yolculuk sürenizi seçin.",
-    "denied": "Konum kapalı. Lütfen yukarıdan yolculuk sürenizi seçin.",
+    "error": "Rota bulamadık. Lütfen süreyi kendiniz ayarlayın.",
+    "denied": "Konum kapalı. Lütfen süreyi kendiniz ayarlayın.",
     "privacy": "Konumunuz rotayı hesaplamak için bir kez kullanılır ve kaydedilmez."
   },
   "lang": {
@@ -281,5 +280,30 @@
     "back": "Geri",
     "loading": "Yükleniyor…",
     "minutes": "dk"
+  },
+  "travel": {
+    "title": "Havalimanına nasıl gideceksiniz?",
+    "locate": "Konumumu kullan",
+    "update": "Konumuma göre güncelle",
+    "mode": {
+      "car": "Araba",
+      "transit": "Toplu taşıma",
+      "walk": "Yürüyerek",
+      "taxi": "Taksi"
+    },
+    "estimate": "tahmin",
+    "yours": "sizin süreniz",
+    "leaveAt": "Evden {time} saatinde çıkın",
+    "checkTimetable": "Sefer saatlerine bakın",
+    "needLocation": "Tahmin için konumunuzu kullanın",
+    "transitNote": "Sefer saati verimiz olmadığı için toplu taşımayla yolculuğun ne kadar süreceğini söyleyemiyoruz. Sefer saatlerine bakın ve yolculuk sürenizi aşağıdan seçin. O zamana kadar {min} dk ile planlıyoruz.",
+    "manual": "Süreyi kendiniz ayarlayın",
+    "useEstimate": "Tahmini kullan",
+    "openMaps": "Google Haritalar'da aç",
+    "how": {
+      "car": "Arabayla yaklaşık {min} dk ({km} km), artı trafik ve park için süre.",
+      "taxi": "Arabayla yaklaşık {min} dk ({km} km), artı trafik ve inme için süre.",
+      "walk": "Saatte 4,5 km yürüme hızıyla {km} km."
+    }
   }
 }
