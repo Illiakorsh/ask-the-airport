@@ -1,0 +1,44 @@
+{
+  "VIE": {
+    "answer": [
+      "Is there a pharmacy?",
+      "How do I get to the city centre?",
+      "Can I take liquids through security?",
+      "Where can I leave my luggage?",
+      "Is there free Wi-Fi?",
+      "Is there a prayer room?",
+      "Where can I get cash?",
+      "Where is the lost property office?",
+      "How do I book wheelchair assistance?",
+      "Where do I find a taxi?",
+      "How early should I be at the airport?",
+      "Where can I smoke?"
+    ],
+    "refuse": [
+      "Is there a casino?",
+      "Is there a swimming pool?",
+      "What is the weather in London?",
+      "Is there a cinema?",
+      "Can I smoke on the plane?",
+      "Is there a gym?",
+      "Where is the nearest IKEA?",
+      "Can I bring my dog into the lounge?"
+    ]
+  },
+  "KSC": {
+    "answer": [
+      "How do I get to the airport by bus?",
+      "Can I buy a bus ticket from the driver?",
+      "How much is a bus ticket?",
+      "Which apps sell city transport tickets?"
+    ],
+    "refuse": [
+      "Is there a pharmacy?",
+      "Is there free Wi-Fi?",
+      "Where can I leave my luggage?",
+      "Is there a casino?",
+      "What is the phone number for wheelchair assistance?",
+      "How much does parking cost?"
+    ]
+  }
+}

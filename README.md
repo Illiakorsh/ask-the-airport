@@ -62,7 +62,7 @@ We checked the airports' own boards first. Vienna has a JSON departures feed, bu
 
 ### Ask the airport (retrieval)
 
-`/api/ask` embeds every fact in `data/airports/<code>/*.json` with `bge-m3` (multilingual), retrieves the closest facts above a similarity threshold calibrated with `scripts/retrieval-check.mjs`, and passes only those facts to the model, which must cite the fact ids it used. No relevant fact, or no valid citation, means the app answers "I don't have reliable information on that" and offers **Ask staff**. Košice has only public-transport facts from the city operator (the airport's own site refuses automated access), so most Košice questions take that path by design.
+`/api/ask` embeds every fact in `data/airports/<code>/*.json` with `bge-m3` (multilingual), retrieves the closest facts above a similarity threshold calibrated with `scripts/retrieval-calibrate.mjs`, and passes only those facts to the model, which must cite the fact ids it used. No relevant fact, or no valid citation, means the app answers "I don't have reliable information on that" and offers **Ask staff**. Košice has only public-transport facts from the city operator (the airport's own site refuses automated access), so most Košice questions take that path by design.
 
 ### Getting to the airport
 
@@ -73,6 +73,56 @@ We checked the airports' own boards first. Vienna has a JSON departures feed, bu
 ### Privacy
 
 The ticket PDF is read in memory in `/api/ticket`; nothing is written to disk or logged, and the passenger name and booking reference are never extracted. The extracted flight details stay in the browser's local storage until the passenger taps "Remove this flight".
+
+## Evidence
+
+All numbers below were measured on 2026-11-28 and can be reproduced with the commands shown. The question sets are small and were labelled by us, so treat them as a smoke test, not a benchmark.
+
+### Ask: answers only with a source, refuses otherwise
+
+`scripts/retrieval-cases.json` lists questions the knowledge base covers ("answer") and questions it does not ("refuse"; for Košice this reflects our current data, not what the airport offers). Run twice against the full `/api/ask` pipeline, with identical results:
+
+| Airport | Answered with a valid citation | Correctly refused ("I don't have reliable information") |
+|---|---|---|
+| Vienna (VIE) | 12 / 12 | 8 / 8 |
+| Košice (KSC) | 4 / 4 | 6 / 6 |
+
+A valid citation means the answer cites at least one fact id that was actually retrieved for that question; the server drops any other id.
+
+```bash
+npm run build && npm start                       # with LLM_BASE_URL / LLM_API_KEY in .env.local
+node scripts/retrieval-check.mjs http://localhost:3000
+```
+
+The similarity threshold itself was calibrated with `node --env-file=.env.local scripts/retrieval-calibrate.mjs` (relevant questions in English, Slovak, German and Ukrainian scored 0.53–0.65, unrelated ones 0.41–0.49).
+
+### Talk to staff: translation latency
+
+Six staff replies (German and Slovak, with and without diacritics, including "direkt und genau dort" as the answer to "Is there a pharmacy here?"), streamed through `/api/translate`:
+
+| | First text | Complete |
+|---|---|---|
+| Before (reasoning model `gpt-oss-120b`, no streaming, Vercel `iad1`) | 488–877 ms | 488–877 ms |
+| After (`deepseek-v4.1-flash`, thinking off, streamed, Vercel `fra1`) | 137–395 ms | 198–450 ms |
+| After, local server | 77–141 ms | 137–215 ms |
+
+Model choice: `node --env-file=.env.local scripts/translate-bench.mjs` (deepseek-v4.1-flash with thinking disabled averaged ~125 ms and produced no reasoning tokens; glm-5.3-flash with low effort ~160 ms). Ticket parsing: `node --env-file=.env.local scripts/llm-bench.mjs` (glm-5.3-flash, low effort, ~245 ms, valid JSON).
+
+```bash
+node scripts/translate-check.mjs https://ask-the-airport.vercel.app   # or http://localhost:3000
+```
+
+### User test (to be filled in)
+
+> **Placeholder — not yet run.** Same tasks, each participant once with the airport's own website and once with the app (order alternated). Record time to a correct answer and whether the answer was correct.
+
+| # | Task | Airport | Time with airport website | Time with the app | Correct? (web / app) | Notes |
+|---|---|---|---|---|---|---|
+| 1 | Is there a pharmacy, and where? | VIE | | | | |
+| 2 | When must you leave home for a given flight? | KSC | | | | |
+| 3 | Flight is cancelled and you use a wheelchair: what can you ask for? | KSC | | | | |
+| 4 | How do you get from the city centre to the airport by public transport? | VIE | | | | |
+| 5 | Ask staff where to collect your suitcase (no shared language) | KSC | | | | |
 
 ## Sources and attributions
 

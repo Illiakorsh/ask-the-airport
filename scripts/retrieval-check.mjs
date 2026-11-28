@@ -1,26 +1,32 @@
-// Prints top retrieval scores for sample questions, to calibrate MIN_SCORE in src/lib/retrieval.ts.
-// Usage: node --env-file=.env.local scripts/retrieval-check.mjs
-import { readFileSync, readdirSync } from "node:fs";
-const base = process.env.LLM_BASE_URL.replace(/\/+$/, ""), key = process.env.LLM_API_KEY;
-const dir = "data/airports/vie";
-const facts = readdirSync(dir).flatMap((f) => { const j = JSON.parse(readFileSync(`${dir}/${f}`, "utf8")); return j.facts.map((x) => ({ ...x, topic: j.topic })); });
-async function embed(input) {
-  const out = [];
-  for (let i = 0; i < input.length; i += 64) {
-    const r = await fetch(base + "/embeddings", { method: "POST", headers: { "Content-Type": "application/json", Authorization: "Bearer " + key }, body: JSON.stringify({ model: "bge-m3", input: input.slice(i, i + 64) }) });
-    const d = await r.json(); d.data.sort((a, b) => a.index - b.index).forEach((x) => out.push(x.embedding));
+// End-to-end check of the Ask pipeline (/api/ask): for labelled questions, does the app answer with a valid
+// citation when the knowledge base covers the question, and refuse ("I don't have reliable information")
+// when it does not? Prints a per-airport summary and the questions that went the wrong way.
+// Usage: node scripts/retrieval-check.mjs [baseUrl]     (default http://localhost:3000; needs the LLM env)
+import { readFileSync } from "node:fs";
+const base = process.argv[2] ?? "http://localhost:3000";
+const cases = JSON.parse(readFileSync(new URL("./retrieval-cases.json", import.meta.url), "utf8"));
+const rows = [];
+const misses = [];
+for (const [airport, sets] of Object.entries(cases)) {
+  const r = { airport, answerable: sets.answer.length, answeredWithCitation: 0, refusable: sets.refuse.length, correctlyRefused: 0 };
+  for (const [expect, list] of [["answer", sets.answer], ["refuse", sets.refuse]]) {
+    for (const question of list) {
+      const res = await fetch(`${base}/api/ask`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ airport, question, locale: "en" }),
+      });
+      const d = await res.json();
+      const answered = d.status === "answer" && Array.isArray(d.citations) && d.citations.length > 0;
+      const refused = d.status === "no_info";
+      if (expect === "answer" && answered) r.answeredWithCitation++;
+      else if (expect === "refuse" && refused) r.correctlyRefused++;
+      else misses.push(`${airport} expected ${expect}, got ${d.status}: "${question}"${d.answer ? ` -> ${d.answer}` : ""}`);
+    }
   }
-  return out.map((v) => { const n = Math.hypot(...v); return v.map((x) => x / n); });
+  rows.push(r);
 }
-const fv = await embed(facts.map((f) => `${f.topic}: ${f.text}${f.original ? "\n" + f.original : ""}`));
-const qs = {
-  relevant: ["Is there a pharmacy?", "How do I get to the city centre?", "Can I take liquids through security?", "Where can I leave my luggage?", "Kde je lekáreň?", "Gibt es eine Gepäckaufbewahrung?", "Де можна помолитися?", "I need wheelchair help", "Is there free wifi?"],
-  unrelated: ["Is there a casino?", "Is there a swimming pool?", "What's the weather in London?", "Can I smoke on the plane?", "Where can I buy a SIM card?", "Is there a cinema?"],
-};
-for (const [kind, list] of Object.entries(qs)) {
-  const qv = await embed(list);
-  list.forEach((q, i) => {
-    const s = fv.map((v, j) => [v.reduce((a, x, k) => a + x * qv[i][k], 0), facts[j].id]).sort((a, b) => b[0] - a[0]);
-    console.log(kind.padEnd(9), s[0][0].toFixed(3), q.padEnd(40), s[0][1]);
-  });
-}
+console.log("| Airport | Answered with a valid citation | Correctly refused |");
+console.log("|---|---|---|");
+for (const r of rows) console.log(`| ${r.airport} | ${r.answeredWithCitation} / ${r.answerable} | ${r.correctlyRefused} / ${r.refusable} |`);
+if (misses.length) console.log("\nWent the other way:\n- " + misses.join("\n- "));

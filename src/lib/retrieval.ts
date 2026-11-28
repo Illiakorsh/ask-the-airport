@@ -5,7 +5,7 @@ import { embed, llmConfigured } from "./llm";
 
 /**
  * Minimum cosine similarity (bge-m3) for a fact to count as relevant. Calibrated with
- * scripts/retrieval-check.mjs on the Vienna facts: relevant questions in EN/SK/DE/UK scored 0.53–0.65,
+ * scripts/retrieval-calibrate.mjs on the Vienna facts: relevant questions in EN/SK/DE/UK scored 0.53–0.65,
  * unrelated ones 0.41–0.49 (one near-miss, "smoke on the plane", 0.59, is caught by the answer step,
  * which may only answer from the facts and says when they don't cover the question).
  */
