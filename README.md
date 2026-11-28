@@ -108,6 +108,8 @@ Next to the flight status, the passenger can report what the terminal's departur
 
 The ticket PDF is read in memory in `/api/ticket`; nothing is written to disk or logged, and the passenger name and booking reference are never extracted. The extracted flight details stay in the browser's local storage until the passenger taps "Change flight" (back arrow in the header or the button at the end of the plan).
 
+The departure-screen photo is read on the phone and never uploaded. Speech is different: **Listen to staff reply** uses the browser's own speech recognition, which may send the audio to the browser's maker (Google for Chrome, Apple for Safari), so the app says so in one line next to the microphone and makes no on-device claim for speech. The recognised text, like a typed reply, is sent to `/api/translate` for translation and is not stored.
+
 ## Evidence
 
 All numbers below were measured on 2026-11-28 and can be reproduced with the commands shown. The question sets are small and were labelled by us, so treat them as a smoke test, not a benchmark.

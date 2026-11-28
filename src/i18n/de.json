@@ -275,7 +275,8 @@
     "specialChars": "Sonderzeichen",
     "unclear": "Nicht eindeutig genug für eine sichere Übersetzung",
     "unclearHint": "Bitten Sie die Mitarbeiterin oder den Mitarbeiter, darauf zu zeigen oder es Ihnen auf einer Karte zu zeigen.",
-    "langFallback": "Für {lang} haben wir noch keine Übersetzung, daher sind Ihre Sätze auf Englisch. Viele Flughafenmitarbeiter sprechen Englisch."
+    "langFallback": "Für {lang} haben wir noch keine Übersetzung, daher sind Ihre Sätze auf Englisch. Viele Flughafenmitarbeiter sprechen Englisch.",
+    "micNote": "Die Spracherkennung stellt Ihr Browser bereit; er kann die Aufnahme an seinen Anbieter senden."
   },
   "demo": {
     "title": "Demo-Steuerung",

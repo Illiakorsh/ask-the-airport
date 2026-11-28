@@ -275,7 +275,8 @@
     "specialChars": "Špeciálne písmená",
     "unclear": "Nie je dosť jasné na spoľahlivý preklad",
     "unclearHint": "Poproste zamestnanca, aby vám miesto ukázal rukou alebo na mape.",
-    "langFallback": "Pre jazyk {lang} zatiaľ nemáme preklad, takže vaše vety sú v angličtine. Veľa pracovníkov letiska hovorí po anglicky."
+    "langFallback": "Pre jazyk {lang} zatiaľ nemáme preklad, takže vaše vety sú v angličtine. Veľa pracovníkov letiska hovorí po anglicky.",
+    "micNote": "Rozpoznávanie reči zabezpečuje váš prehliadač, ktorý môže zvuk posielať svojmu výrobcovi."
   },
   "demo": {
     "title": "Ovládanie ukážky",

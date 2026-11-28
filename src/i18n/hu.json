@@ -275,7 +275,8 @@
     "specialChars": "Különleges betűk",
     "unclear": "Nem elég egyértelmű a megbízható fordításhoz",
     "unclearHint": "Kérje meg a munkatársat, hogy mutassa meg kézzel vagy egy térképen.",
-    "langFallback": "Még nincs fordításunk erre a nyelvre: {lang}, ezért a mondataid angolul vannak. Sok repülőtéri dolgozó beszél angolul."
+    "langFallback": "Még nincs fordításunk erre a nyelvre: {lang}, ezért a mondataid angolul vannak. Sok repülőtéri dolgozó beszél angolul.",
+    "micNote": "A beszédfelismerést a böngésző végzi, amely elküldheti a hangot a gyártójának."
   },
   "demo": {
     "title": "Bemutató vezérlése",

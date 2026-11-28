@@ -275,7 +275,8 @@
     "specialChars": "Letras especiales",
     "unclear": "No está lo bastante claro para traducirlo con seguridad",
     "unclearHint": "Pida al empleado que le señale el lugar o se lo muestre en un mapa.",
-    "langFallback": "Todavía no tenemos traducción para {lang}, así que tus frases están en inglés. Muchos empleados del aeropuerto hablan inglés."
+    "langFallback": "Todavía no tenemos traducción para {lang}, así que tus frases están en inglés. Muchos empleados del aeropuerto hablan inglés.",
+    "micNote": "El reconocimiento de voz lo proporciona tu navegador, que puede enviar el audio a su proveedor."
   },
   "demo": {
     "title": "Control de la demo",

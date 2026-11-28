@@ -284,6 +284,13 @@ export function Staff({ airport, initialText }: { airport: AirportProfile; initi
             <Icon name="mic" size={22} />
             {listening ? `${t("staff.listening")} · ${t("staff.stop")}` : t("staff.listen")}
           </button>
+        ) : null}
+        {canListen ? (
+          /* Browser speech recognition is not on-device: say so next to the microphone. */
+          <p className="flex items-start gap-1.5 text-[13px] leading-snug text-muted" data-mic-note>
+            <Icon name="info" size={15} className="mt-0.5 shrink-0" />
+            {t("staff.micNote")}
+          </p>
         ) : (
           <p className="text-[14px] text-muted">{t("staff.noMic")}</p>
         )}

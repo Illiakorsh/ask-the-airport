@@ -275,7 +275,8 @@
     "specialChars": "Speciální písmena",
     "unclear": "Není dost jasné pro spolehlivý překlad",
     "unclearHint": "Požádejte zaměstnance, aby vám místo ukázal rukou nebo na mapě.",
-    "langFallback": "Pro {lang} zatím nemáme překlad, takže vaše věty jsou v angličtině. Mnoho zaměstnanců letiště mluví anglicky."
+    "langFallback": "Pro {lang} zatím nemáme překlad, takže vaše věty jsou v angličtině. Mnoho zaměstnanců letiště mluví anglicky.",
+    "micNote": "Rozpoznávání řeči zajišťuje váš prohlížeč, který může zvuk posílat svému výrobci."
   },
   "demo": {
     "title": "Ovládání ukázky",

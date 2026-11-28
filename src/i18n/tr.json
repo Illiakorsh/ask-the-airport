@@ -275,7 +275,8 @@
     "specialChars": "Özel harfler",
     "unclear": "Güvenle çevirmek için yeterince açık değil",
     "unclearHint": "Görevliden yeri eliyle veya bir haritada göstermesini isteyin.",
-    "langFallback": "{lang} için henüz çevirimiz yok, bu yüzden cümleleriniz İngilizce. Birçok havalimanı görevlisi İngilizce konuşur."
+    "langFallback": "{lang} için henüz çevirimiz yok, bu yüzden cümleleriniz İngilizce. Birçok havalimanı görevlisi İngilizce konuşur.",
+    "micNote": "Konuşma tanıma tarayıcınız tarafından sağlanır; tarayıcı sesi kendi sağlayıcısına gönderebilir."
   },
   "demo": {
     "title": "Demo kontrolü",

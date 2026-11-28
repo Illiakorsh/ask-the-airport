@@ -275,7 +275,8 @@
     "specialChars": "Special letters",
     "unclear": "Not clear enough to translate with confidence",
     "unclearHint": "Ask the staff member to point, or to show you the place on a map.",
-    "langFallback": "We have no translation for {lang} yet, so your sentences are in English. Many airport staff speak English."
+    "langFallback": "We have no translation for {lang} yet, so your sentences are in English. Many airport staff speak English.",
+    "micNote": "Speech recognition is provided by your browser, which may send the audio to its maker."
   },
   "demo": {
     "title": "Demo control",

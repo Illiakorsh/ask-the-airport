@@ -275,7 +275,8 @@
     "specialChars": "Znaki specjalne",
     "unclear": "Za mało jasne, by przetłumaczyć to na pewno",
     "unclearHint": "Prosimy poprosić pracownika, aby wskazał miejsce ręką lub na mapie.",
-    "langFallback": "Nie mamy jeszcze tłumaczenia na język {lang}, więc Twoje zdania są po angielsku. Wielu pracowników lotniska mówi po angielsku."
+    "langFallback": "Nie mamy jeszcze tłumaczenia na język {lang}, więc Twoje zdania są po angielsku. Wielu pracowników lotniska mówi po angielsku.",
+    "micNote": "Rozpoznawanie mowy zapewnia przeglądarka, która może wysyłać nagranie do swojego dostawcy."
   },
   "demo": {
     "title": "Sterowanie demo",

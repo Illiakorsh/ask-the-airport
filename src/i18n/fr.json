@@ -275,7 +275,8 @@
     "specialChars": "Lettres spéciales",
     "unclear": "Pas assez clair pour une traduction fiable",
     "unclearHint": "Demandez à l'agent de vous montrer du doigt ou sur un plan.",
-    "langFallback": "Nous n'avons pas encore de traduction pour {lang}, vos phrases sont donc en anglais. Beaucoup de personnel aéroportuaire parle anglais."
+    "langFallback": "Nous n'avons pas encore de traduction pour {lang}, vos phrases sont donc en anglais. Beaucoup de personnel aéroportuaire parle anglais.",
+    "micNote": "La reconnaissance vocale est fournie par votre navigateur, qui peut envoyer l’audio à son éditeur."
   },
   "demo": {
     "title": "Contrôle de la démo",
