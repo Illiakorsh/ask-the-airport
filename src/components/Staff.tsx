@@ -204,14 +204,20 @@ export function Staff({ airport, initialText }: { airport: AirportProfile; initi
 
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-5 pt-2">
       <div>
-        <h1 className="text-[28px] font-extrabold leading-tight">{t("staff.title")}</h1>
-        <p className="mt-1 text-[17px] text-muted">{t("staff.lead", { lang: t(`lang.${target.code}`) })}</p>
+        <h1 className="display text-[34px] leading-[1.02] font-extrabold">{t("staff.title")}</h1>
+        <p className="mt-2 text-[17px] text-muted">{t("staff.lead", { lang: t(`lang.${target.code}`) })}</p>
+        {target.missing ? (
+          <p className="mt-3 flex items-start gap-2 rounded-xl border-l-4 border-warn bg-warn-soft p-3 text-[15px] font-semibold" data-lang-fallback>
+            <Icon name="globe" size={20} className="mt-0.5 shrink-0" />
+            {t("staff.langFallback", { lang: target.missing })}
+          </p>
+        ) : null}
       </div>
 
-      <div className="space-y-3 rounded-2xl border border-line bg-card p-4">
-        <label htmlFor="staff-q" className="block text-[15px] font-bold">
+      <div className="paper space-y-3 p-4">
+        <label htmlFor="staff-q" className="kicker block !text-[13px] !text-ink">
           {t("staff.yourQuestion")}
         </label>
         <textarea
@@ -220,53 +226,59 @@ export function Staff({ airport, initialText }: { airport: AirportProfile; initi
           onChange={(e) => setText(e.target.value)}
           placeholder={t("staff.placeholder")}
           rows={3}
-          className="block w-full rounded-xl border-2 border-line bg-surface p-3 text-[18px] outline-none focus:border-link"
+          className="field !font-semibold"
         />
-        <button
-          type="button"
-          onClick={makeSentence}
-          disabled={!text.trim() || busy !== null}
-          className="flex min-h-14 w-full items-center justify-center gap-2 rounded-xl bg-sign px-4 text-[18px] font-extrabold text-sign-ink disabled:opacity-60"
-        >
+        <button type="button" onClick={makeSentence} disabled={!text.trim() || busy !== null} className="btn-primary w-full">
           <Icon name="people" size={22} />
           {busy === "to" ? t("staff.working") : t("staff.make", { lang: t(`lang.${target.code}`) })}
         </button>
         {error ? (
-          <p role="alert" className="rounded-lg bg-bad-soft p-3 text-[15px] font-semibold text-bad">
+          <p role="alert" className="rounded-lg border-2 border-bad bg-bad-soft p-3 text-[15px] font-semibold">
             {t("staff.error")}
           </p>
         ) : null}
       </div>
 
       {sentence ? (
-        <div className="rounded-2xl bg-[#0e1116] p-5 text-white">
-          <p className="text-[12px] font-extrabold uppercase tracking-widest text-sign">{t("staff.showThis")}</p>
-          <p lang={target.code} className="mt-2 min-h-9 text-[30px] font-extrabold leading-tight">
-            {sentence.text || <span className="text-[18px] font-semibold text-white/60">{t("staff.working")}</span>}
-          </p>
-          <p className="mt-3 border-t border-white/15 pt-2 text-[15px] text-white/70">{sentence.meaning}</p>
+        /* The card to show staff: printed large on its own sheet, the passenger's meaning on the stub. */
+        <div className="paper rise-in overflow-hidden border-2 border-ink" data-show-staff>
+          <div className="p-5">
+            <p className="inline-block rounded-full bg-sign px-2.5 py-0.5 text-[12px] font-extrabold tracking-widest text-sign-ink uppercase">{t("staff.showThis")}</p>
+            <p lang={target.code} className="display mt-3 min-h-9 text-[32px] leading-[1.08] font-extrabold" aria-live="polite">
+              {sentence.text || (
+                <span className="block space-y-2" aria-label={t("staff.working")}>
+                  <span className="skel block h-7 w-11/12" />
+                  <span className="skel block h-7 w-2/3" />
+                </span>
+              )}
+            </p>
+          </div>
+          <div className="perf" aria-hidden />
+          <div className="px-5 pt-3 pb-5">
+          <p className="text-[15px] text-muted">{sentence.meaning}</p>
           {voice && sentence.text && busy !== "to" ? (
             <button
               type="button"
               onClick={() => speak(sentence.text)}
-              className="mt-4 flex min-h-13 w-full items-center justify-center gap-2 rounded-xl bg-white px-4 text-[17px] font-extrabold text-black"
+              className="btn-primary mt-4 w-full"
             >
               <Icon name="speaker" size={22} />
               {t("staff.speak")}
             </button>
           ) : (
-            <p className="mt-3 text-[14px] text-white/70">{t("staff.noVoice")}</p>
+            <p className="mt-3 text-[14px] text-muted">{t("staff.noVoice")}</p>
           )}
+          </div>
         </div>
       ) : null}
 
-      <div className="space-y-3 rounded-2xl border border-line bg-card p-4">
+      <div className="paper space-y-3 p-4">
         {canListen ? (
           <button
             type="button"
             onClick={listen}
             className={`flex min-h-14 w-full items-center justify-center gap-2 rounded-xl px-4 text-[18px] font-extrabold ${
-              listening ? "bg-[#dc2626] text-white" : "border-2 border-ink"
+              listening ? "bg-sign text-sign-ink" : "border-2 border-ink"
             }`}
           >
             <Icon name="mic" size={22} />
@@ -275,7 +287,7 @@ export function Staff({ airport, initialText }: { airport: AirportProfile; initi
         ) : (
           <p className="text-[14px] text-muted">{t("staff.noMic")}</p>
         )}
-        <label htmlFor="staff-reply" className="block text-[15px] font-bold">
+        <label htmlFor="staff-reply" className="kicker block !text-[13px] !text-ink">
           {canListen ? t("staff.typeReply") : t("staff.theySaid")}
         </label>
         {SPECIAL_CHARS[target.code] ? (
@@ -288,7 +300,7 @@ export function Staff({ airport, initialText }: { airport: AirportProfile; initi
                 onMouseDown={(e) => e.preventDefault()}
                 onClick={() => insertChar(ch)}
                 lang={target.code}
-                className="min-h-11 min-w-11 shrink-0 rounded-lg border-2 border-line bg-surface text-[20px] font-bold"
+                className="min-h-11 min-w-11 shrink-0 rounded-lg border-2 border-edge bg-card-2 text-[20px] font-bold"
               >
                 {ch}
               </button>
@@ -309,13 +321,13 @@ export function Staff({ airport, initialText }: { airport: AirportProfile; initi
           }}
           placeholder={tIn(target.code, "staffSide.typeHere")}
           rows={3}
-          className="block w-full rounded-xl border-2 border-line bg-surface p-3 text-[18px] outline-none focus:border-link"
+          className="field !font-semibold"
         />
         <button
           type="button"
           onClick={translateReply}
           disabled={!reply.trim() || busy !== null || listening}
-          className="flex min-h-13 w-full items-center justify-center gap-2 rounded-xl bg-ink px-4 text-[17px] font-extrabold text-surface disabled:opacity-50"
+          className="btn-secondary w-full"
         >
           <Icon name="globe" size={20} />
           {busy === "from" ? t("staff.working") : t("staff.translate")}
@@ -324,19 +336,22 @@ export function Staff({ airport, initialText }: { airport: AirportProfile; initi
       </div>
 
       <div>
-        <p className="text-[14px] font-bold uppercase tracking-wider text-muted">{t("staff.phrases")}</p>
+        <p className="kicker">{t("staff.phrases")}</p>
         <ul className="mt-2 space-y-2">
           {PHRASES.map((k) => (
             <li key={k}>
               <button
                 type="button"
                 onClick={() => setSentence({ text: tIn(target.code, `staff.readyMade.${k}`), meaning: t(`staff.readyMade.${k}`) })}
-                className="w-full rounded-xl border-2 border-line bg-card px-4 py-3 text-left"
+                className="paper flex w-full items-center gap-3 !rounded-xl px-4 py-3 text-left"
               >
+                <span className="min-w-0 flex-1">
                 <span lang={target.code} className="block text-[18px] font-extrabold">
                   {tIn(target.code, `staff.readyMade.${k}`)}
                 </span>
                 <span className="block text-[14px] text-muted">{t(`staff.readyMade.${k}`)}</span>
+                </span>
+                <Icon name="chevron" size={20} className="shrink-0 text-muted" />
               </button>
             </li>
           ))}
@@ -354,7 +369,7 @@ function ReplyMeaning({ text, loading }: { text: string; loading: boolean }) {
   const parts = body.split(/(\*\*[^*]+\*\*)/g).filter(Boolean);
   return (
     <div
-      className={`rounded-xl border-2 p-4 ${unclear ? "border-[#f59e0b] bg-warn-soft" : "border-ok bg-ok-soft"}`}
+      className={`rise-in rounded-xl border-2 p-4 ${unclear ? "border-warn bg-warn-soft" : "border-ok bg-ok-soft"}`}
       aria-live="polite"
       aria-busy={loading}
     >
@@ -362,10 +377,10 @@ function ReplyMeaning({ text, loading }: { text: string; loading: boolean }) {
         {unclear ? t("staff.unclear") : t("staff.meaning")}
       </p>
       {body ? (
-        <p className="mt-1 text-[22px] font-extrabold leading-snug">
+        <p className="display mt-1 text-[24px] leading-snug font-extrabold">
           {parts.map((p, i) =>
             p.startsWith("**") && p.endsWith("**") ? (
-              <mark key={i} className="rounded bg-sign px-1 text-sign-ink">
+              <mark key={i} className="rounded bg-ink px-1.5 text-card tabular">
                 {p.slice(2, -2)}
               </mark>
             ) : (
@@ -374,7 +389,10 @@ function ReplyMeaning({ text, loading }: { text: string; loading: boolean }) {
           )}
         </p>
       ) : (
-        <p className="mt-1 text-[18px] font-semibold text-muted">{t("staff.working")}</p>
+        <span className="mt-2 block space-y-2" role="status" aria-label={t("staff.working")}>
+          <span className="skel block h-5 w-10/12" />
+          <span className="skel block h-5 w-1/2" />
+        </span>
       )}
       {unclear && !loading ? <p className="mt-2 text-[16px] font-semibold">{t("staff.unclearHint")}</p> : null}
     </div>

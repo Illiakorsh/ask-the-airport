@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import type { AirportProfile } from "@/lib/airports";
+import { airportName, type AirportProfile } from "@/lib/airports";
 import { addMinutes, formatClock } from "@/lib/time";
 import { TRAVEL_MODES, googleMapsUrl, minutesFor, pickById, WALK_MAX_MIN, type TravelMode, type TravelState, DEFAULT_MINUTES } from "@/lib/travel";
 import { pickTransit, transitEstimate } from "@/lib/transit";
@@ -125,9 +125,9 @@ export function TravelPicker({
   }
 
   return (
-    <section className="space-y-3 rounded-2xl border border-line bg-card p-3" aria-labelledby="travel-h">
+    <section className="paper space-y-3 p-3.5" aria-labelledby="travel-h">
       <div className="flex items-center justify-between gap-2">
-        <h3 id="travel-h" className="text-[17px] font-extrabold">{t("travel.title")}</h3>
+        <h3 id="travel-h" className="display text-[21px] leading-tight font-extrabold">{t("travel.title")}</h3>
         {hasGeo ? (
           <button type="button" onClick={locate} disabled={busy} className="flex min-h-10 items-center gap-1.5 text-[15px] font-bold text-link">
             <Icon name="route" size={18} />
@@ -151,17 +151,17 @@ export function TravelPicker({
               aria-disabled={tooFar && !selected}
               disabled={tooFar && !selected}
               onClick={() => setTravel((p) => ({ ...p, mode: m }))}
-              className={`min-w-0 rounded-xl border-2 p-3 text-left ${selected ? "border-ink bg-sign-soft" : "border-line bg-surface"} ${tooFar ? "opacity-50" : ""}`}
+              className={`min-w-0 rounded-xl border-2 p-3 text-left transition-colors ${selected ? "border-ink bg-card-2 shadow-paper" : "border-line bg-card"} ${tooFar ? "opacity-50" : ""}`}
             >
-              <span className="flex items-center gap-2">
-                <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg ${selected ? "bg-sign text-sign-ink" : "bg-card"}`}>
+              <span className="flex flex-wrap items-center gap-x-2 gap-y-1">
+                <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full ${selected ? "bg-ink text-card" : "border-2 border-line"}`}>
                   <Icon name={MODE_ICON[m]} size={22} />
                 </span>
-                <span className="min-w-0 break-words text-[16px] font-extrabold leading-tight hyphens-auto">{t(`travel.mode.${m}`)}</span>
+                <span className="min-w-0 text-[16px] font-extrabold leading-tight break-words">{t(`travel.mode.${m}`)}</span>
               </span>
               <span className="mt-2 block break-words text-[15px] font-bold tabular hyphens-auto">
                 {busy && m !== "transit" && source !== "manual" ? (
-                  <span className="inline-block h-4 w-24 animate-pulse rounded bg-line align-middle" aria-label={t("travel.calculating")} />
+                  <span className="skel inline-block h-4 w-24 align-middle" aria-label={t("travel.calculating")} />
                 ) : tooFar ? (
                   <span className="text-muted">{t("travel.tooFarWalk", { min: minutes })}</span>
                 ) : minutes !== null ? (
@@ -187,7 +187,7 @@ export function TravelPicker({
       </div>
 
       {mode === "transit" ? (
-        <div className="space-y-2 rounded-xl border border-line bg-surface p-3">
+        <div className="space-y-2 rounded-xl border-2 border-dashed border-line bg-card-2 p-3">
           {transit.kind === "link" ? (
             <>
               <p className="text-[16px] font-bold leading-snug">
@@ -214,7 +214,7 @@ export function TravelPicker({
                 <select
                   value={toStop}
                   onChange={(e) => setTravel((p) => ({ ...p, toStopMin: Number(e.target.value) }))}
-                  className="min-h-10 rounded-lg border-2 border-line bg-card px-2 text-[16px] font-bold tabular"
+                  className="min-h-10 rounded-lg border-2 border-edge bg-card px-2 text-[16px] font-bold tabular"
                 >
                   {[5, 10, 15, 20, 25, 30, 40, 45, 60].map((m) => (
                     <option key={m} value={m}>
@@ -243,11 +243,11 @@ export function TravelPicker({
                   .filter(Boolean)
                   .join(" · ")}
               </p>
-              <p className="rounded-lg bg-warn-soft p-2.5 text-[14px] font-semibold">{t("travel.transitNoRide", { min: DEFAULT_MINUTES })}</p>
+              <p className="rounded-lg border-l-4 border-warn bg-warn-soft p-2.5 text-[14px] font-semibold">{t("travel.transitNoRide", { min: DEFAULT_MINUTES })}</p>
               <SourceChip label={transit.fact.source_name} date={transit.fact.retrieved_at} url={transit.fact.source_url} />
             </>
           ) : transit.kind === "far" ? (
-            <p className="text-[15px] font-semibold">{t("travel.transitFar", { km: transit.km, city: t(`airport.${airport.code}`), min: DEFAULT_MINUTES })}</p>
+            <p className="text-[15px] font-semibold">{t("travel.transitFar", { km: transit.km, city: airportName(airport, t), min: DEFAULT_MINUTES })}</p>
           ) : (
             <p className="text-[15px] font-semibold">{t("travel.transitNote", { min: DEFAULT_MINUTES })}</p>
           )}
@@ -268,7 +268,7 @@ export function TravelPicker({
                 return { ...p, manual };
               });
             }}
-            className="min-h-10 rounded-lg border-2 border-line bg-card px-2 text-[16px] font-bold text-ink tabular"
+            className="min-h-10 rounded-lg border-2 border-edge bg-card px-2 text-[16px] font-bold text-ink tabular"
           >
             <option value="">{current.source === "estimate" ? t("travel.useEstimate") : "—"}</option>
             {MANUAL_OPTIONS.map((m) => (
@@ -301,13 +301,13 @@ export function TravelPicker({
         </p>
       ) : null}
       {ERRORS.includes(geo) ? (
-        <div className="flex flex-wrap items-center gap-2 rounded-lg bg-warn-soft p-2.5" role="alert">
+        <div className="flex flex-wrap items-center gap-2 rounded-lg border-l-4 border-warn bg-warn-soft p-2.5" role="alert">
           <p className="flex-1 text-[14px] font-semibold">{t(`travel.err.${geo}`)}</p>
           {geo !== "denied" && geo !== "not_found" ? (
             <button
               type="button"
               onClick={geo === "route_failed" && origin ? () => routeFrom(origin) : geo === "geocode_failed" ? geocodePlace : locate}
-              className="min-h-10 rounded-lg bg-ink px-3 text-[14px] font-bold text-surface"
+              className="min-h-10 rounded-lg bg-ink px-3 text-[14px] font-bold text-card"
             >
               {t("travel.retry")}
             </button>
@@ -333,7 +333,7 @@ export function TravelPicker({
             placeholder={t("travel.fromPlaceholder")}
             autoComplete="street-address"
             enterKeyHint="search"
-            className="min-h-11 min-w-0 flex-1 rounded-lg border-2 border-line bg-surface px-3 text-[16px] outline-none focus:border-link"
+            className="field !min-h-11 min-w-0 flex-1 !text-[16px] !font-semibold"
           />
           <button type="submit" disabled={busy || place.trim().length < 2} className="min-h-11 rounded-lg border-2 border-ink px-3 text-[15px] font-bold disabled:opacity-50">
             {t("travel.fromSubmit")}

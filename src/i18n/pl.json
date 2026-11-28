@@ -45,9 +45,15 @@
     "checkDetails": "Proszę sprawdzić, co znaleźliśmy",
     "foundBy_llm": "Odczytane z biletu przez AI. Proszę to sprawdzić.",
     "foundBy_pattern": "Odczytane z biletu. Proszę to sprawdzić.",
-    "notSupported": "Aplikacja obejmuje obecnie odloty z Wiednia (VIE) i Koszyc (KSC).",
+    "notSupported": "Tego lotniska wylotu nie ma na naszej liście europejskich lotnisk z lotami rozkładowymi.",
     "required": "Proszę wypełnić to pole",
-    "cancelReading": "Anuluj"
+    "cancelReading": "Anuluj",
+    "findAirport": "Znajdź swoje lotnisko",
+    "findPlaceholder": "Miasto, nazwa lotniska lub kod",
+    "suggested": "Sugerowane",
+    "noAirportMatch": "Nie znaleziono lotniska. Spróbuj podać nazwę miasta lub trzyliterowy kod.",
+    "airportListFailed": "Nie udało się wczytać listy lotnisk. Sprawdź połączenie i spróbuj ponownie.",
+    "fromTicket": "Lotnisko wylotu z Twojego biletu: {airport}. {tier}."
   },
   "status": {
     "on_time": "Planowo",
@@ -67,7 +73,8 @@
     "board": "Oficjalna tablica odlotów",
     "unavailable": "Status na żywo niedostępny",
     "unavailableSince": "Status na żywo niedostępny · ostatnia aktualizacja {time}",
-    "delayedBy": "+{min} min"
+    "delayedBy": "+{min} min",
+    "gateChanged": "Zmiana wyjścia"
   },
   "banner": {
     "delayed": "Lot jest opóźniony o {min} minut. Nowa godzina odlotu: {time}. Plan został zaktualizowany.",
@@ -231,7 +238,9 @@
     "f2": "Kiedy zaczyna się boarding?",
     "f3": "Do którego wyjścia mam iść?",
     "f4": "Co, jeśli mój lot jest opóźniony?",
-    "yourTicket": "Bilet"
+    "yourTicket": "Bilet",
+    "basicTitle": "Nie mamy jeszcze sprawdzonych informacji o lotnisku {airport}",
+    "basicBody": "Dlatego nie odpowiadamy na pytania o to lotnisko: błędna odpowiedź mogłaby skierować Cię w złą stronę. Twój plan, status lotu i prawa nadal działają. Personel lotniska może pomóc, a my możemy pomóc Ci ich zapytać."
   },
   "staff": {
     "title": "Rozmowa z obsługą",
@@ -263,7 +272,8 @@
     },
     "specialChars": "Znaki specjalne",
     "unclear": "Za mało jasne, by przetłumaczyć to na pewno",
-    "unclearHint": "Prosimy poprosić pracownika, aby wskazał miejsce ręką lub na mapie."
+    "unclearHint": "Prosimy poprosić pracownika, aby wskazał miejsce ręką lub na mapie.",
+    "langFallback": "Nie mamy jeszcze tłumaczenia na język {lang}, więc Twoje zdania są po angielsku. Wielu pracowników lotniska mówi po angielsku."
   },
   "demo": {
     "title": "Sterowanie demo",
@@ -277,8 +287,19 @@
     "privacy": "Lokalizacja jest użyta jeden raz do wyznaczenia trasy i nie jest zapisywana."
   },
   "lang": {
+    "en": "po angielsku",
     "sk": "po słowacku",
-    "de": "po niemiecku"
+    "uk": "po ukraińsku",
+    "de": "po niemiecku",
+    "fr": "po francusku",
+    "es": "po hiszpańsku",
+    "zh": "po chińsku",
+    "it": "po włosku",
+    "pl": "po polsku",
+    "pt": "po portugalsku",
+    "cs": "po czesku",
+    "hu": "po węgiersku",
+    "tr": "po turecku"
   },
   "common": {
     "close": "Zamknij",
@@ -383,6 +404,36 @@
     "close": "Zamknij",
     "credit": "Punkty © OpenStreetMap contributors (ODbL). Kafle mapy: OpenFreeMap, © OpenMapTiles.",
     "showOnMap": "Pokaż na mapie: {category}",
-    "communityHint": "Z danych mapy społeczności, nie sprawdzone przez lotnisko."
+    "communityHint": "Z danych mapy społeczności, nie sprawdzone przez lotnisko.",
+    "search": "Szukaj miejsc",
+    "listTitle": "Miejsca",
+    "places": "{n} miejsc",
+    "nearestFirst": "Najbliższe najpierw",
+    "simulated": "Pozycja symulowana",
+    "youAreHere": "Jesteś tutaj",
+    "simDemo": "Demo: symulowana pozycja w terminalu. Czas dojścia liczony jest od tego miejsca.",
+    "simNoGps": "Symulowana pozycja w terminalu. Czas dojścia liczony jest od tego miejsca.",
+    "away": "Jesteś {km} km od lotniska. Symulowana pozycja w terminalu.",
+    "fromYou": "Czas dojścia z Twojej pozycji.",
+    "useLocation": "Użyj mojej lokalizacji",
+    "recenter": "Wróć do mojej pozycji",
+    "walk": "{min} min",
+    "fetching": "Wczytywanie miejsc z OpenStreetMap…",
+    "fetchingSlow": "Przy pierwszym wczytaniu lotniska może to potrwać do minuty.",
+    "fetchFailed": "Nie udało się teraz wczytać miejsc z OpenStreetMap. Sama mapa nadal działa.",
+    "retry": "Spróbuj ponownie",
+    "noPoints": "OpenStreetMap nie ma jeszcze zmapowanych miejsc dla tego lotniska. Sama mapa nadal działa.",
+    "noMatch": "Brak miejsc pasujących do „{q}”.",
+    "sheetExpand": "Pokaż więcej listy",
+    "sheetCollapse": "Pokaż więcej mapy"
+  },
+  "tier": {
+    "full": "Pełny przewodnik",
+    "basic": "Podstawowy przewodnik",
+    "fullHint": "Plan, status lotu, Twoje prawa, czas podróży, mapa, rozmowa z personelem i sprawdzone informacje ze stron lotniska.",
+    "basicHint": "Plan, status lotu, Twoje prawa, czas podróży, mapa i rozmowa z personelem. Nie mamy jeszcze sprawdzonych informacji o tym lotnisku."
+  },
+  "staffSide": {
+    "typeHere": "Proszę wpisać odpowiedź tutaj"
   }
 }

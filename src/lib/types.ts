@@ -1,4 +1,5 @@
-export type AirportCode = "VIE" | "KSC";
+/** IATA code of the departure airport (any airport in data/airports/europe.json). */
+export type AirportCode = string;
 export type Locale = "en" | "sk" | "uk" | "de" | "fr" | "es" | "zh" | "it" | "pl" | "pt" | "cs" | "hu" | "tr";
 
 /** What we keep from a ticket. Deliberately no passenger name or booking reference. */

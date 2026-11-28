@@ -1,17 +1,42 @@
-import type { AirportCode, Locale } from "./types";
+import type { Locale } from "./types";
+import { COUNTRIES, timeZoneFor } from "./countries";
 
-export interface AirportProfile {
-  code: AirportCode;
+/**
+ * Two tiers. "full": VIE and KSC, with hand-collected, cited airport facts. "basic": every other
+ * European airport with scheduled service (OurAirports): plan, status, rights, travel, map and
+ * talk to staff, but no airport facts, and Ask never answers airport-specific questions.
+ */
+export type AirportTier = "full" | "basic";
+export type FullAirportCode = "VIE" | "KSC";
+
+/** One airport from data/airports/europe.json (OurAirports). */
+export interface AirportRef {
+  iata: string;
   name: string;
   city: string;
+  country: string;
+  lat: number;
+  lon: number;
+  size?: number;
+}
+
+export interface AirportProfile {
+  code: string;
+  tier: AirportTier;
+  name: string;
+  city: string;
+  country: string;
   timeZone: string;
-  /** Language staff are most likely to speak, used by Talk to staff. */
-  localLanguage: { code: Locale; speechTag: string; name: string };
+  /**
+   * Language staff are most likely to speak, used by Talk to staff. When the app has no translation
+   * for the country's language, this is English and `missing` names the language we could not offer.
+   */
+  localLanguage: { code: Locale; speechTag: string; name: string; missing?: string };
   lat: number;
   lon: number;
   /** Official departures board, shown when we have no live status. */
-  departuresUrl: string;
-  website: string;
+  departuresUrl: string | null;
+  website: string | null;
   /**
    * Minutes each step usually takes. These are the app's own planning estimates,
    * not airport rules, and the UI labels them as estimates.
@@ -30,9 +55,11 @@ export interface AirportProfile {
   factHints: Partial<Record<"arrive" | "checkin" | "security" | "passport" | "walk_gate" | "assistance" | "info", string[]>>;
 }
 
-export const AIRPORT_PROFILES: Record<AirportCode, AirportProfile> = {
+export const AIRPORT_PROFILES: Record<FullAirportCode, AirportProfile> = {
   VIE: {
     code: "VIE",
+    tier: "full",
+    country: "AT",
     name: "Vienna International Airport",
     city: "Vienna",
     timeZone: "Europe/Vienna",
@@ -63,6 +90,8 @@ export const AIRPORT_PROFILES: Record<AirportCode, AirportProfile> = {
   },
   KSC: {
     code: "KSC",
+    tier: "full",
+    country: "SK",
     name: "Košice International Airport",
     city: "Košice",
     timeZone: "Europe/Bratislava",
@@ -86,6 +115,53 @@ export const AIRPORT_PROFILES: Record<AirportCode, AirportProfile> = {
   },
 };
 
-export function isAirportCode(x: unknown): x is AirportCode {
+export function isFullAirport(x: unknown): x is FullAirportCode {
   return x === "VIE" || x === "KSC";
+}
+
+/** Generic step durations for basic-tier airports: the app's own estimates, labelled as such. */
+const BASIC_MINUTES: AirportProfile["minutes"] = {
+  arriveBeforeDeparture: 120,
+  checkIn: 20,
+  security: 20,
+  passport: 15,
+  walkToGate: 10,
+  boardingStartsBefore: 40,
+  gateClosesBefore: 20,
+  assistanceExtra: 30,
+};
+
+export function profileFor(ref: AirportRef): AirportProfile {
+  if (isFullAirport(ref.iata)) return AIRPORT_PROFILES[ref.iata];
+  const c = COUNTRIES[ref.country];
+  const localLanguage = c?.locale
+    ? { code: c.locale, speechTag: c.speech, name: c.name }
+    : { code: "en" as Locale, speechTag: "en-GB", name: "English", missing: c?.name };
+  return {
+    code: ref.iata,
+    tier: "basic",
+    name: ref.name,
+    city: ref.city,
+    country: ref.country,
+    timeZone: timeZoneFor(ref.country, ref.lat, ref.lon),
+    localLanguage,
+    lat: ref.lat,
+    lon: ref.lon,
+    departuresUrl: null,
+    website: null,
+    minutes: BASIC_MINUTES,
+    factHints: {},
+  };
+}
+
+/** The built-in airports as list entries (search suggestions, migration of old saved choices). */
+export const FULL_REFS: Record<FullAirportCode, AirportRef> = {
+  VIE: { iata: "VIE", name: "Vienna International Airport", city: "Vienna", country: "AT", lat: 48.1103, lon: 16.5697, size: 3 },
+  KSC: { iata: "KSC", name: "Košice International Airport", city: "Košice", country: "SK", lat: 48.6631, lon: 21.2411, size: 2 },
+};
+
+/** Display name: translated for the built-in airports, the city from the dataset otherwise. */
+export function airportName(p: { code: string; city: string } | AirportRef, t: (k: string) => string): string {
+  const code = "code" in p ? p.code : p.iata;
+  return isFullAirport(code) ? t(`airport.${code}`) : p.city;
 }

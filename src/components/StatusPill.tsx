@@ -3,25 +3,31 @@ import type { FlightStatusKind } from "@/lib/types";
 import { useI18n } from "@/i18n";
 import { Icon, type IconName } from "./Icon";
 
-const STYLE: Record<FlightStatusKind, { cls: string; icon: IconName }> = {
-  on_time: { cls: "bg-ok text-white dark:text-black", icon: "check" },
-  delayed: { cls: "bg-[#f59e0b] text-black", icon: "clock" },
-  cancelled: { cls: "bg-[#dc2626] text-white", icon: "cross" },
-  boarding: { cls: "bg-sign text-sign-ink", icon: "boarding" },
-  departed: { cls: "bg-white/20 text-white", icon: "plane" },
-  unknown: { cls: "bg-white/15 text-white", icon: "info" },
+export type StampKind = FlightStatusKind | "gate";
+
+const ICON: Record<StampKind, IconName> = {
+  on_time: "check",
+  delayed: "clock",
+  cancelled: "cross",
+  gate: "gate",
+  boarding: "boarding",
+  departed: "plane",
+  unknown: "info",
 };
 
-/** Status colour is always paired with an icon and a text label. */
-export function StatusPill({ status, extra }: { status: FlightStatusKind; extra?: string }) {
+/**
+ * Flight status as a rubber stamp on the boarding pass. Every state has its own colour, fill, border
+ * and icon, and always its words. Mount it with a new key to replay the stamp-down motion.
+ */
+export function StatusStamp({ kind, extra, animate = true }: { kind: StampKind; extra?: string; animate?: boolean }) {
   const { t } = useI18n();
-  const s = STYLE[status];
+  const label = kind === "gate" ? t("status.gateChanged") : t(`status.${kind}`);
   return (
-    <span className={`inline-flex max-w-full items-center gap-1.5 rounded-md px-2.5 py-1 text-[15px] font-extrabold uppercase leading-tight tracking-wide ${s.cls}`}>
-      <Icon name={s.icon} size={17} className="shrink-0" />
+    <span className={`stamp stamp-${kind} ${animate ? "stamp-in" : ""}`} data-stamp={kind}>
+      <Icon name={ICON[kind]} size={17} className="shrink-0" strokeWidth={2.6} />
       <span className="min-w-0 break-words">
-        {t(`status.${status}`)}
-        {extra ? <span className="tabular">{extra}</span> : null}
+        {label}
+        {extra ? <span className="tabular whitespace-nowrap">{extra}</span> : null}
       </span>
     </span>
   );

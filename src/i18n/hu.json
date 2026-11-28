@@ -45,9 +45,15 @@
     "checkDetails": "Kérjük, ellenőrizze, mit találtunk",
     "foundBy_llm": "Mesterséges intelligencia olvasta be a jegyéről. Kérjük, ellenőrizze.",
     "foundBy_pattern": "A jegyéről olvastuk be. Kérjük, ellenőrizze.",
-    "notSupported": "Az alkalmazás jelenleg a bécsi (VIE) és a kassai (KSC) indulásokat ismeri.",
+    "notSupported": "Ez az indulási repülőtér nincs az európai menetrend szerinti járatokat kínáló repülőterek listáján.",
     "required": "Kérjük, töltse ki ezt a mezőt",
-    "cancelReading": "Mégse"
+    "cancelReading": "Mégse",
+    "findAirport": "Keresd meg a repülőtered",
+    "findPlaceholder": "Város, repülőtér neve vagy kódja",
+    "suggested": "Javasolt",
+    "noAirportMatch": "Nem található repülőtér. Próbáld a város nevét vagy a hárombetűs kódot.",
+    "airportListFailed": "A repülőtérlista nem töltődött be. Ellenőrizd a kapcsolatot, és próbáld újra.",
+    "fromTicket": "Indulási repülőtér a jegyedről: {airport}. {tier}."
   },
   "status": {
     "on_time": "Menetrend szerint",
@@ -67,7 +73,8 @@
     "board": "Hivatalos indulási tábla",
     "unavailable": "Élő állapot nem elérhető",
     "unavailableSince": "Élő állapot nem elérhető · utolsó frissítés {time}",
-    "delayedBy": "+{min} perc"
+    "delayedBy": "+{min} perc",
+    "gateChanged": "Kapu megváltozott"
   },
   "banner": {
     "delayed": "Járata {min} percet késik. Új indulási idő: {time}. A tervét frissítettük.",
@@ -231,7 +238,9 @@
     "f2": "Mikor kezdődik a beszállás?",
     "f3": "Melyik kapuhoz kell mennem?",
     "f4": "Mi a teendő, ha a járatom késik?",
-    "yourTicket": "Az Ön jegye"
+    "yourTicket": "Az Ön jegye",
+    "basicTitle": "Erről a repülőtérről ({airport}) még nincsenek ellenőrzött tényeink",
+    "basicBody": "Ezért nem válaszolunk kérdésekre erről a repülőtérről: egy rossz válasz rossz irányba küldhet. A terved, a járat állapota és a jogaid továbbra is működnek. A repülőtér személyzete segíthet, és mi segíthetünk megkérdezni őket."
   },
   "staff": {
     "title": "Beszéljen a személyzettel",
@@ -263,7 +272,8 @@
     },
     "specialChars": "Különleges betűk",
     "unclear": "Nem elég egyértelmű a megbízható fordításhoz",
-    "unclearHint": "Kérje meg a munkatársat, hogy mutassa meg kézzel vagy egy térképen."
+    "unclearHint": "Kérje meg a munkatársat, hogy mutassa meg kézzel vagy egy térképen.",
+    "langFallback": "Még nincs fordításunk erre a nyelvre: {lang}, ezért a mondataid angolul vannak. Sok repülőtéri dolgozó beszél angolul."
   },
   "demo": {
     "title": "Bemutató vezérlése",
@@ -277,8 +287,19 @@
     "privacy": "A helyzetét csak egyszer használjuk az útvonal kiszámításához, és nem tároljuk."
   },
   "lang": {
+    "en": "angolul",
     "sk": "szlovákul",
-    "de": "németül"
+    "uk": "ukránul",
+    "de": "németül",
+    "fr": "franciául",
+    "es": "spanyolul",
+    "zh": "kínaiul",
+    "it": "olaszul",
+    "pl": "lengyelül",
+    "pt": "portugálul",
+    "cs": "csehül",
+    "hu": "magyarul",
+    "tr": "törökül"
   },
   "common": {
     "close": "Bezárás",
@@ -383,6 +404,36 @@
     "close": "Bezárás",
     "credit": "Pontok © OpenStreetMap közreműködők (ODbL). Térképi csempék: OpenFreeMap, © OpenMapTiles.",
     "showOnMap": "Mutatás a térképen: {category}",
-    "communityHint": "Közösségi térképi adatokból, a repülőtér nem ellenőrizte."
+    "communityHint": "Közösségi térképi adatokból, a repülőtér nem ellenőrizte.",
+    "search": "Helyek keresése",
+    "listTitle": "Helyek",
+    "places": "{n} hely",
+    "nearestFirst": "Legközelebbi elöl",
+    "simulated": "Szimulált pozíció",
+    "youAreHere": "Itt vagy",
+    "simDemo": "Demó: szimulált pozíció a terminálon. A gyaloglási időket innen számoljuk.",
+    "simNoGps": "Szimulált pozíció a terminálon. A gyaloglási időket innen számoljuk.",
+    "away": "{km} km-re vagy a repülőtértől. Szimulált pozíció a terminálon.",
+    "fromYou": "Gyaloglási idők a pozíciódtól.",
+    "useLocation": "Saját helyzet használata",
+    "recenter": "Vissza a pozíciómhoz",
+    "walk": "{min} perc",
+    "fetching": "Helyek betöltése az OpenStreetMap-ről…",
+    "fetchingSlow": "Egy repülőtérnél az első alkalom akár egy percig is eltarthat.",
+    "fetchFailed": "A helyeket most nem sikerült betölteni az OpenStreetMap-ről. Maga a térkép továbbra is működik.",
+    "retry": "Próbáld újra",
+    "noPoints": "Az OpenStreetMap-en még nincsenek feltérképezett helyek ehhez a repülőtérhez. Maga a térkép továbbra is működik.",
+    "noMatch": "Nincs találat erre: „{q}”.",
+    "sheetExpand": "Több a listából",
+    "sheetCollapse": "Több a térképből"
+  },
+  "tier": {
+    "full": "Teljes útmutató",
+    "basic": "Alap útmutató",
+    "fullHint": "Tervezés, járat állapota, jogaid, utazási idő, térkép, beszélj a személyzettel, és ellenőrzött tények a repülőtér saját oldalairól.",
+    "basicHint": "Tervezés, járat állapota, jogaid, utazási idő, térkép és beszélj a személyzettel. Erről a repülőtérről még nincsenek ellenőrzött tényeink."
+  },
+  "staffSide": {
+    "typeHere": "Kérem, írja ide a válaszát"
   }
 }

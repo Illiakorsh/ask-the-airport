@@ -4,10 +4,10 @@ Uses the `scenario` provider, so nothing depends on a real flight or on venue Wi
 
 ## Before you go on stage
 
-1. Open the deployed app on the demo phone with **`?demo=1`** at the end of the URL (for example `https://<app>.vercel.app/?demo=1`). A round yellow-ringed clock button appears bottom right: that is the hidden demo control.
+1. Open the deployed app on the demo phone with **`?demo=1`** at the end of the URL (for example `https://<app>.vercel.app/?demo=1`). A small dark tab with a clock appears on the left edge of the screen: that is the hidden demo control.
 2. If a flight is already loaded, tap the back arrow in the header (or **Change flight** at the bottom of the plan) and confirm.
 3. Open the demo control and tap **Reset**. Close it.
-4. Language: **English**. Airport: **Košice**. Accessibility toggle: off.
+4. Language: **English**. Airport: tap the **KSC Košice** chip under *Find your airport* (it shows **Full guide**). Accessibility toggle: off.
 5. Mirror the phone to the projector. On desktop, the app is a centred phone-width column.
 
 ### Device for the staff conversation
@@ -20,12 +20,12 @@ Run the Talk to staff part in **Chrome on Android or desktop Chrome**. Firefox h
 |---|---|---|
 | 0:00 | "Jana has never flown. Her flight leaves Košice for London in about two and a half hours." | Show the home screen. |
 | 0:20 | "She adds her boarding pass. It's read in memory and never stored, and we don't even read her name." | Tap **Try a sample flight** (generates a sample boarding-pass PDF with today's date and sends it through the same upload pipeline). On a laptop you can instead tap **Add your ticket (PDF)** and pick a downloaded `/api/demo-ticket` PDF. |
-| 0:40 | "She gets one plan, counted back from departure. The step she should do now is yellow, like airport signs. London is outside Schengen, so passport control is in the plan." | Scroll the timeline. Tap **What happens here?** on *Security check*. |
-| 1:10 | "Every fact says where it comes from and when. The flight status says it's a recorded demo scenario, with an updated time. Times we estimate ourselves are labelled as estimates." | Point at the status bar source chip and "UPDATED HH:MM". |
-| 1:30 | "Now the flight is delayed." | Demo control → **2. Delayed 50 min**, close it. Banner appears; header shows +50 min and the new time. |
+| 0:40 | "She gets one plan, counted back from departure. The step she should do now is the raised card with the red marker, and the flight itself is her boarding pass. London is outside Schengen, so passport control is in the plan." | Scroll the timeline. Tap **What happens here?** on *Security check*. |
+| 1:10 | "Every fact says where it comes from and when. The flight status says it's a recorded demo scenario, with an updated time. Times we estimate ourselves are labelled as estimates." | Point at the printed source tag at the bottom of the boarding pass ("Status from … · Updated HH:MM"). |
+| 1:30 | "Now the flight is delayed." | Demo control → **2. Delayed 50 min**, close it. Banner appears; the pass gets a red **Delayed +50 min** stamp and the departure time flips to the new one. |
 | 1:45 | "The app doesn't just show red. It tells her what to do, and it's honest: at 50 minutes she isn't entitled to meals yet. For a 1,571 km flight that starts at 3 hours, and here's the article of the law." | Scroll to *What you may be entitled to*; tap **Reg. 261/2004 · Article 6** to show the verbatim text. Tap **Show my updated plan**. |
-| 2:15 | "Gate change." | Demo control → **3. Gate change**. Banner: gate 4 (was 2). |
-| 2:30 | "And now the hard case from the brief: the flight is cancelled and Jana uses a wheelchair." | Demo control → **4. Cancelled**. Turn on **I use a wheelchair or need assistance**. |
+| 2:15 | "Gate change." | Demo control → **3. Gate change**. Banner: gate 4 (was 2); a blue **Gate changed → 4** stamp appears and the gate number flips. |
+| 2:30 | "And now the hard case from the brief: the flight is cancelled and Jana uses a wheelchair." | Demo control → **4. Cancelled** (the pass is stamped **Cancelled**). Turn on **I use a wheelchair or need assistance**. |
 | 2:45 | "First step: tell any staff member; the airline must give her priority. Her choice of refund or new flight, meals, hotel, compensation, each with its conditions and the article. Our data has no verified assistance contact for Košice yet, so the app says that and sends her to staff instead of making a number up." | Scroll through *What to do now*, *Assistance contact*, rights cards. |
 | 3:20 | "She has a question the airport doesn't answer online." | Tab **Ask** → type *Is there a pharmacy?* → "I don't have reliable information on that", with **Ask staff in Slovak**. |
 | 3:50 | "So we help her ask a person." | Tap **Ask staff in Slovak**. The sentence appears large in Slovak; tap **Play aloud**. Then **Listen to staff reply** (or let staff type) → translated into English. |

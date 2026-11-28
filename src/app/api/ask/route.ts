@@ -1,4 +1,5 @@
-import { isAirportCode, AIRPORT_PROFILES } from "@/lib/airports";
+import { AIRPORT_PROFILES, isFullAirport } from "@/lib/airports";
+import { isAirportCode } from "@/lib/airport-index";
 import { chatJSON, llmConfigured } from "@/lib/llm";
 import { embedQuestion, retrieve, retrieveKeyword, type Hit } from "@/lib/retrieval";
 import { mapCategory, mapCategoryScores } from "@/lib/map-category";
@@ -34,8 +35,13 @@ export async function POST(req: Request) {
   const question = (body.question ?? "").trim().slice(0, 500);
   const locale: Locale = body.locale && body.locale in LANG ? body.locale : "en";
   if (!isAirportCode(body.airport) || !question) return Response.json({ error: "bad_request" }, { status: 400 });
-  const airport = body.airport;
   const json = (o: object) => Response.json({ ...o, map });
+  // Basic-tier airports: we hold no verified facts, so airport questions are never answered.
+  if (!isFullAirport(body.airport)) {
+    const map = { category: null, gate: null };
+    return Response.json({ status: "no_info", tier: "basic", answer: null, citations: [], map });
+  }
+  const airport = body.airport;
 
   // 1. Retrieve. If embeddings are down, fall back to keywords and show facts verbatim.
   let hits: Hit[] = [];

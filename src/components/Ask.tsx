@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import type { AirportProfile } from "@/lib/airports";
+import { airportName, type AirportProfile } from "@/lib/airports";
 import type { Fact } from "@/lib/types";
 import type { FlightContext } from "@/lib/plan";
 
@@ -9,6 +9,7 @@ type Cited = Fact & { kind?: "airport" | "flight" | "estimate" | "law"; updated_
 import { useI18n } from "@/i18n";
 import { Icon } from "./Icon";
 import { SourceChip } from "./SourceChip";
+import { TierBadge } from "./AirportPicker";
 import type { MapFocus } from "./MapTab";
 import { isPoiCategory, POI_ICON, type PoiCategory } from "@/lib/poi";
 
@@ -36,7 +37,7 @@ export function Ask({
   const [items, setItems] = useState<Item[]>([]);
   const [q, setQ] = useState("");
   const endRef = useRef<HTMLDivElement>(null);
-  const airportName = t(`airport.${airport.code}`);
+  const airportLabel = airportName(airport, t);
   const staffLang = t(`lang.${airport.localLanguage.code}`);
 
   useEffect(() => {
@@ -63,19 +64,40 @@ export function Ask({
     }
   }
 
+  // Basic guide: no verified airport facts, so no answers at all; we send the passenger to staff.
+  if (airport.tier === "basic") {
+    return (
+      <div className="space-y-4 pt-2">
+        <h1 className="display text-[34px] leading-[1.02] font-extrabold">{t("ask.title", { airport: airportLabel })}</h1>
+        <div className="paper relative overflow-hidden p-4 pl-5" data-basic-ask>
+          <span aria-hidden className="absolute inset-y-0 left-0 w-1.5 bg-ink" />
+          <p className="mb-2">
+            <TierBadge tier="basic" />
+          </p>
+          <p className="display text-[22px] leading-tight font-extrabold">{t("ask.basicTitle", { airport: airportLabel })}</p>
+          <p className="mt-2 text-[16px] leading-snug">{t("ask.basicBody")}</p>
+          <button type="button" onClick={() => onAskStaff("")} className="btn-primary mt-4 w-full">
+            <Icon name="people" size={22} />
+            {t("ask.talkToStaff", { lang: staffLang })}
+          </button>
+        </div>
+      </div>
+    );
+  }
+
   return (
-    <div className="space-y-4">
+    <div className="space-y-4 pt-2">
       <div>
-        <h1 className="text-[28px] font-extrabold leading-tight">{t("ask.title", { airport: airportName })}</h1>
-        <p className="mt-1 text-[17px] text-muted">{t("ask.lead")}</p>
+        <h1 className="display text-[34px] leading-[1.02] font-extrabold">{t("ask.title", { airport: airportLabel })}</h1>
+        <p className="mt-2 text-[17px] text-muted">{t("ask.lead")}</p>
       </div>
 
       {items.length === 0 ? (
         <div>
-          <p className="text-[14px] font-bold uppercase tracking-wider text-muted">{t("ask.suggestions")}</p>
+          <p className="kicker">{t("ask.suggestions")}</p>
           <div className="mt-2 flex flex-wrap gap-2">
             {(flight ? ["f1", "f2", "f3", "f4", "s1", "s3"] : ["s1", "s2", "s3", "s4"]).map((k) => (
-              <button key={k} type="button" onClick={() => ask(t(`ask.${k}`))} className="min-h-11 rounded-full border-2 border-line bg-card px-4 text-[16px] font-semibold">
+              <button key={k} type="button" onClick={() => ask(t(`ask.${k}`))} className="min-h-11 rounded-full border-2 border-edge bg-card px-4 text-left text-[16px] font-semibold">
                 {t(`ask.${k}`)}
               </button>
             ))}
@@ -86,16 +108,20 @@ export function Ask({
       <ul className="space-y-4" aria-live="polite">
         {items.map((it, i) => (
           <li key={i} className="space-y-2">
-            <div className="ml-10 rounded-2xl rounded-br-md bg-ink px-4 py-3 text-[17px] font-semibold text-surface">{it.q}</div>
+            <div className="rise-in ml-10 rounded-2xl rounded-br-md bg-ink px-4 py-3 text-[17px] font-semibold text-card">{it.q}</div>
             {it.status === "pending" ? (
-              <div className="mr-10 rounded-2xl rounded-bl-md border border-line bg-card px-4 py-3 text-[16px] text-muted">{t("ask.thinking")}</div>
+              <div className="paper mr-10 space-y-2 !rounded-bl-md px-4 py-3.5" role="status" aria-label={t("ask.thinking")}>
+                <span className="skel block h-4 w-11/12" />
+                <span className="skel block h-4 w-3/4" />
+                <span className="skel block h-7 w-40 !rounded-full" />
+              </div>
             ) : it.status === "answer" ? (
-              <div className="mr-4 rounded-2xl rounded-bl-md border border-line bg-card px-4 py-3">
+              <div className="paper rise-in mr-4 !rounded-bl-md px-4 py-3">
                 <p className="text-[17px] leading-snug">{it.answer}</p>
                 <Citations facts={it.citations ?? []} />
               </div>
             ) : it.status === "offline" ? (
-              <div className="mr-4 rounded-2xl rounded-bl-md border border-line bg-card px-4 py-3">
+              <div className="paper rise-in mr-4 !rounded-bl-md px-4 py-3">
                 <p className="text-[15px] font-semibold text-muted">{t("ask.offline")}</p>
                 <ul className="mt-2 space-y-2">
                   {(it.citations ?? []).map((f) => (
@@ -105,7 +131,8 @@ export function Ask({
                 <Citations facts={it.citations ?? []} />
               </div>
             ) : (
-              <div className="mr-4 rounded-2xl rounded-bl-md border-2 border-[#f59e0b] bg-warn-soft px-4 py-3">
+              <div className="rise-in relative mr-4 overflow-hidden rounded-2xl rounded-bl-md border-2 border-warn bg-warn-soft px-4 py-3 pl-5">
+                <span aria-hidden className="absolute inset-y-0 left-0 w-1.5 bg-warn" />
                 <p className="flex items-start gap-2 text-[18px] font-extrabold leading-snug">
                   <Icon name="info" size={22} className="mt-0.5 shrink-0" />
                   {it.status === "error" ? t("ask.error") : t("ask.noInfo")}
@@ -114,7 +141,7 @@ export function Ask({
                 <button
                   type="button"
                   onClick={() => onAskStaff(it.q)}
-                  className="mt-3 flex min-h-13 w-full items-center justify-center gap-2 rounded-xl bg-ink px-4 text-[17px] font-extrabold text-surface"
+                  className="btn-primary mt-3 w-full !text-[17px]"
                 >
                   <Icon name="people" size={22} />
                   {t("ask.talkToStaff", { lang: staffLang })}
@@ -125,7 +152,7 @@ export function Ask({
               <button
                 type="button"
                 onClick={() => onShowOnMap({ category: it.map!.category, gate: it.map!.gate })}
-                className="mr-4 flex min-h-11 items-center gap-2 rounded-xl border-2 border-line bg-card px-3 text-left text-[15px] font-bold"
+                className="mr-4 flex min-h-11 items-center gap-2 rounded-xl border-2 border-ink bg-card px-3 text-left text-[15px] font-bold"
               >
                 <Icon name="map" size={20} className="shrink-0" />
                 <span className="flex-1">
@@ -145,7 +172,7 @@ export function Ask({
           e.preventDefault();
           ask(q);
         }}
-        className="sticky bottom-24 flex gap-2 rounded-2xl border-2 border-line bg-card p-2 shadow-lg"
+        className="paper sticky bottom-24 flex gap-2 border-2 border-ink p-2"
       >
         <label htmlFor="ask-input" className="sr-only">
           {t("ask.placeholder")}
@@ -155,11 +182,11 @@ export function Ask({
           value={q}
           onChange={(e) => setQ(e.target.value)}
           placeholder={t("ask.placeholder")}
-          className="min-h-12 flex-1 rounded-xl bg-transparent px-3 text-[17px] outline-none"
+          className="min-h-12 min-w-0 flex-1 rounded-xl bg-transparent px-3 text-[17px] outline-none"
           autoComplete="off"
           enterKeyHint="send"
         />
-        <button type="submit" className="flex min-h-12 items-center gap-1.5 rounded-xl bg-sign px-4 text-[17px] font-extrabold text-sign-ink" disabled={!q.trim()}>
+        <button type="submit" className="flex min-h-12 shrink-0 items-center gap-1.5 rounded-xl bg-ink px-4 text-[17px] font-extrabold text-card disabled:opacity-50" disabled={!q.trim()}>
           {t("ask.send")}
           <Icon name="send" size={18} />
         </button>
@@ -173,8 +200,8 @@ function Citations({ facts }: { facts: Cited[] }) {
   const [open, setOpen] = useState<string | null>(null);
   if (!facts.length) return null;
   return (
-    <div className="mt-3 border-t border-line pt-2">
-      <p className="text-[12px] font-extrabold uppercase tracking-wider text-muted">{t("ask.sources")}</p>
+    <div className="mt-3 border-t-2 border-dashed border-line pt-2.5">
+      <p className="kicker">{t("ask.sources")}</p>
       <div className="mt-1.5 flex flex-wrap gap-2">
         {facts.map((f) => (
           <SourceChip
@@ -204,7 +231,7 @@ function Citations({ facts }: { facts: Cited[] }) {
                 <summary className="cursor-pointer text-[13px] font-bold text-link">
                   {t("ask.original")} ({f.lang})
                 </summary>
-                <p lang={f.lang} className="mt-1 rounded-lg bg-surface p-2 text-[14px] italic">{f.original}</p>
+                <p lang={f.lang} className="mt-1 rounded-lg bg-card-2 p-2 text-[14px] italic">{f.original}</p>
               </details>
             ))}
         </div>

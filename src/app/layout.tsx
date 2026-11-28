@@ -1,10 +1,21 @@
 import type { Metadata, Viewport } from "next";
-import { Atkinson_Hyperlegible_Next } from "next/font/google";
+import { Atkinson_Hyperlegible_Next, Bricolage_Grotesque, Onest } from "next/font/google";
 import "./globals.css";
 
 const atkinson = Atkinson_Hyperlegible_Next({
   variable: "--font-atkinson",
   subsets: ["latin", "latin-ext"],
+});
+// Display face for the boarding pass: route codes, times, gate, headings.
+const bricolage = Bricolage_Grotesque({
+  variable: "--font-bricolage",
+  subsets: ["latin", "latin-ext"],
+  axes: ["opsz", "wdth"],
+});
+// Cyrillic companion for both faces (neither covers Ukrainian).
+const onest = Onest({
+  variable: "--font-onest",
+  subsets: ["cyrillic", "cyrillic-ext"],
 });
 
 export const metadata: Metadata = {
@@ -12,7 +23,7 @@ export const metadata: Metadata = {
   description: "From your front door to the gate: a step-by-step plan for first-time flyers, with sources for every fact.",
   manifest: "/manifest.webmanifest",
   icons: { icon: "/icon.svg", apple: "/icons/180" },
-  appleWebApp: { capable: true, title: "Ask the Airport", statusBarStyle: "black-translucent" },
+  appleWebApp: { capable: true, title: "Ask the Airport", statusBarStyle: "default" },
 };
 
 export const viewport: Viewport = {
@@ -20,8 +31,8 @@ export const viewport: Viewport = {
   initialScale: 1,
   viewportFit: "cover",
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#0e1116" },
-    { media: "(prefers-color-scheme: dark)", color: "#0e1116" },
+    { media: "(prefers-color-scheme: light)", color: "#e9e5db" },
+    { media: "(prefers-color-scheme: dark)", color: "#0d1119" },
   ],
 };
 
@@ -30,7 +41,7 @@ const themeScript = `try{var t=localStorage.getItem("ata.theme");if(t==="dark"||
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${atkinson.variable} h-full antialiased`} suppressHydrationWarning>
+    <html lang="en" className={`${atkinson.variable} ${bricolage.variable} ${onest.variable} h-full antialiased`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>

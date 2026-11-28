@@ -45,9 +45,15 @@
     "checkDetails": "Zkontrolujte prosím, co jsme našli",
     "foundBy_llm": "Přečteno z letenky pomocí AI. Zkontrolujte to prosím.",
     "foundBy_pattern": "Přečteno z letenky. Zkontrolujte to prosím.",
-    "notSupported": "Aplikace zatím pokrývá odlety z Vídně (VIE) a Košic (KSC).",
+    "notSupported": "Toto odletové letiště není v našem seznamu evropských letišť s pravidelnými lety.",
     "required": "Vyplňte prosím toto pole",
-    "cancelReading": "Zrušit"
+    "cancelReading": "Zrušit",
+    "findAirport": "Najděte své letiště",
+    "findPlaceholder": "Město, název letiště nebo kód",
+    "suggested": "Doporučené",
+    "noAirportMatch": "Letiště nenalezeno. Zkuste název města nebo třímístný kód.",
+    "airportListFailed": "Seznam letišť se nepodařilo načíst. Zkontrolujte připojení a zkuste to znovu.",
+    "fromTicket": "Odletové letiště z vaší letenky: {airport}. {tier}."
   },
   "status": {
     "on_time": "Včas",
@@ -67,7 +73,8 @@
     "board": "Oficiální tabule odletů",
     "unavailable": "Aktuální stav není dostupný",
     "unavailableSince": "Aktuální stav není dostupný · poslední aktualizace {time}",
-    "delayedBy": "+{min} min"
+    "delayedBy": "+{min} min",
+    "gateChanged": "Změna brány"
   },
   "banner": {
     "delayed": "Váš let má zpoždění {min} minut. Nový čas odletu {time}. Váš plán jsme upravili.",
@@ -231,7 +238,9 @@
     "f2": "Kdy začíná nástup?",
     "f3": "Ke které bráně mám jít?",
     "f4": "Co když bude můj let zpožděný?",
-    "yourTicket": "Vaše letenka"
+    "yourTicket": "Vaše letenka",
+    "basicTitle": "O letišti {airport} zatím nemáme ověřená fakta",
+    "basicBody": "Proto na otázky o tomto letišti neodpovídáme: špatná odpověď by vás mohla poslat špatným směrem. Váš plán, stav letu a práva stále fungují. Personál letiště vám může pomoci a my vám můžeme pomoci se zeptat."
   },
   "staff": {
     "title": "Mluvit s personálem",
@@ -263,7 +272,8 @@
     },
     "specialChars": "Speciální písmena",
     "unclear": "Není dost jasné pro spolehlivý překlad",
-    "unclearHint": "Požádejte zaměstnance, aby vám místo ukázal rukou nebo na mapě."
+    "unclearHint": "Požádejte zaměstnance, aby vám místo ukázal rukou nebo na mapě.",
+    "langFallback": "Pro {lang} zatím nemáme překlad, takže vaše věty jsou v angličtině. Mnoho zaměstnanců letiště mluví anglicky."
   },
   "demo": {
     "title": "Ovládání ukázky",
@@ -277,8 +287,19 @@
     "privacy": "Vaše poloha se použije jen jednou k výpočtu trasy a neukládá se."
   },
   "lang": {
+    "en": "anglicky",
     "sk": "slovensky",
-    "de": "německy"
+    "uk": "ukrajinsky",
+    "de": "německy",
+    "fr": "francouzsky",
+    "es": "španělsky",
+    "zh": "čínsky",
+    "it": "italsky",
+    "pl": "polsky",
+    "pt": "portugalsky",
+    "cs": "česky",
+    "hu": "maďarsky",
+    "tr": "turecky"
   },
   "common": {
     "close": "Zavřít",
@@ -383,6 +404,36 @@
     "close": "Zavřít",
     "credit": "Body © přispěvatelé OpenStreetMap (ODbL). Mapové dlaždice: OpenFreeMap, © OpenMapTiles.",
     "showOnMap": "Zobrazit na mapě: {category}",
-    "communityHint": "Z komunitních dat mapy, nekontrolováno letištěm."
+    "communityHint": "Z komunitních dat mapy, nekontrolováno letištěm.",
+    "search": "Hledat místa",
+    "listTitle": "Místa",
+    "places": "{n} míst",
+    "nearestFirst": "Nejbližší první",
+    "simulated": "Simulovaná poloha",
+    "youAreHere": "Jste zde",
+    "simDemo": "Demo: simulovaná poloha v terminálu. Časy chůze se počítají odtud.",
+    "simNoGps": "Simulovaná poloha v terminálu. Časy chůze se počítají odtud.",
+    "away": "Jste {km} km od letiště. Simulovaná poloha v terminálu.",
+    "fromYou": "Časy chůze z vaší polohy.",
+    "useLocation": "Použít moji polohu",
+    "recenter": "Zpět na moji polohu",
+    "walk": "{min} min",
+    "fetching": "Načítání míst z OpenStreetMap…",
+    "fetchingSlow": "Poprvé u letiště to může trvat až minutu.",
+    "fetchFailed": "Místa se teď nepodařilo načíst z OpenStreetMap. Mapa samotná stále funguje.",
+    "retry": "Zkusit znovu",
+    "noPoints": "OpenStreetMap zatím nemá zmapovaná místa pro toto letiště. Mapa samotná stále funguje.",
+    "noMatch": "Žádná místa neodpovídají „{q}“.",
+    "sheetExpand": "Zobrazit více seznamu",
+    "sheetCollapse": "Zobrazit více mapy"
+  },
+  "tier": {
+    "full": "Úplný průvodce",
+    "basic": "Základní průvodce",
+    "fullHint": "Plán, stav letu, vaše práva, cestovní čas, mapa, rozhovor s personálem a ověřená fakta z vlastních stránek letiště.",
+    "basicHint": "Plán, stav letu, vaše práva, cestovní čas, mapa a rozhovor s personálem. O tomto letišti zatím nemáme ověřená fakta."
+  },
+  "staffSide": {
+    "typeHere": "Prosím, napište svou odpověď sem"
   }
 }

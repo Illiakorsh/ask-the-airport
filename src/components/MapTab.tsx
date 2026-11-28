@@ -1,32 +1,44 @@
 "use client";
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import dynamic from "next/dynamic";
-import type { AirportProfile } from "@/lib/airports";
+import { airportName, type AirportProfile } from "@/lib/airports";
 import { POI_CATEGORIES, POI_COLOR, POI_ICON, sameGate, type Poi, type PoiCategory, type PoiFile } from "@/lib/poi";
+import { haversineKm } from "@/lib/transit";
 import { useI18n } from "@/i18n";
 import { Icon } from "./Icon";
 import { SourceChip } from "./SourceChip";
+import type { Position } from "./MapCanvas";
 
 // The map library (~800 kB) only loads when this tab opens.
 const MapCanvas = dynamic(() => import("./MapCanvas"), { ssr: false });
 
-// Build-time OpenStreetMap extracts (scripts/fetch-poi.mjs), split into their own chunks.
-const LOADERS: Record<string, () => Promise<PoiFile>> = {
+// Build-time OpenStreetMap extracts for the full-guide airports (scripts/fetch-poi.mjs), in their own chunks.
+const BUNDLED: Record<string, () => Promise<PoiFile>> = {
   VIE: () => import("../../data/airports/vie/poi.json").then((m) => m.default as unknown as PoiFile),
   KSC: () => import("../../data/airports/ksc/poi.json").then((m) => m.default as unknown as PoiFile),
 };
 
 /** Levels with at least this many points get a button; fewer means the tagging is too thin to filter by. */
 const MIN_PER_LEVEL = 3;
+/** Within this distance of the terminal we trust the real position; beyond it we simulate one. */
+const INSIDE_KM = 2.5;
+/** Walking: straight line × 1.3 for corridors, at 80 m per minute. */
+const walkMin = (km: number) => Math.max(1, Math.round((km * 1000 * 1.3) / 80));
 
 export interface MapFocus {
   category?: PoiCategory | null;
   gate?: string | null;
 }
 
+type Load = { state: "loading" } | { state: "ready"; data: PoiFile } | { state: "failed" };
+type Geo = { state: "off" | "asking" | "denied" | "unavailable" } | { state: "on"; lat: number; lon: number; accuracy: number };
+
+const fold = (s: string) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+
 export function MapTab({
   airport,
   dark,
+  demo,
   highlightAccess,
   myGate,
   focus,
@@ -34,6 +46,8 @@ export function MapTab({
 }: {
   airport: AirportProfile;
   dark: boolean;
+  /** Demo mode always uses the simulated position. */
+  demo: boolean;
   highlightAccess: boolean;
   /** The passenger's gate from the flight status, if known. */
   myGate: string | null;
@@ -41,36 +55,92 @@ export function MapTab({
   onAskStaff: () => void;
 }) {
   const { t, locale } = useI18n();
-  const [data, setData] = useState<PoiFile | null>(null);
-  const [failed, setFailed] = useState(false);
-  const [mapReady, setMapReady] = useState(false);
+  const [load, setLoad] = useState<Load>({ state: "loading" });
+  const [attempt, setAttempt] = useState(0);
+  const [mapState, setMapState] = useState<"loading" | "ready" | "failed">("loading");
   const [category, setCategory] = useState<PoiCategory | null>(focus?.category ?? null);
   const [level, setLevel] = useState<string>("all");
+  const [query, setQuery] = useState("");
   const [selectedId, setSelectedId] = useState<string | null>(null);
-  const [tilted, setTilted] = useState(true);
+  const [tilted, setTilted] = useState(false);
+  const [geo, setGeo] = useState<Geo>({ state: "off" });
+  const [recenter, setRecenter] = useState(0);
+  const [sheet, setSheet] = useState<"peek" | "half" | "full">("peek");
+  const watchId = useRef<number | null>(null);
+  const wrap = useRef<HTMLDivElement>(null);
+  const rows = useRef(new Map<string, HTMLLIElement>());
 
-  // Load the points; a gate asked about in Q&A is selected as soon as they arrive.
+  // Points: bundled for the full guide, from our server (OpenStreetMap via Overpass, cached) otherwise.
   const focusGate = focus?.gate ?? null;
   useEffect(() => {
     let live = true;
-    LOADERS[airport.code]?.().then(
+    const job = BUNDLED[airport.code]
+      ? BUNDLED[airport.code]()
+      : fetch(`/api/poi?airport=${airport.code}`).then((r) => (r.ok ? (r.json() as Promise<PoiFile>) : Promise.reject(new Error(String(r.status)))));
+    job.then(
       (d) => {
         if (!live) return;
-        setData(d);
+        setLoad({ state: "ready", data: d });
         const p = focusGate ? d.pois.find((x) => x.category === "gates" && sameGate(x.ref ?? x.name, focusGate)) : null;
-        if (p) setSelectedId(p.id);
+        if (p) {
+          setSelectedId(p.id);
+          setSheet("half");
+        }
       },
-      () => live && setFailed(true),
+      () => live && setLoad({ state: "failed" }),
     );
     return () => {
       live = false;
     };
-  }, [airport.code, focusGate]);
+  }, [airport.code, focusGate, attempt]);
 
+  // Real position: only when permission is already granted, or after the passenger taps "Use my location".
+  // Kept in memory only.
+  const startWatch = useCallback(() => {
+    if (!("geolocation" in navigator) || watchId.current !== null) return;
+    setGeo({ state: "asking" });
+    watchId.current = navigator.geolocation.watchPosition(
+      (p) => setGeo({ state: "on", lat: p.coords.latitude, lon: p.coords.longitude, accuracy: p.coords.accuracy }),
+      (e) => {
+        setGeo({ state: e.code === 1 ? "denied" : "unavailable" });
+        if (watchId.current !== null) navigator.geolocation.clearWatch(watchId.current);
+        watchId.current = null;
+      },
+      { enableHighAccuracy: true, maximumAge: 10000, timeout: 20000 },
+    );
+  }, []);
+  useEffect(() => {
+    let live = true;
+    if (!demo && "permissions" in navigator) {
+      navigator.permissions
+        .query({ name: "geolocation" as PermissionName })
+        .then((s) => live && s.state === "granted" && startWatch())
+        .catch(() => {});
+    }
+    return () => {
+      live = false;
+      if (watchId.current !== null) navigator.geolocation.clearWatch(watchId.current);
+      watchId.current = null;
+    };
+  }, [demo, startWatch]);
+
+  const data = load.state === "ready" ? load.data : null;
   const all = useMemo(() => data?.pois ?? [], [data]);
+  const cLat = data?.centre.lat ?? airport.lat;
+  const cLon = data?.centre.lon ?? airport.lon;
+  const centre = useMemo(() => ({ lat: cLat, lon: cLon }), [cLat, cLon]);
+
+  // Marker: the real position inside the airport; otherwise (or in demo mode) a simulated one at the terminal.
+  const realKm = geo.state === "on" ? haversineKm(geo, centre) : null;
+  const me: Position = useMemo(
+    () =>
+      !demo && geo.state === "on" && realKm !== null && realKm <= INSIDE_KM
+        ? { lat: geo.lat, lon: geo.lon, accuracy: geo.accuracy, simulated: false }
+        : { lat: centre.lat, lon: centre.lon, accuracy: null, simulated: true },
+    [demo, geo, realKm, centre],
+  );
+
   const myGatePoi = useMemo(() => (myGate ? all.find((p) => p.category === "gates" && sameGate(p.ref ?? p.name, myGate)) ?? null : null), [all, myGate]);
-
-
   const levels = useMemo(() => {
     const n = new Map<string, number>();
     for (const p of all) if (p.level !== null && /^-?\d+$/.test(p.level)) n.set(p.level, (n.get(p.level) ?? 0) + 1);
@@ -79,51 +149,162 @@ export function MapTab({
   }, [all]);
   const untagged = useMemo(() => all.filter((p) => p.level === null || !/^-?\d+$/.test(p.level)).length, [all]);
 
-  const visible = useMemo(
-    () => all.filter((p) => (!category || p.category === category) && (level === "all" || p.level === level)),
-    [all, category, level],
+  const nameOf = useCallback(
+    (p: Poi) =>
+      (locale !== "de" && locale !== "sk" ? p.name_en : null) ??
+      p.name ??
+      (p.category === "gates" && p.ref ? t("map.gate", { ref: p.ref }) : t(`map.cat.${p.category}`)),
+    [locale, t],
   );
-  const selected = all.find((p) => p.id === selectedId) ?? null;
-  const counts = data?.counts;
-  const emptyCategory = !!data && !!category && visible.length === 0;
+  const q = fold(query.trim());
+  const visible = useMemo(
+    () =>
+      all.filter(
+        (p) =>
+          (!category || p.category === category) &&
+          (level === "all" || p.level === level) &&
+          (!q || fold(`${p.name ?? ""} ${p.name_en ?? ""} ${p.ref ?? ""}`).includes(q)),
+      ),
+    [all, category, level, q],
+  );
+  // The list: nearest first, by walking distance from the marker.
+  const sorted = useMemo(() => visible.map((p) => ({ p, km: haversineKm(me, p) })).sort((a, b) => a.km - b.km), [visible, me]);
+  const counts = useMemo(() => {
+    const c = Object.fromEntries(POI_CATEGORIES.map((k) => [k, 0])) as Record<PoiCategory, number>;
+    for (const p of all) c[p.category]++;
+    return c;
+  }, [all]);
 
+  const select = (id: string | null, from: "map" | "list") => {
+    setSelectedId(id);
+    if (id && from === "map") {
+      setSheet((s) => (s === "peek" ? "half" : s));
+      requestAnimationFrame(() => rows.current.get(id)?.scrollIntoView({ block: "nearest", behavior: "smooth" }));
+    }
+  };
   const pick = (c: PoiCategory | null) => {
     setCategory(c);
     setSelectedId(null);
   };
 
+  // Sheet geometry: snap heights relative to the map area; dragging follows the finger, then snaps.
+  const [areaH, setAreaH] = useState(600);
+  useEffect(() => {
+    const el = wrap.current;
+    if (!el) return;
+    const ro = new ResizeObserver(() => setAreaH(el.clientHeight));
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+  const SNAP = { peek: 150, half: Math.round(areaH * 0.48), full: Math.max(150, areaH - 96) };
+  const [drag, setDrag] = useState<number | null>(null);
+  const dragStart = useRef<{ y: number; h: number } | null>(null);
+  const sheetH = drag ?? SNAP[sheet];
+  const onDown = (e: React.PointerEvent) => {
+    dragStart.current = { y: e.clientY, h: SNAP[sheet] };
+    (e.target as HTMLElement).setPointerCapture(e.pointerId);
+  };
+  const onMove = (e: React.PointerEvent) => {
+    if (!dragStart.current) return;
+    setDrag(Math.min(SNAP.full, Math.max(110, dragStart.current.h + dragStart.current.y - e.clientY)));
+  };
+  const onUp = (e: React.PointerEvent) => {
+    const start = dragStart.current;
+    dragStart.current = null;
+    if (!start) return;
+    const h = drag ?? start.h;
+    setDrag(null);
+    if (Math.abs(e.clientY - start.y) < 6) {
+      setSheet((s) => (s === "peek" ? "half" : s === "half" ? "full" : "peek"));
+      return;
+    }
+    const best = (Object.entries(SNAP) as [keyof typeof SNAP, number][]).sort((a, b) => Math.abs(a[1] - h) - Math.abs(b[1] - h))[0][0];
+    setSheet(best);
+  };
+
+  const fmtDist = (km: number) => (km < 1 ? `${Math.max(10, Math.round((km * 1000) / 10) * 10)} m` : `${km.toFixed(1)} km`);
+  const meLabel = me.simulated ? t("map.simulated") : t("map.youAreHere");
+  const emptyCategory = !!data && all.length > 0 && visible.length === 0;
+  const name = airportName(airport, t);
+  const hasGeo = typeof navigator !== "undefined" && "geolocation" in navigator;
+
   return (
-    <div className="space-y-3">
-      <div>
-        <h1 className="text-[28px] font-extrabold leading-tight">{t("map.title", { airport: t(`airport.${airport.code}`) })}</h1>
-        <p className="mt-1 flex items-start gap-1.5 text-[15px] leading-snug text-muted">
-          <Icon name="info" size={18} className="mt-0.5 shrink-0" />
-          {t("map.honesty")}
-        </p>
-      </div>
-
-      {/* Category chips: one at a time, so the map stays readable. */}
-      <div className="-mx-4 overflow-x-auto px-4 pb-1" role="group" aria-label={t("map.filters")}>
-        <div className="flex w-max gap-2">
-          <Chip active={!category} onClick={() => pick(null)} label={t("map.all")} count={all.length || undefined} />
-          {POI_CATEGORIES.map((c) => (
-            <Chip
-              key={c}
-              active={category === c}
-              onClick={() => pick(category === c ? null : c)}
-              label={t(`map.cat.${c}`)}
-              count={counts?.[c]}
-              color={POI_COLOR[c]}
-              icon={POI_ICON[c]}
-            />
-          ))}
+    <div
+      ref={wrap}
+      className="fixed inset-x-0 z-10 mx-auto w-full max-w-[440px] overflow-hidden bg-card-2"
+      style={{ top: "var(--hdr, 64px)", bottom: "var(--nav, 64px)" }}
+      data-map-tab
+    >
+      <h1 className="sr-only">{t("map.title", { airport: name })}</h1>
+      {mapState !== "failed" ? (
+        <MapCanvas
+          all={all}
+          visible={visible}
+          centre={centre}
+          selectedId={selectedId}
+          onSelect={(id) => select(id, "map")}
+          dark={dark}
+          tilted={tilted}
+          highlightAccess={highlightAccess}
+          myGateId={myGatePoi?.id ?? null}
+          me={me}
+          meLabel={meLabel}
+          bottomInset={sheetH}
+          recenter={recenter}
+          onReady={() => setMapState("ready")}
+          onError={() => setMapState("failed")}
+        />
+      ) : (
+        <div className="absolute inset-0 flex items-center justify-center p-8 pb-48 text-center">
+          <p className="paper flex flex-col items-center gap-2 p-5 text-[16px] font-semibold" role="alert">
+            <Icon name="map" size={30} className="text-muted" />
+            {t("map.failed")}
+          </p>
         </div>
-      </div>
+      )}
+      {mapState === "loading" ? <div className="skel pointer-events-none absolute inset-0 !rounded-none opacity-60" role="status" aria-label={t("map.loading")} /> : null}
 
-      {levels.length ? (
-        <div className="flex items-center gap-2" role="group" aria-label={t("map.levelPicker")}>
-          <Icon name="layers" size={20} className="shrink-0 text-muted" />
-          <div className="flex flex-1 gap-1 overflow-x-auto rounded-xl bg-card p-1 ring-1 ring-line">
+      {/* Top: search, then one scrollable row of category chips with icons and counts. */}
+      <div className="absolute inset-x-0 top-0 z-20 space-y-2 bg-gradient-to-b from-surface via-surface/80 to-transparent px-3 pt-2 pb-4">
+        <div className="relative">
+          <Icon name="search" size={20} className="pointer-events-none absolute top-1/2 left-3.5 -translate-y-1/2 text-muted" />
+          <label htmlFor="map-search" className="sr-only">
+            {t("map.search")}
+          </label>
+          <input
+            id="map-search"
+            type="search"
+            value={query}
+            onChange={(e) => {
+              setQuery(e.target.value);
+              setSelectedId(null);
+            }}
+            onFocus={() => setSheet((s) => (s === "peek" ? "half" : s))}
+            placeholder={t("map.search")}
+            autoComplete="off"
+            enterKeyHint="search"
+            className="field !min-h-12 !rounded-full !pl-11 !text-[16px] !font-semibold shadow-paper"
+          />
+        </div>
+        <div className="-mx-3 overflow-x-auto px-3 [scrollbar-width:none]" role="group" aria-label={t("map.filters")}>
+          <div className="flex w-max gap-2 pb-1">
+            <Chip active={!category} onClick={() => pick(null)} label={t("map.all")} count={data ? all.length : undefined} />
+            {POI_CATEGORIES.map((c) => (
+              <Chip
+                key={c}
+                active={category === c}
+                onClick={() => pick(category === c ? null : c)}
+                label={t(`map.cat.${c}`)}
+                count={data ? counts[c] : undefined}
+                color={POI_COLOR[c]}
+                icon={POI_ICON[c]}
+              />
+            ))}
+          </div>
+        </div>
+        {levels.length ? (
+          <div className="flex w-max max-w-full gap-1 overflow-x-auto rounded-full bg-card p-1 shadow-paper" role="group" aria-label={t("map.levelPicker")}>
+            <Icon name="layers" size={18} className="mx-1.5 shrink-0 self-center text-muted" />
             {["all", ...levels].map((l) => (
               <button
                 key={l}
@@ -133,104 +314,204 @@ export function MapTab({
                   setLevel(l);
                   setSelectedId(null);
                 }}
-                className={`min-h-10 shrink-0 rounded-lg px-3 text-[15px] font-extrabold ${level === l ? "bg-ink text-surface" : "text-muted"}`}
+                className={`min-h-9 shrink-0 rounded-full px-3 text-[14px] font-extrabold ${level === l ? "bg-ink text-card" : "text-muted"}`}
               >
                 {l === "all" ? t("map.allLevels") : t("map.level", { n: l })}
               </button>
             ))}
           </div>
-        </div>
-      ) : null}
+        ) : null}
+      </div>
 
-
-
-      {emptyCategory ? (
-        <div className="rounded-xl border-2 border-[#f59e0b] bg-warn-soft p-3" role="status">
-          <p className="flex items-start gap-2 text-[17px] font-extrabold leading-snug">
-            <Icon name="info" size={22} className="mt-0.5 shrink-0" />
-            {t("map.empty")}
-          </p>
-          <button type="button" onClick={onAskStaff} className="mt-2 flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-ink px-4 text-[16px] font-extrabold text-surface">
-            <Icon name="people" size={20} />
-            {t("nav.staff")}
+      {/* Right-hand controls, kept above the sheet. */}
+      {mapState === "ready" ? (
+        <div className="absolute right-3 z-20 flex flex-col items-end gap-2 transition-[bottom] duration-200" style={{ bottom: Math.min(sheetH, SNAP.half) + 12 }}>
+          {!demo && hasGeo && geo.state !== "on" && geo.state !== "denied" ? (
+            <button type="button" onClick={startWatch} className="flex h-12 items-center gap-1.5 rounded-full bg-card px-3.5 text-[14px] font-extrabold shadow-paper" aria-busy={geo.state === "asking"}>
+              <Icon name="locate" size={20} />
+              {t("map.useLocation")}
+            </button>
+          ) : null}
+          <button type="button" onClick={() => setRecenter((n) => n + 1)} aria-label={t("map.recenter")} title={t("map.recenter")} className="flex h-12 w-12 items-center justify-center rounded-full bg-card shadow-paper">
+            <Icon name="you" size={22} className={me.simulated ? "text-ink" : "text-[#1a73e8]"} />
           </button>
-        </div>
-      ) : null}
-
-      <div className="relative h-[58dvh] min-h-[340px] overflow-hidden rounded-2xl border-2 border-line bg-card">
-        {failed ? (
-          <p className="absolute inset-0 flex items-center justify-center p-6 text-center text-[16px] font-semibold text-muted">{t("map.failed")}</p>
-        ) : data ? (
-          <MapCanvas
-            all={all}
-            visible={visible}
-            selectedId={selectedId}
-            onSelect={setSelectedId}
-            dark={dark}
-            tilted={tilted}
-            highlightAccess={highlightAccess}
-            myGateId={myGatePoi?.id ?? null}
-            onReady={() => setMapReady(true)}
-            onError={() => setFailed(true)}
-          />
-        ) : null}
-        {!mapReady && !failed ? (
-          <p className="pointer-events-none absolute inset-0 flex items-center justify-center text-[16px] font-semibold text-muted">{t("map.loading")}</p>
-        ) : null}
-
-        {mapReady ? (
-          <button
-            type="button"
-            onClick={() => setTilted((v) => !v)}
-            aria-pressed={tilted}
-            className="absolute right-2 top-2 z-10 flex min-h-10 items-center gap-1.5 rounded-lg bg-card px-3 text-[14px] font-extrabold shadow ring-1 ring-line"
-          >
-            <Icon name={tilted ? "map" : "cube"} size={18} />
+          <button type="button" onClick={() => setTilted((v) => !v)} aria-pressed={tilted} className="flex h-12 min-w-12 items-center justify-center gap-1 rounded-full bg-card px-3 text-[14px] font-extrabold shadow-paper">
+            <Icon name={tilted ? "map" : "cube"} size={20} />
             {tilted ? t("map.flat") : t("map.tilt")}
           </button>
-        ) : null}
-
-        {!emptyCategory && selected ? (
-          <PointCard poi={selected} retrieved={data?.retrieved_at ?? ""} isMine={selected.id === myGatePoi?.id} locale={locale} onClose={() => setSelectedId(null)} />
-        ) : null}
-      </div>
-
-      {myGate ? (
-        myGatePoi ? (
-          <button
-            type="button"
-            onClick={() => {
-              setLevel("all");
-              setCategory((c) => (c && c !== "gates" ? null : c));
-              setSelectedId(myGatePoi.id);
-            }}
-            className="flex min-h-11 w-full items-center gap-2 rounded-xl bg-sign px-3 text-left text-[16px] font-extrabold text-sign-ink"
-          >
-            <Icon name="gate" size={20} />
-            <span className="flex-1">{t("map.yourGate", { gate: myGate })}</span>
-            <Icon name="pin" size={20} />
-          </button>
-        ) : data ? (
-          <p className="flex items-start gap-2 rounded-xl border-2 border-line bg-card px-3 py-2 text-[15px] leading-snug">
-            <Icon name="gate" size={20} className="mt-0.5 shrink-0" />
-            {t("map.gateMissing", { gate: myGate })}
-          </p>
-        ) : null
+        </div>
       ) : null}
 
-      {highlightAccess ? (
-        <p className="flex items-start gap-2 rounded-xl bg-link-soft px-3 py-2 text-[15px] leading-snug">
-          <Icon name="wheelchair" size={20} className="mt-0.5 shrink-0" />
-          {t("map.accessNote")}
+      {/* Bottom sheet: places for the active filter, nearest first. */}
+      <section
+        className={`absolute inset-x-0 bottom-0 z-30 flex flex-col rounded-t-[22px] bg-card shadow-[0_-12px_30px_-14px_rgb(0_0_0/0.5)] ${drag === null ? "transition-[height] duration-200 ease-out" : ""}`}
+        style={{ height: sheetH }}
+        aria-label={t("map.listTitle")}
+        data-sheet={sheet}
+      >
+        <button
+          type="button"
+          className="flex shrink-0 cursor-grab touch-none flex-col items-center px-4 pt-2.5 pb-1.5 active:cursor-grabbing"
+          onPointerDown={onDown}
+          onPointerMove={onMove}
+          onPointerUp={onUp}
+          onPointerCancel={() => {
+            dragStart.current = null;
+            setDrag(null);
+          }}
+          aria-expanded={sheet !== "peek"}
+          aria-label={sheet === "full" ? t("map.sheetCollapse") : t("map.sheetExpand")}
+          data-sheet-handle
+        >
+          <span className="h-1.5 w-11 rounded-full bg-edge/60" aria-hidden />
+        </button>
+        <div className="flex shrink-0 items-baseline justify-between gap-2 px-4">
+          <h2 className="display text-[21px] leading-tight font-extrabold">{data ? t("map.places", { n: visible.length }) : name}</h2>
+          {data && visible.length ? <span className="text-right text-[12px] font-bold text-muted">{t("map.nearestFirst")}</span> : null}
+        </div>
+        <p className="flex shrink-0 items-start gap-1.5 px-4 pt-0.5 pb-2 text-[13px] leading-snug text-muted" data-position-note>
+          <Icon name="you" size={15} className={`mt-px shrink-0 ${me.simulated ? "" : "text-[#1a73e8]"}`} />
+          <span>
+            {me.simulated
+              ? demo
+                ? t("map.simDemo")
+                : realKm !== null
+                  ? t("map.away", { km: realKm < 10 ? realKm.toFixed(1) : Math.round(realKm) })
+                  : t("map.simNoGps")
+              : t("map.fromYou")}
+          </span>
         </p>
-      ) : null}
 
-      {levels.length && level !== "all" && untagged ? <p className="text-[14px] text-muted">{t("map.untaggedNote", { n: untagged })}</p> : null}
+        <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-3 pb-4">
+          {load.state === "loading" ? (
+            <div className="space-y-2 pt-1" role="status">
+              <p className="px-1 text-[14px] font-semibold">
+                {t("map.fetching")}
+                {airport.tier === "basic" ? <span className="block text-[13px] font-normal text-muted">{t("map.fetchingSlow")}</span> : null}
+              </p>
+              {[0, 1, 2, 3].map((i) => (
+                <span key={i} className="skel block h-14" />
+              ))}
+            </div>
+          ) : load.state === "failed" ? (
+            <div className="rounded-xl border-l-4 border-warn bg-warn-soft p-3" role="alert" data-map-error>
+              <p className="text-[15px] font-semibold">{t("map.fetchFailed")}</p>
+              <button
+                type="button"
+                onClick={() => {
+                  setLoad({ state: "loading" });
+                  setAttempt((n) => n + 1);
+                }}
+                className="btn-secondary mt-2 w-full !min-h-11 !text-[15px]"
+              >
+                {t("map.retry")}
+              </button>
+            </div>
+          ) : all.length === 0 ? (
+            <div className="rounded-xl border-l-4 border-warn bg-warn-soft p-3" role="status" data-map-empty>
+              <p className="text-[15px] font-semibold">{t("map.noPoints")}</p>
+            </div>
+          ) : (
+            <>
+              {myGate ? (
+                myGatePoi ? (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setLevel("all");
+                      setQuery("");
+                      setCategory((c) => (c && c !== "gates" ? null : c));
+                      select(myGatePoi.id, "list");
+                    }}
+                    className="mb-2 flex min-h-11 w-full items-center gap-2 rounded-xl bg-ink px-3 text-left text-[15px] font-extrabold text-card"
+                  >
+                    <Icon name="gate" size={20} />
+                    <span className="flex-1">{t("map.yourGate", { gate: myGate })}</span>
+                    <Icon name="pin" size={20} />
+                  </button>
+                ) : (
+                  <p className="mb-2 flex items-start gap-2 rounded-xl bg-card-2 px-3 py-2 text-[14px] leading-snug">
+                    <Icon name="gate" size={18} className="mt-0.5 shrink-0" />
+                    {t("map.gateMissing", { gate: myGate })}
+                  </p>
+                )
+              ) : null}
+              {highlightAccess ? (
+                <p className="mb-2 flex items-start gap-2 rounded-xl bg-link-soft px-3 py-2 text-[14px] leading-snug">
+                  <Icon name="wheelchair" size={18} className="mt-0.5 shrink-0" />
+                  {t("map.accessNote")}
+                </p>
+              ) : null}
 
-      <div className="flex flex-wrap items-center gap-2 text-[13px] text-muted">
-        <SourceChip label="OpenStreetMap" date={data ? t("ask.retrieved", { date: data.retrieved_at }) : null} url="https://www.openstreetmap.org/copyright" kind="airport" />
-        <span>{t("map.credit")}</span>
-      </div>
+              {emptyCategory ? (
+                <div className="rounded-xl border-l-4 border-warn bg-warn-soft p-3" role="status">
+                  <p className="text-[16px] leading-snug font-extrabold">{q ? t("map.noMatch", { q: query.trim() }) : t("map.empty")}</p>
+                  {!q ? (
+                    <button type="button" onClick={onAskStaff} className="btn-primary mt-2 w-full !min-h-12 !text-[16px]">
+                      <Icon name="people" size={20} />
+                      {t("nav.staff")}
+                    </button>
+                  ) : null}
+                </div>
+              ) : (
+                <ul className="space-y-1">
+                  {sorted.map(({ p, km }) => {
+                    const on = p.id === selectedId;
+                    const label = nameOf(p);
+                    return (
+                      <li
+                        key={p.id}
+                        ref={(el) => {
+                          if (el) rows.current.set(p.id, el);
+                          else rows.current.delete(p.id);
+                        }}
+                      >
+                        <button
+                          type="button"
+                          onClick={() => select(on ? null : p.id, "list")}
+                          aria-pressed={on}
+                          className={`flex w-full items-center gap-3 rounded-xl border-2 px-2.5 py-2 text-left ${on ? "border-ink bg-card-2" : "border-transparent hover:bg-card-2"}`}
+                          data-poi={p.id}
+                        >
+                          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-white" style={{ background: POI_COLOR[p.category] }}>
+                            <Icon name={POI_ICON[p.category]} size={19} />
+                          </span>
+                          <span className="min-w-0 flex-1">
+                            <span className="block truncate text-[16px] font-extrabold">
+                              {label}
+                              {p.category === "gates" && p.ref && !label.includes(p.ref) ? ` ${p.ref}` : ""}
+                            </span>
+                            <span className="block truncate text-[13px] text-muted">
+                              {t(`map.cat.${p.category}`)}
+                              {p.id === myGatePoi?.id ? ` · ${t("map.yourGateShort")}` : ""}
+                            </span>
+                          </span>
+                          <span className="shrink-0 text-right tabular">
+                            <span className="block text-[15px] font-extrabold">≈ {t("map.walk", { min: walkMin(km) })}</span>
+                            <span className="block text-[12px] text-muted">{fmtDist(km)}</span>
+                          </span>
+                        </button>
+                        {on ? <PointDetails poi={p} retrieved={data?.retrieved_at ?? ""} /> : null}
+                      </li>
+                    );
+                  })}
+                </ul>
+              )}
+              {levels.length && level !== "all" && untagged ? <p className="mt-3 text-[13px] text-muted">{t("map.untaggedNote", { n: untagged })}</p> : null}
+            </>
+          )}
+          <div className="mt-4 space-y-2 border-t-2 border-dashed border-line pt-3 text-[13px] text-muted">
+            <p className="flex items-start gap-1.5 leading-snug">
+              <Icon name="info" size={15} className="mt-px shrink-0" />
+              {t("map.honesty")}
+            </p>
+            <div className="flex flex-wrap items-center gap-2">
+              <SourceChip label="OpenStreetMap" date={data ? t("ask.retrieved", { date: data.retrieved_at }) : null} url="https://www.openstreetmap.org/copyright" kind="map" />
+              <span>{t("map.credit")}</span>
+            </div>
+          </div>
+        </div>
+      </section>
     </div>
   );
 }
@@ -241,11 +522,11 @@ function Chip({ active, onClick, label, count, color, icon }: { active: boolean;
       type="button"
       aria-pressed={active}
       onClick={onClick}
-      className={`flex min-h-11 items-center gap-1.5 whitespace-nowrap rounded-full border-2 px-3 text-[15px] font-bold ${active ? "border-ink bg-ink text-surface" : "border-line bg-card"}`}
+      className={`flex min-h-10 items-center gap-1.5 rounded-full border-2 pr-3 text-[14px] font-bold whitespace-nowrap shadow-paper ${icon ? "pl-1" : "pl-3"} ${active ? "border-ink bg-ink text-card" : "border-transparent bg-card"}`}
     >
       {icon ? (
-        <span className="flex h-6 w-6 items-center justify-center rounded-full text-white" style={{ background: color }}>
-          <Icon name={icon} size={15} strokeWidth={2.4} />
+        <span className="flex h-7 w-7 items-center justify-center rounded-full text-white" style={{ background: color }}>
+          <Icon name={icon} size={16} strokeWidth={2.4} />
         </span>
       ) : null}
       {label}
@@ -254,36 +535,11 @@ function Chip({ active, onClick, label, count, color, icon }: { active: boolean;
   );
 }
 
-function PointCard({ poi, retrieved, isMine, locale, onClose }: { poi: Poi; retrieved: string; isMine: boolean; locale: string; onClose: () => void }) {
+function PointDetails({ poi, retrieved }: { poi: Poi; retrieved: string }) {
   const { t } = useI18n();
-  const name =
-    (locale !== "de" && locale !== "sk" ? poi.name_en : null) ??
-    poi.name ??
-    (poi.category === "gates" && poi.ref ? t("map.gate", { ref: poi.ref }) : t(`map.cat.${poi.category}`));
-  const gateLabel = poi.category === "gates" && poi.ref && !name.includes(poi.ref) ? ` ${poi.ref}` : "";
   return (
-    <div className="absolute inset-x-2 bottom-2 z-10 rounded-xl border-2 border-line bg-card p-3 shadow-lg">
-      <div className="flex items-start gap-2">
-        <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-white" style={{ background: POI_COLOR[poi.category] }}>
-          <Icon name={POI_ICON[poi.category]} size={18} />
-        </span>
-        <div className="min-w-0 flex-1">
-          <p className="text-[18px] font-extrabold leading-tight">
-            {name}
-            {gateLabel}
-          </p>
-          {name !== t(`map.cat.${poi.category}`) || isMine ? (
-            <p className="text-[14px] font-semibold text-muted">
-              {t(`map.cat.${poi.category}`)}
-              {isMine ? ` · ${t("map.yourGateShort")}` : ""}
-            </p>
-          ) : null}
-        </div>
-        <button type="button" onClick={onClose} aria-label={t("map.close")} className="-mr-1 -mt-1 flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-muted">
-          <Icon name="cross" size={22} />
-        </button>
-      </div>
-      <dl className="mt-2 grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-[15px]">
+    <div className="rise-in mx-1 mt-1 mb-2 rounded-xl bg-card-2 p-3" data-point-details>
+      <dl className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-[15px]">
         <dt className="font-bold text-muted">{t("map.levelLabel")}</dt>
         <dd>{poi.level !== null ? t("map.level", { n: poi.level }) : t("map.levelUnknown")}</dd>
         <dt className="font-bold text-muted">{t("map.hours")}</dt>
@@ -298,7 +554,7 @@ function PointCard({ poi, retrieved, isMine, locale, onClose }: { poi: Poi; retr
         ) : null}
       </dl>
       <div className="mt-2">
-        <SourceChip label="OpenStreetMap" date={t("ask.retrieved", { date: retrieved })} url={poi.source_url} kind="airport" />
+        <SourceChip label="OpenStreetMap" date={t("ask.retrieved", { date: retrieved })} url={poi.source_url} kind="map" />
       </div>
     </div>
   );

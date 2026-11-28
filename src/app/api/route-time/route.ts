@@ -1,4 +1,4 @@
-import { AIRPORT_PROFILES, isAirportCode } from "@/lib/airports";
+import { getProfile } from "@/lib/airport-index";
 
 export const runtime = "nodejs";
 
@@ -8,13 +8,12 @@ export const runtime = "nodejs";
  */
 export async function GET(req: Request) {
   const u = new URL(req.url);
-  const airport = u.searchParams.get("airport");
+  const a = getProfile(u.searchParams.get("airport"));
   const lat = Number(u.searchParams.get("lat"));
   const lon = Number(u.searchParams.get("lon"));
-  if (!isAirportCode(airport) || !Number.isFinite(lat) || !Number.isFinite(lon) || Math.abs(lat) > 90 || Math.abs(lon) > 180) {
+  if (!a || !Number.isFinite(lat) || !Number.isFinite(lon) || Math.abs(lat) > 90 || Math.abs(lon) > 180) {
     return Response.json({ error: "bad_request" }, { status: 400 });
   }
-  const a = AIRPORT_PROFILES[airport];
   const from = `${lon.toFixed(3)},${lat.toFixed(3)}`;
   const url = `https://router.project-osrm.org/route/v1/driving/${from};${a.lon},${a.lat}?overview=false`;
   try {

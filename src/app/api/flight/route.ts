@@ -1,4 +1,4 @@
-import { AIRPORT_PROFILES, isAirportCode } from "@/lib/airports";
+import { getProfile } from "@/lib/airport-index";
 import { pickProvider } from "@/lib/flight";
 import { zonedToDate } from "@/lib/time";
 
@@ -9,17 +9,17 @@ export async function GET(req: Request) {
   const flight = (u.searchParams.get("flight") ?? "").toUpperCase().replace(/\s+/g, "");
   const date = u.searchParams.get("date") ?? "";
   const time = u.searchParams.get("time") ?? "";
-  const airport = u.searchParams.get("airport");
+  const profile = getProfile(u.searchParams.get("airport"));
   const step = Number(u.searchParams.get("step") ?? "0");
-  if (!flight || !/^\d{4}-\d{2}-\d{2}$/.test(date) || !/^\d{2}:\d{2}$/.test(time) || !isAirportCode(airport)) {
+  if (!flight || !/^\d{4}-\d{2}-\d{2}$/.test(date) || !/^\d{2}:\d{2}$/.test(time) || !profile) {
     return Response.json({ error: "bad_query" }, { status: 400 });
   }
-  const scheduled = zonedToDate(date, time, AIRPORT_PROFILES[airport].timeZone);
+  const scheduled = zonedToDate(date, time, profile.timeZone);
   const provider = pickProvider(flight, u.searchParams.get("provider"));
   const result = await provider.getStatus({
     flightNumber: flight,
     date,
-    airport,
+    airport: profile.code,
     scheduledDeparture: scheduled.toISOString(),
     step: Number.isFinite(step) ? step : 0,
   });

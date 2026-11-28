@@ -45,9 +45,15 @@
     "checkDetails": "请核对我们找到的信息",
     "foundBy_llm": "由 AI 从您的机票中读取，请核对。",
     "foundBy_pattern": "已从您的机票中读取，请核对。",
-    "notSupported": "本应用目前只支持从维也纳（VIE）和科希策（KSC）出发的航班。",
+    "notSupported": "该出发机场不在我们的欧洲定期航班机场列表中。",
     "required": "请填写此项",
-    "cancelReading": "取消"
+    "cancelReading": "取消",
+    "findAirport": "查找您的机场",
+    "findPlaceholder": "城市、机场名称或代码",
+    "suggested": "推荐",
+    "noAirportMatch": "未找到机场。请尝试城市名称或三字代码。",
+    "airportListFailed": "机场列表加载失败。请检查网络连接后重试。",
+    "fromTicket": "您机票上的出发机场：{airport}。{tier}。"
   },
   "status": {
     "on_time": "准点",
@@ -67,7 +73,8 @@
     "board": "官方出发航班信息",
     "unavailable": "实时状态暂不可用",
     "unavailableSince": "实时状态暂不可用 · 最后更新 {time}",
-    "delayedBy": "+{min} 分钟"
+    "delayedBy": "+{min} 分钟",
+    "gateChanged": "登机口已变更"
   },
   "banner": {
     "delayed": "您的航班延误 {min} 分钟。新的起飞时间：{time}。您的计划已更新。",
@@ -231,7 +238,9 @@
     "f2": "什么时候开始登机？",
     "f3": "我应该去哪个登机口？",
     "f4": "如果我的航班延误怎么办？",
-    "yourTicket": "您的机票"
+    "yourTicket": "您的机票",
+    "basicTitle": "我们还没有关于{airport}的核实信息",
+    "basicBody": "因此我们不回答关于此机场的问题：错误答案可能让您走错路。您的行程规划、航班状态和权益仍然可用。机场工作人员可以帮忙，我们也可以帮您向他们提问。"
   },
   "staff": {
     "title": "与工作人员沟通",
@@ -263,7 +272,8 @@
     },
     "specialChars": "特殊字母",
     "unclear": "内容不够清楚，无法准确翻译",
-    "unclearHint": "请工作人员用手指给您看，或在地图上指出位置。"
+    "unclearHint": "请工作人员用手指给您看，或在地图上指出位置。",
+    "langFallback": "我们还没有{lang}的翻译，所以您的句子是英文。许多机场工作人员会说英语。"
   },
   "demo": {
     "title": "演示控制",
@@ -277,8 +287,19 @@
     "privacy": "您的位置只用于计算一次路线，不会被保存。"
   },
   "lang": {
+    "en": "英语",
     "sk": "斯洛伐克语",
-    "de": "德语"
+    "uk": "乌克兰语",
+    "de": "德语",
+    "fr": "法语",
+    "es": "西班牙语",
+    "zh": "中文",
+    "it": "意大利语",
+    "pl": "波兰语",
+    "pt": "葡萄牙语",
+    "cs": "捷克语",
+    "hu": "匈牙利语",
+    "tr": "土耳其语"
   },
   "common": {
     "close": "关闭",
@@ -383,6 +404,36 @@
     "close": "关闭",
     "credit": "地点 © OpenStreetMap 贡献者 (ODbL)。地图瓦片：OpenFreeMap，© OpenMapTiles。",
     "showOnMap": "在地图上显示：{category}",
-    "communityHint": "来自社区地图数据，未经机场核实。"
+    "communityHint": "来自社区地图数据，未经机场核实。",
+    "search": "搜索地点",
+    "listTitle": "地点",
+    "places": "{n}个地点",
+    "nearestFirst": "最近优先",
+    "simulated": "模拟位置",
+    "youAreHere": "您在这里",
+    "simDemo": "演示：航站楼的模拟位置。步行时间从此处计算。",
+    "simNoGps": "航站楼的模拟位置。步行时间从此处计算。",
+    "away": "您距离机场{km}公里。航站楼的模拟位置。",
+    "fromYou": "从您的位置步行时间。",
+    "useLocation": "使用我的位置",
+    "recenter": "回到我的位置",
+    "walk": "{min}分钟",
+    "fetching": "正在从OpenStreetMap加载地点…",
+    "fetchingSlow": "首次加载某个机场可能需要长达一分钟。",
+    "fetchFailed": "目前无法从OpenStreetMap加载地点。地图本身仍可使用。",
+    "retry": "重试",
+    "noPoints": "OpenStreetMap还没有此机场的已映射地点。地图本身仍可使用。",
+    "noMatch": "没有与“{q}”匹配的地点。",
+    "sheetExpand": "显示更多列表",
+    "sheetCollapse": "显示更多地图"
+  },
+  "tier": {
+    "full": "完整指南",
+    "basic": "基本指南",
+    "fullHint": "行程规划、航班状态、您的权益、步行时间、地图、与工作人员沟通，以及来自机场官方页面的核实信息。",
+    "basicHint": "行程规划、航班状态、您的权益、步行时间、地图和与工作人员沟通。我们还没有关于此机场的核实信息。"
+  },
+  "staffSide": {
+    "typeHere": "请在此输入您的回答"
   }
 }

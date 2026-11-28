@@ -89,22 +89,25 @@ export function Trip({
       {banner ? (
         <div
           role="alert"
-          className={`flex items-start gap-3 rounded-2xl border-2 p-4 ${
-            banner.tone === "bad" ? "border-[#dc2626] bg-bad-soft" : banner.tone === "warn" ? "border-[#f59e0b] bg-warn-soft" : "border-link bg-link-soft"
+          className={`rise-in relative overflow-hidden rounded-2xl border-2 p-4 pl-5 shadow-paper ${
+            banner.tone === "bad" ? "border-bad bg-bad-soft" : banner.tone === "warn" ? "border-warn bg-warn-soft" : "border-link bg-link-soft"
           }`}
         >
-          <Icon name="alert" size={26} className="shrink-0" />
-          <div className="flex-1">
-            <p className="text-[18px] font-extrabold leading-snug">{banner.text}</p>
-            <button type="button" onClick={() => setBanner(null)} className="mt-2 min-h-10 rounded-lg bg-ink px-4 text-[15px] font-bold text-surface">
-              {t("banner.dismiss")}
-            </button>
+          <span aria-hidden className={`absolute inset-y-0 left-0 w-1.5 ${banner.tone === "bad" ? "bg-bad" : banner.tone === "warn" ? "bg-warn" : "bg-link"}`} />
+          <div className="flex items-start gap-3">
+            <Icon name={banner.tone === "bad" ? "cross" : "alert"} size={26} className={`mt-0.5 shrink-0 ${banner.tone === "bad" ? "text-bad" : banner.tone === "warn" ? "text-warn" : "text-link"}`} />
+            <div className="min-w-0 flex-1">
+              <p className="display text-[21px] font-extrabold leading-tight">{banner.text}</p>
+              <button type="button" onClick={() => setBanner(null)} className="mt-3 min-h-11 rounded-xl bg-ink px-4 text-[15px] font-extrabold text-card">
+                {t("banner.dismiss")}
+              </button>
+            </div>
           </div>
         </div>
       ) : null}
 
-      <label className="flex min-h-14 cursor-pointer items-center gap-3 rounded-xl border-2 border-line bg-card px-4 py-2">
-        <Icon name="wheelchair" size={26} />
+      <label className="paper flex min-h-14 cursor-pointer items-center gap-3 px-4 py-2.5">
+        <Icon name="wheelchair" size={26} className="shrink-0" />
         <span className="flex-1 text-[17px] font-bold leading-tight">{t("timeline.assistanceToggle")}</span>
         <input
           type="checkbox"
@@ -115,7 +118,7 @@ export function Trip({
         />
         <span
           aria-hidden
-          className="relative h-8 w-14 shrink-0 rounded-full bg-line transition-colors peer-checked:bg-link after:absolute after:left-1 after:top-1 after:h-6 after:w-6 after:rounded-full after:bg-white after:shadow after:transition-transform peer-checked:after:translate-x-6"
+          className="relative h-8 w-14 shrink-0 rounded-full border-2 border-edge bg-card-2 transition-colors peer-checked:border-ink peer-checked:bg-ink peer-focus-visible:outline-3 peer-focus-visible:outline-link after:absolute after:left-0.5 after:top-0.5 after:h-6 after:w-6 after:rounded-full after:bg-edge after:shadow after:transition-transform peer-checked:after:translate-x-6 peer-checked:after:bg-card"
         />
       </label>
 
@@ -125,9 +128,14 @@ export function Trip({
         </Disruption>
       ) : (
         <>
-          <h2 className="text-[24px] font-extrabold">{t("timeline.title")}</h2>
+          <h2 className="display pt-2 text-[30px] font-extrabold leading-none">{t("timeline.title")}</h2>
           <TravelPicker airport={airport} arriveAt={steps.find((x) => x.id === "arrive")?.at ?? departure} travel={travel} setTravel={setTravel} />
-          {needsAssistance ? <p className="rounded-lg bg-link-soft p-3 text-[15px] font-semibold">{t("timeline.assistanceOn")}</p> : null}
+          {needsAssistance ? (
+            <p className="flex items-start gap-2 rounded-xl border-2 border-link bg-link-soft p-3 text-[15px] font-semibold">
+              <Icon name="wheelchair" size={20} className="mt-0.5 shrink-0 text-link" />
+              {t("timeline.assistanceOn")}
+            </p>
+          ) : null}
           {timeline}
         </>
       )}
@@ -136,7 +144,7 @@ export function Trip({
       <button
         type="button"
         onClick={onForget}
-        className="flex min-h-13 w-full items-center justify-center gap-2 rounded-xl border-2 border-line bg-card px-4 text-[17px] font-extrabold"
+        className="btn-secondary w-full"
       >
         <Icon name="back" size={20} />
         {t("trip.change")}

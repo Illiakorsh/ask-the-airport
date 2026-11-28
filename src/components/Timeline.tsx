@@ -20,6 +20,13 @@ const STEP_ICON: Record<StepId, IconName> = {
   gate_closes: "lock",
 };
 
+type State = "done" | "now" | "next" | "later";
+
+/**
+ * The journey: the boarding pass's dashed flight path continues down the page. Done steps are
+ * struck through on a solid line, the current step is a raised card with a live marker, the next
+ * step is outlined, later steps are quiet.
+ */
 export function Timeline({
   steps,
   now,
@@ -40,87 +47,110 @@ export function Timeline({
   return (
     <section aria-label={t("timeline.title")}>
       {cur === -1 && steps[0] ? (
-        <p className="mb-3 rounded-xl bg-card px-4 py-3 text-[17px] font-semibold border border-line">
+        <p className="paper mb-3 flex items-start gap-2 px-4 py-3 text-[17px] font-bold">
+          <Icon name="clock" size={22} className="mt-0.5 shrink-0" />
           {t("timeline.beforeStart", { time: formatClock(steps[0].at, timeZone) })}
         </p>
       ) : null}
       {cur === steps.length ? (
-        <p className="mb-3 rounded-xl bg-card px-4 py-3 text-[17px] font-semibold border border-line">{t("timeline.after")}</p>
+        <p className="paper mb-3 flex items-start gap-2 px-4 py-3 text-[17px] font-bold">
+          <Icon name="plane" size={22} className="mt-0.5 shrink-0" />
+          {t("timeline.after")}
+        </p>
       ) : null}
       <ol className="relative">
         {steps.map((s, i) => {
-          const state = i < cur ? "done" : i === cur ? "now" : i === cur + 1 || (cur === -1 && i === 0) ? "next" : "later";
-          const isNow = state === "now";
+          const state: State = i < cur ? "done" : i === cur ? "now" : i === cur + 1 || (cur === -1 && i === 0) ? "next" : "later";
           const doKey = s.variant && hasKey(`steps.${s.id}.do_${s.variant}`) ? `steps.${s.id}.do_${s.variant}` : `steps.${s.id}.do`;
           const explainKey =
             s.variant && hasKey(`steps.${s.id}.explain_${s.variant}`) ? `steps.${s.id}.explain_${s.variant}` : `steps.${s.id}.explain`;
           const stepFacts = facts[s.id] ?? [];
           const expanded = open === s.id;
+          const isNow = state === "now";
+          const last = i === steps.length - 1;
           return (
-            <li key={s.id} className="relative flex gap-3 pb-3">
-              {/* rail */}
-              {i < steps.length - 1 ? (
+            <li key={s.id} className="relative grid grid-cols-[48px_1fr] gap-3 pb-3" aria-current={isNow ? "step" : undefined} data-state={state}>
+              {/* Path segment to the next step: solid once walked, dashed ahead. */}
+              {!last ? (
                 <span
                   aria-hidden
-                  className={`absolute left-[27px] top-14 bottom-0 w-1 rounded ${i < cur ? "bg-ok" : "bg-line"}`}
+                  className={`absolute left-[23px] top-12 -bottom-0 ${i < cur ? "border-l-[3px] border-solid border-ink" : "border-l-2 border-dashed border-muted/60"}`}
                 />
               ) : null}
-              <div
-                className={`relative z-10 flex h-14 w-14 shrink-0 items-center justify-center rounded-xl ${
-                  isNow
-                    ? "bg-sign text-sign-ink pulse-now"
-                    : state === "done"
-                      ? "bg-ok-soft text-ok"
-                      : "bg-card text-ink border-2 border-line"
-                }`}
-              >
-                <Icon name={state === "done" ? "check" : STEP_ICON[s.id]} size={30} />
+              <div className={`relative z-10 flex justify-center ${isNow ? "pt-4" : ""}`}>
+                <span
+                  className={`relative flex h-12 w-12 items-center justify-center rounded-full ${
+                    isNow
+                      ? "live-ring bg-sign text-sign-ink shadow-paper"
+                      : state === "done"
+                        ? "bg-ink text-card"
+                        : state === "next"
+                          ? "border-[2.5px] border-ink bg-card text-ink"
+                          : "border-2 border-line bg-card text-muted"
+                  }`}
+                >
+                  <Icon name={state === "done" ? "check" : STEP_ICON[s.id]} size={isNow ? 26 : 22} strokeWidth={state === "done" ? 2.8 : 2.2} />
+                </span>
               </div>
-              <div
-                className={`min-w-0 flex-1 rounded-xl border-2 ${
-                  isNow ? "border-sign bg-sign-soft" : "border-line bg-card"
-                } ${state === "done" ? "opacity-70" : ""}`}
-              >
+
+              <div className={`min-w-0 ${isNow ? "paper border-2 border-ink" : ""} ${state === "done" ? "opacity-70" : ""}`}>
                 <button
                   type="button"
                   onClick={() => setOpen(expanded ? null : s.id)}
                   aria-expanded={expanded}
-                  className="w-full px-4 pt-3 pb-3 text-left"
+                  className={`w-full text-left ${isNow ? "px-4 pt-3.5 pb-4" : "px-1 pt-2.5 pb-2"}`}
                 >
-                  <div className="flex items-baseline justify-between gap-2">
-                    <span className="text-[13px] font-extrabold uppercase tracking-wider text-muted">
-                      {state === "now" ? (
-                        <span className="rounded bg-sign px-1.5 py-0.5 text-sign-ink">{t("timeline.now")}</span>
+                  <div className="flex items-start justify-between gap-2">
+                    <div className="min-w-0">
+                      {isNow ? (
+                        <span className="inline-block rounded-full bg-sign px-2.5 py-0.5 text-[12px] font-extrabold uppercase tracking-widest text-sign-ink">
+                          {t("timeline.now")}
+                        </span>
                       ) : state === "next" ? (
-                        t("timeline.next")
+                        <span className="inline-block rounded-full border-2 border-ink px-2 py-px text-[12px] font-extrabold uppercase tracking-widest">
+                          {t("timeline.next")}
+                        </span>
                       ) : state === "done" ? (
-                        t("timeline.done")
+                        <span className="sr-only">{t("timeline.done")}</span>
                       ) : null}
+                      <h3
+                        className={`${
+                          isNow
+                            ? "display mt-1.5 text-[26px] leading-[1.05] font-extrabold"
+                            : state === "next"
+                              ? "mt-1 text-[19px] leading-tight font-extrabold"
+                              : `text-[17px] leading-tight font-bold ${state === "later" ? "text-muted" : "line-through decoration-2"}`
+                        }`}
+                      >
+                        {t(`steps.${s.id}.title`)}
+                        {s.id === "walk_gate" && gate ? (
+                          <span className="ml-2 inline-block rounded-md bg-ink px-2 py-0.5 align-middle text-[15px] font-extrabold text-card no-underline">
+                            {t("status.gate")} <span className="tabular">{gate}</span>
+                          </span>
+                        ) : null}
+                      </h3>
+                    </div>
+                    <span
+                      className={`display-num shrink-0 font-extrabold leading-none ${isNow ? "pt-0.5 text-[34px]" : state === "next" ? "pt-1 text-[24px]" : "text-[19px]"} ${state === "later" ? "text-muted" : ""}`}
+                    >
+                      {formatClock(s.at, timeZone)}
                     </span>
-                    <span className="tabular text-[26px] font-extrabold leading-none">{formatClock(s.at, timeZone)}</span>
                   </div>
-                  <h3 className="mt-1 text-[21px] font-extrabold leading-tight">
-                    {t(`steps.${s.id}.title`)}
-                    {s.id === "walk_gate" && gate ? (
-                      <span className="ml-2 inline-block rounded-md bg-ink px-2 py-0.5 align-middle text-[17px] text-surface">
-                        {t("status.gate")} {gate}
-                      </span>
-                    ) : null}
-                  </h3>
-                  <p className="mt-1 text-[17px] leading-snug">{t(doKey)}</p>
-                  <span className="mt-2 inline-flex items-center gap-1 text-[15px] font-bold text-link">
-                    <Icon name="info" size={17} />
+                  {isNow || state === "next" ? <p className={`mt-1.5 leading-snug ${isNow ? "text-[17px]" : "text-[16px] text-muted"}`}>{t(doKey)}</p> : null}
+                  <span className={`mt-2 inline-flex items-center gap-1 font-bold text-link ${isNow || state === "next" ? "text-[15px]" : "text-[14px]"}`}>
+                    <Icon name="info" size={16} />
                     {t("timeline.whatHappens")}
-                    <Icon name="chevron" size={16} className={`transition-transform ${expanded ? "rotate-90" : ""}`} />
+                    <Icon name="chevron" size={15} className={`transition-transform duration-200 ${expanded ? "rotate-90" : ""}`} />
                   </span>
                 </button>
                 {expanded ? (
-                  <div className="border-t border-line px-4 pb-4 pt-3">
+                  <div className={`rise-in ${isNow ? "mx-3 mb-3" : "mt-1 mb-2"} rounded-xl bg-card-2 px-3.5 py-3`}>
+                    {!isNow && state !== "next" ? <p className="mb-2 text-[16px] font-semibold leading-snug">{t(doKey)}</p> : null}
                     <p className="text-[16px] leading-relaxed">{t(explainKey)}</p>
                     {stepFacts.length ? (
                       <ul className="mt-3 space-y-2">
                         {stepFacts.map((f) => (
-                          <li key={f.id} className="rounded-lg bg-surface p-3 text-[15px] leading-snug">
+                          <li key={f.id} className="rounded-lg bg-card p-3 text-[15px] leading-snug">
                             {f.text}
                             <div className="mt-2">
                               <SourceChip label={f.source_name} date={f.retrieved_at} url={f.source_url} />

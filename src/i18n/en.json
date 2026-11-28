@@ -45,9 +45,15 @@
     "checkDetails": "Please check what we found",
     "foundBy_llm": "Read from your ticket by AI. Please check it.",
     "foundBy_pattern": "Read from your ticket. Please check it.",
-    "notSupported": "This app currently covers departures from Vienna (VIE) and Košice (KSC).",
+    "notSupported": "This departure airport is not in our list of European airports with scheduled flights.",
     "required": "Please fill in this field",
-    "cancelReading": "Cancel"
+    "cancelReading": "Cancel",
+    "findAirport": "Find your airport",
+    "findPlaceholder": "City, airport name or code",
+    "suggested": "Suggested",
+    "noAirportMatch": "No airport found. Try the city name or the three-letter code.",
+    "airportListFailed": "The airport list could not load. Check your connection and try again.",
+    "fromTicket": "Departure airport from your ticket: {airport}. {tier}."
   },
   "status": {
     "on_time": "On time",
@@ -67,7 +73,8 @@
     "board": "Official departures board",
     "unavailable": "Live status unavailable",
     "unavailableSince": "Live status unavailable · last update {time}",
-    "delayedBy": "+{min} min"
+    "delayedBy": "+{min} min",
+    "gateChanged": "Gate changed"
   },
   "banner": {
     "delayed": "Your flight is delayed by {min} minutes. New departure {time}. Your plan has been updated.",
@@ -231,7 +238,9 @@
     "f2": "When does boarding start?",
     "f3": "Which gate do I go to?",
     "f4": "What if my flight is delayed?",
-    "yourTicket": "Your ticket"
+    "yourTicket": "Your ticket",
+    "basicTitle": "We have no checked facts about {airport} yet",
+    "basicBody": "So we don't answer questions about this airport: a wrong answer could send you the wrong way. Your plan, flight status and rights still work. Airport staff can help, and we can help you ask them."
   },
   "staff": {
     "title": "Talk to staff",
@@ -263,7 +272,8 @@
     },
     "specialChars": "Special letters",
     "unclear": "Not clear enough to translate with confidence",
-    "unclearHint": "Ask the staff member to point, or to show you the place on a map."
+    "unclearHint": "Ask the staff member to point, or to show you the place on a map.",
+    "langFallback": "We have no translation for {lang} yet, so your sentences are in English. Many airport staff speak English."
   },
   "demo": {
     "title": "Demo control",
@@ -278,7 +288,18 @@
   },
   "lang": {
     "sk": "Slovak",
-    "de": "German"
+    "de": "German",
+    "en": "English",
+    "uk": "Ukrainian",
+    "fr": "French",
+    "es": "Spanish",
+    "zh": "Chinese",
+    "it": "Italian",
+    "pl": "Polish",
+    "pt": "Portuguese",
+    "cs": "Czech",
+    "hu": "Hungarian",
+    "tr": "Turkish"
   },
   "common": {
     "close": "Close",
@@ -386,6 +407,33 @@
     "close": "Close",
     "credit": "Points © OpenStreetMap contributors (ODbL). Map tiles: OpenFreeMap, © OpenMapTiles.",
     "showOnMap": "Show on map: {category}",
-    "communityHint": "From community map data, not checked by the airport."
+    "communityHint": "From community map data, not checked by the airport.",
+    "search": "Search places",
+    "listTitle": "Places",
+    "places": "{n} places",
+    "nearestFirst": "Nearest first",
+    "simulated": "Simulated position",
+    "youAreHere": "You are here",
+    "simDemo": "Demo: simulated position at the terminal. Walking times are counted from there.",
+    "simNoGps": "Simulated position at the terminal. Walking times are counted from there.",
+    "away": "You are {km} km from the airport. Simulated position at the terminal.",
+    "fromYou": "Walking times from your position.",
+    "useLocation": "Use my location",
+    "recenter": "Back to my position",
+    "walk": "{min} min",
+    "fetching": "Loading places from OpenStreetMap…",
+    "fetchingSlow": "The first time for an airport this can take up to a minute.",
+    "fetchFailed": "Places could not be loaded from OpenStreetMap right now. The map itself still works.",
+    "retry": "Try again",
+    "noPoints": "OpenStreetMap has no mapped places for this airport yet. The map itself still works.",
+    "noMatch": "No places match “{q}”.",
+    "sheetExpand": "Show more of the list",
+    "sheetCollapse": "Show more of the map"
+  },
+  "tier": {
+    "full": "Full guide",
+    "basic": "Basic guide",
+    "fullHint": "Plan, flight status, your rights, travel time, map, talk to staff, and checked facts from the airport's own pages.",
+    "basicHint": "Plan, flight status, your rights, travel time, map and talk to staff. We have no checked facts about this airport yet."
   }
 }

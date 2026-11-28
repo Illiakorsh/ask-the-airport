@@ -45,9 +45,15 @@
     "checkDetails": "Lütfen bulduğumuz bilgileri kontrol edin",
     "foundBy_llm": "Biletinizden yapay zekâ ile okundu. Lütfen kontrol edin.",
     "foundBy_pattern": "Biletinizden okundu. Lütfen kontrol edin.",
-    "notSupported": "Bu uygulama şu anda yalnızca Viyana (VIE) ve Koşice (KSC) kalkışlı uçuşları kapsıyor.",
+    "notSupported": "Bu kalkış havalimanı, tarifeli uçuşları olan Avrupa havalimanları listemizde yok.",
     "required": "Lütfen bu alanı doldurun",
-    "cancelReading": "İptal"
+    "cancelReading": "İptal",
+    "findAirport": "Havalimanınızı bulun",
+    "findPlaceholder": "Şehir, havalimanı adı veya kodu",
+    "suggested": "Önerilen",
+    "noAirportMatch": "Havalimanı bulunamadı. Şehir adını veya üç harfli kodu deneyin.",
+    "airportListFailed": "Havalimanı listesi yüklenemedi. Bağlantınızı kontrol edip tekrar deneyin.",
+    "fromTicket": "Biletinizdeki kalkış havalimanı: {airport}. {tier}."
   },
   "status": {
     "on_time": "Zamanında",
@@ -67,7 +73,8 @@
     "board": "Resmî kalkış tablosu",
     "unavailable": "Canlı durum kullanılamıyor",
     "unavailableSince": "Canlı durum kullanılamıyor · son güncelleme {time}",
-    "delayedBy": "+{min} dk"
+    "delayedBy": "+{min} dk",
+    "gateChanged": "Kapı değişti"
   },
   "banner": {
     "delayed": "Uçuşunuz {min} dakika rötarlı. Yeni kalkış saati: {time}. Planınız güncellendi.",
@@ -231,7 +238,9 @@
     "f2": "Biniş ne zaman başlıyor?",
     "f3": "Hangi kapıya gitmeliyim?",
     "f4": "Uçuşum rötar yaparsa ne olur?",
-    "yourTicket": "Biletiniz"
+    "yourTicket": "Biletiniz",
+    "basicTitle": "{airport} hakkında henüz doğrulanmış bilgimiz yok",
+    "basicBody": "Bu yüzden bu havalimanı hakkında soruları yanıtlamıyoruz: yanlış bir yanıt sizi yanlış yöne gönderebilir. Planınız, uçuş durumunuz ve haklarınız hâlâ çalışıyor. Havalimanı görevlileri yardımcı olabilir ve onlara sormanızda size yardımcı olabiliriz."
   },
   "staff": {
     "title": "Görevliyle konuş",
@@ -263,7 +272,8 @@
     },
     "specialChars": "Özel harfler",
     "unclear": "Güvenle çevirmek için yeterince açık değil",
-    "unclearHint": "Görevliden yeri eliyle veya bir haritada göstermesini isteyin."
+    "unclearHint": "Görevliden yeri eliyle veya bir haritada göstermesini isteyin.",
+    "langFallback": "{lang} için henüz çevirimiz yok, bu yüzden cümleleriniz İngilizce. Birçok havalimanı görevlisi İngilizce konuşur."
   },
   "demo": {
     "title": "Demo kontrolü",
@@ -277,8 +287,19 @@
     "privacy": "Konumunuz rotayı hesaplamak için bir kez kullanılır ve kaydedilmez."
   },
   "lang": {
+    "en": "İngilizce",
     "sk": "Slovakça",
-    "de": "Almanca"
+    "uk": "Ukraynaca",
+    "de": "Almanca",
+    "fr": "Fransızca",
+    "es": "İspanyolca",
+    "zh": "Çince",
+    "it": "İtalyanca",
+    "pl": "Lehçe",
+    "pt": "Portekizce",
+    "cs": "Çekçe",
+    "hu": "Macarca",
+    "tr": "Türkçe"
   },
   "common": {
     "close": "Kapat",
@@ -383,6 +404,36 @@
     "close": "Kapat",
     "credit": "Noktalar © OpenStreetMap katkıda bulunanlar (ODbL). Harita döşemeleri: OpenFreeMap, © OpenMapTiles.",
     "showOnMap": "Haritada göster: {category}",
-    "communityHint": "Topluluk harita verilerinden, havalimanı tarafından kontrol edilmemiştir."
+    "communityHint": "Topluluk harita verilerinden, havalimanı tarafından kontrol edilmemiştir.",
+    "search": "Yer ara",
+    "listTitle": "Yerler",
+    "places": "{n} yer",
+    "nearestFirst": "En yakın önce",
+    "simulated": "Simüle edilmiş konum",
+    "youAreHere": "Buradasınız",
+    "simDemo": "Demo: terminalde simüle edilmiş konum. Yürüme süreleri buradan hesaplanır.",
+    "simNoGps": "Terminalde simüle edilmiş konum. Yürüme süreleri buradan hesaplanır.",
+    "away": "Havalimanından {km} km uzaktasınız. Terminalde simüle edilmiş konum.",
+    "fromYou": "Konumunuzdan yürüme süreleri.",
+    "useLocation": "Konumumu kullan",
+    "recenter": "Konumuma dön",
+    "walk": "{min} dk",
+    "fetching": "Yerler OpenStreetMap'ten yükleniyor…",
+    "fetchingSlow": "Bir havalimanı için ilk seferde bu bir dakika kadar sürebilir.",
+    "fetchFailed": "Yerler şu anda OpenStreetMap'ten yüklenemedi. Harita hâlâ çalışıyor.",
+    "retry": "Tekrar dene",
+    "noPoints": "OpenStreetMap'te bu havalimanı için henüz haritalanmış yer yok. Harita hâlâ çalışıyor.",
+    "noMatch": "“{q}” ile eşleşen yer yok.",
+    "sheetExpand": "Listenin daha fazlasını göster",
+    "sheetCollapse": "Haritanın daha fazlasını göster"
+  },
+  "tier": {
+    "full": "Tam rehber",
+    "basic": "Temel rehber",
+    "fullHint": "Plan, uçuş durumu, haklarınız, seyahat süresi, harita, görevlilerle konuşma ve havalimanının kendi sayfalarından doğrulanmış bilgiler.",
+    "basicHint": "Plan, uçuş durumu, haklarınız, seyahat süresi, harita ve görevlilerle konuşma. Bu havalimanı hakkında henüz doğrulanmış bilgimiz yok."
+  },
+  "staffSide": {
+    "typeHere": "Lütfen cevabınızı buraya yazın"
   }
 }

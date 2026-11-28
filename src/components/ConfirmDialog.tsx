@@ -25,22 +25,22 @@ export function ConfirmDialog({
     return () => window.removeEventListener("keydown", onKey);
   }, [onCancel]);
   return (
-    <div className="fixed inset-0 z-[60] flex items-end justify-center bg-black/50 p-4 sm:items-center" onClick={onCancel}>
+    <div className="fade-in fixed inset-0 z-[60] flex items-end justify-center bg-black/55 p-4 sm:items-center" onClick={onCancel}>
       <div
         role="alertdialog"
         aria-modal="true"
         aria-labelledby="confirm-title"
         aria-describedby="confirm-body"
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-[400px] rounded-2xl bg-card p-5 text-ink shadow-2xl"
+        className="paper rise-in w-full max-w-[400px] p-5 text-ink shadow-2xl"
       >
-        <h2 id="confirm-title" className="text-[22px] font-extrabold leading-tight">{title}</h2>
+        <h2 id="confirm-title" className="display text-[26px] leading-tight font-extrabold">{title}</h2>
         <p id="confirm-body" className="mt-2 text-[16px] leading-snug text-muted">{body}</p>
         <div className="mt-5 grid gap-2">
-          <button type="button" onClick={onConfirm} className="min-h-13 rounded-xl bg-ink px-4 text-[17px] font-extrabold text-surface">
+          <button type="button" onClick={onConfirm} className="btn-primary">
             {confirmLabel}
           </button>
-          <button ref={cancelRef} type="button" onClick={onCancel} className="min-h-13 rounded-xl border-2 border-line px-4 text-[17px] font-bold">
+          <button ref={cancelRef} type="button" onClick={onCancel} className="btn-secondary">
             {cancelLabel}
           </button>
         </div>

@@ -45,9 +45,15 @@
     "checkDetails": "Por favor, verifique o que encontrámos",
     "foundBy_llm": "Lido do seu bilhete por IA. Por favor, verifique.",
     "foundBy_pattern": "Lido do seu bilhete. Por favor, verifique.",
-    "notSupported": "De momento, esta aplicação abrange apenas partidas de Viena (VIE) e Košice (KSC).",
+    "notSupported": "Este aeroporto de partida não está na nossa lista de aeroportos europeus com voos regulares.",
     "required": "Por favor, preencha este campo",
-    "cancelReading": "Cancelar"
+    "cancelReading": "Cancelar",
+    "findAirport": "Encontre seu aeroporto",
+    "findPlaceholder": "Cidade, nome do aeroporto ou código",
+    "suggested": "Sugerido",
+    "noAirportMatch": "Nenhum aeroporto encontrado. Tente o nome da cidade ou o código de três letras.",
+    "airportListFailed": "Não foi possível carregar a lista de aeroportos. Verifique sua conexão e tente novamente.",
+    "fromTicket": "Aeroporto de partida do seu bilhete: {airport}. {tier}."
   },
   "status": {
     "on_time": "A horas",
@@ -67,7 +73,8 @@
     "board": "Painel oficial de partidas",
     "unavailable": "Estado em direto indisponível",
     "unavailableSince": "Estado em direto indisponível · última atualização {time}",
-    "delayedBy": "+{min} min"
+    "delayedBy": "+{min} min",
+    "gateChanged": "Porta alterada"
   },
   "banner": {
     "delayed": "O seu voo está atrasado {min} minutos. Nova partida: {time}. O seu plano foi atualizado.",
@@ -231,7 +238,9 @@
     "f2": "Quando começa o embarque?",
     "f3": "Para que porta devo ir?",
     "f4": "E se o meu voo estiver atrasado?",
-    "yourTicket": "O seu bilhete"
+    "yourTicket": "O seu bilhete",
+    "basicTitle": "Ainda não temos fatos verificados sobre {airport}",
+    "basicBody": "Por isso não respondemos perguntas sobre este aeroporto: uma resposta errada poderia te levar para o caminho errado. Seu plano, estado do voo e direitos ainda funcionam. A equipe do aeroporto pode ajudar, e nós podemos ajudar você a perguntar a eles."
   },
   "staff": {
     "title": "Falar com funcionários",
@@ -263,7 +272,8 @@
     },
     "specialChars": "Letras especiais",
     "unclear": "Não é claro o suficiente para traduzir com segurança",
-    "unclearHint": "Peça ao funcionário que aponte ou lhe mostre o local num mapa."
+    "unclearHint": "Peça ao funcionário que aponte ou lhe mostre o local num mapa.",
+    "langFallback": "Ainda não temos tradução para {lang}, então suas frases estão em inglês. Muitos funcionários do aeroporto falam inglês."
   },
   "demo": {
     "title": "Controlo da demonstração",
@@ -277,8 +287,19 @@
     "privacy": "A sua localização é usada uma vez para calcular o caminho e não é guardada."
   },
   "lang": {
+    "en": "inglês",
     "sk": "eslovaco",
-    "de": "alemão"
+    "uk": "ucraniano",
+    "de": "alemão",
+    "fr": "francês",
+    "es": "espanhol",
+    "zh": "chinês",
+    "it": "italiano",
+    "pl": "polaco",
+    "pt": "português",
+    "cs": "checo",
+    "hu": "húngaro",
+    "tr": "turco"
   },
   "common": {
     "close": "Fechar",
@@ -383,6 +404,36 @@
     "close": "Fechar",
     "credit": "Pontos © OpenStreetMap contributors (ODbL). Blocos do mapa: OpenFreeMap, © OpenMapTiles.",
     "showOnMap": "Mostrar no mapa: {category}",
-    "communityHint": "Dados do mapa da comunidade, não verificados pelo aeroporto."
+    "communityHint": "Dados do mapa da comunidade, não verificados pelo aeroporto.",
+    "search": "Buscar lugares",
+    "listTitle": "Lugares",
+    "places": "{n} lugares",
+    "nearestFirst": "Mais próximos primeiro",
+    "simulated": "Posição simulada",
+    "youAreHere": "Você está aqui",
+    "simDemo": "Demonstração: posição simulada no terminal. Os tempos de caminhada são contados a partir daí.",
+    "simNoGps": "Posição simulada no terminal. Os tempos de caminhada são contados a partir daí.",
+    "away": "Você está a {km} km do aeroporto. Posição simulada no terminal.",
+    "fromYou": "Tempos de caminhada a partir da sua posição.",
+    "useLocation": "Usar minha localização",
+    "recenter": "Voltar para minha posição",
+    "walk": "{min} min",
+    "fetching": "Carregando lugares do OpenStreetMap…",
+    "fetchingSlow": "Na primeira vez para um aeroporto, isso pode levar até um minuto.",
+    "fetchFailed": "Não foi possível carregar os lugares do OpenStreetMap agora. O mapa ainda funciona.",
+    "retry": "Tentar novamente",
+    "noPoints": "O OpenStreetMap ainda não tem lugares mapeados para este aeroporto. O mapa ainda funciona.",
+    "noMatch": "Nenhum lugar corresponde a “{q}”.",
+    "sheetExpand": "Mostrar mais da lista",
+    "sheetCollapse": "Mostrar mais do mapa"
+  },
+  "tier": {
+    "full": "Guia completo",
+    "basic": "Guia básico",
+    "fullHint": "Planeje, estado do voo, seus direitos, tempo de viagem, mapa, falar com a equipe e fatos verificados nas páginas do próprio aeroporto.",
+    "basicHint": "Planeje, estado do voo, seus direitos, tempo de viagem, mapa e falar com a equipe. Ainda não temos fatos verificados sobre este aeroporto."
+  },
+  "staffSide": {
+    "typeHere": "Por favor, escreva a sua resposta aqui"
   }
 }

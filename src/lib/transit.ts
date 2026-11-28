@@ -29,7 +29,8 @@ export interface TransitFact {
 }
 
 type TransitFile = { city_centre?: { name: string; lat: number; lon: number }; facts: TransitFact[] };
-const FILES: Record<AirportCode, TransitFile> = { VIE: vie as TransitFile, KSC: ksc as TransitFile };
+// Official city links exist only for the full-guide airports.
+const FILES: Partial<Record<AirportCode, TransitFile>> = { VIE: vie as TransitFile, KSC: ksc as TransitFile };
 
 /** Beyond this distance from the city centre we don't apply city links (we can't estimate). */
 export const FAR_KM = 30;
@@ -58,6 +59,7 @@ export type TransitPick =
  */
 export function pickTransit(airport: AirportCode, origin: { lat: number; lon: number } | null): TransitPick {
   const file = FILES[airport];
+  if (!file) return { kind: "none" };
   const links = file.facts.filter(estimable);
   if (origin && file.city_centre) {
     const km = haversineKm(origin, file.city_centre);
@@ -89,5 +91,5 @@ export function transitEstimate(link: { ride_min: number; every_min: number }, t
 }
 
 export function allLinks(airport: AirportCode) {
-  return FILES[airport].facts.filter(estimable);
+  return FILES[airport]?.facts.filter(estimable) ?? [];
 }
