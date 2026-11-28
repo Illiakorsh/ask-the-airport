@@ -1,1 +1,285 @@
-{}
+{
+  "app": {
+    "name": "Ask the Airport",
+    "tagline": "Evinizin kapısından biniş kapısına, adım adım.",
+    "language": "Dil",
+    "theme": "Tema",
+    "themeLight": "Açık",
+    "themeDark": "Koyu"
+  },
+  "nav": {
+    "trip": "Yolculuğum",
+    "ask": "Sor",
+    "staff": "Görevliyle konuş"
+  },
+  "airport": {
+    "choose": "Hangi havalimanından uçuyorsunuz?",
+    "VIE": "Viyana",
+    "KSC": "Koşice",
+    "VIEfull": "Viyana Uluslararası Havalimanı",
+    "KSCfull": "Koşice Uluslararası Havalimanı"
+  },
+  "home": {
+    "title": "Uçuşunuz, adım adım anlatıldı",
+    "lead": "Biletinizi ekleyin. Evden ne zaman çıkmanız gerektiğini ve her adımda ne yapacağınızı size söyleyelim.",
+    "upload": "Biletinizi ekleyin (PDF)",
+    "uploadHint": "Biniş kartı veya e-bilet",
+    "privacy": "Biletiniz yalnızca bellekte okunur ve asla kaydedilmez. Adınızı okumayız.",
+    "orType": "PDF yok mu? Uçuşunuzu yazın",
+    "flightNumber": "Uçuş numarası",
+    "flightNumberHint": "Biletinizdeki harf ve rakamlar, örneğin OS712",
+    "date": "Tarih",
+    "departureTime": "Kalkış saati",
+    "destination": "Varış yeri (havalimanı kodu, isteğe bağlı)",
+    "destinationHint": "Biletinizdeki 3 harf, örneğin Londra Luton için LTN",
+    "bags": "Teslim edeceğiniz bir bavulunuz var mı?",
+    "bagsYes": "Evet",
+    "bagsNo": "Hayır, sadece el bagajı",
+    "bagsUnknown": "Emin değilim",
+    "continue": "Planımı göster",
+    "sample": "Örnek bir uçuş deneyin",
+    "sampleHint": "Koşice → Londra, yaklaşık 2 saat sonra kalkış",
+    "reading": "Biletiniz okunuyor…",
+    "readFailed": "Bu dosyayı okuyamadık. Lütfen uçuşunuzu kendiniz yazın.",
+    "checkDetails": "Lütfen bulduğumuz bilgileri kontrol edin",
+    "foundBy_llm": "Biletinizden yapay zekâ ile okundu. Lütfen kontrol edin.",
+    "foundBy_pattern": "Biletinizden okundu. Lütfen kontrol edin.",
+    "notSupported": "Bu uygulama şu anda yalnızca Viyana (VIE) ve Koşice (KSC) kalkışlı uçuşları kapsıyor.",
+    "required": "Lütfen bu alanı doldurun"
+  },
+  "status": {
+    "on_time": "Zamanında",
+    "delayed": "Rötarlı",
+    "cancelled": "İptal",
+    "boarding": "Biniş",
+    "departed": "Kalktı",
+    "unknown": "Canlı durum yok",
+    "gate": "Kapı",
+    "gateTbd": "henüz belli değil",
+    "updated": "güncellendi: {time}",
+    "checked": "kontrol edildi: {time}",
+    "departs": "Kalkış",
+    "newTime": "Yeni saat",
+    "source": "Durum kaynağı",
+    "noLive": "Bu uçuş için canlı durum bilgimiz yok. Aşağıdaki saatler biletinizden alındı. Havalimanındaki kalkış ekranlarını kontrol edin.",
+    "board": "Resmî kalkış tablosu",
+    "unavailable": "Canlı durum kullanılamıyor",
+    "unavailableSince": "Canlı durum kullanılamıyor · son güncelleme {time}",
+    "delayedBy": "+{min} dk"
+  },
+  "banner": {
+    "delayed": "Uçuşunuz {min} dakika rötarlı. Yeni kalkış saati: {time}. Planınız güncellendi.",
+    "gate": "Kapı değişti: yeni kapı {gate} (önceki: {old}).",
+    "cancelled": "Uçuşunuz iptal edildi. Şimdi yapmanız gerekenler burada.",
+    "back": "Uçuşunuzun durumu değişti: {status}.",
+    "dismiss": "Tamam, anladım"
+  },
+  "timeline": {
+    "title": "Planınız",
+    "now": "Şimdi",
+    "next": "Sıradaki",
+    "done": "Tamam",
+    "whatHappens": "Burada ne oluyor?",
+    "estimate": "Süre bizim tahminimizdir, mümkünse biraz daha fazla zaman ayırın.",
+    "beforeStart": "Şu anda bir şey yapmanız gerekmiyor. İlk adımınız saat {time}.",
+    "after": "Kapınız kapandı.",
+    "travel": "Havalimanına yolculuk süresi",
+    "travelMin": "{min} dk",
+    "assistanceToggle": "Tekerlekli sandalye kullanıyorum veya yardıma ihtiyacım var",
+    "assistanceOn": "Yardım planı açık. Ek süre ve bir yardım adımı ekledik.",
+    "sourceEstimate": "Ask the Airport tahmini",
+    "forget": "Bu uçuşu kaldır"
+  },
+  "steps": {
+    "leave_home": {
+      "title": "Evden çıkın",
+      "do": "Şimdi havalimanına doğru yola çıkın.",
+      "explain": "Havalimanları uçuştan epey önce gelmenizi ister, çünkü check-in, güvenlik kontrolü ve kapıya yürümek zaman alır ve kuyruklar uzun olabilir. Pasaportunuzu veya kimlik kartınızı ve biletinizi yanınıza alın."
+    },
+    "arrive": {
+      "title": "Havalimanına varın",
+      "do": "Giden yolcu salonuna girin ve ekranları bulun.",
+      "explain": "Kalkış ekranlarında tüm uçuşlar saate ve uçuş numarasına göre listelenir. Uçuş numaranızı bulun: ekran size hangi check-in bankosuna gideceğinizi ve daha sonra hangi kapıdan bineceğinizi gösterir. Anlamadığınız bir şey olursa danışma bankosu yardımcı olabilir."
+    },
+    "assistance": {
+      "title": "Yardım görevlisiyle buluşun",
+      "do": "Yardım noktasına gidin veya check-in görevlisine yardıma ihtiyacınız olduğunu söyleyin.",
+      "explain": "AB'de havalimanları, hareket kısıtlılığı olan yolculara, varıştan uçaktaki koltuğunuza kadar ücretsiz yardım etmek zorundadır. Havayolu şirketinize uçuştan en az 48 saat önce haber verdiyseniz yardım en iyi şekilde işler, ama uçuş günü de isteyebilirsiniz."
+    },
+    "checkin": {
+      "title": "Check-in yapın ve bavulunuzu teslim edin",
+      "do": "Havayolu şirketinizin check-in bankosuna gidin ve bavulunuzu teslim edin.",
+      "do_no_bags": "Online check-in yaptıysanız bankoya gitmeyin, doğrudan güvenlik kontrolüne gidin.",
+      "do_unknown_bags": "Bavulunuz varsa havayolu şirketinizin bankosuna teslim edin. Bavulunuz yoksa ve online check-in yaptıysanız güvenlik kontrolüne gidin.",
+      "explain": "Check-in, bu uçuşta olduğunuzu onaylar. Görevliler bavulunuzu tartar ve size bir bagaj fişi verir. Fişi saklayın: bavulunuz kaybolursa ona ihtiyacınız olur. El bagajınız yanınızda kalır."
+    },
+    "security": {
+      "title": "Güvenlik kontrolü",
+      "do": "Güvenlik kontrolü tabelalarını takip edin ve biniş kartınızı hazır tutun.",
+      "explain": "Herkes güvenlik kontrolünden geçer. El bagajınızı, ceketinizi, kemerinizi ve metal eşyalarınızı bir sepete koyar ve bir tarayıcıdan geçersiniz. Sıvılarla ilgili kurallar havalimanına göre değişir, bu yüzden bu havalimanı için bize Sor sekmesinden sorun."
+    },
+    "passport": {
+      "title": "Pasaport kontrolü",
+      "do": "Pasaport kontrolünde pasaportunuzu veya kimlik kartınızı gösterin.",
+      "do_maybe": "Yolda pasaport kontrolü görürseniz, orada pasaportunuzu veya kimlik kartınızı gösterin.",
+      "explain": "Uçuşunuz Schengen bölgesinin dışına gidiyor, bu yüzden kapıya geçmeden önce bir görevli pasaportunuzu kontrol eder. Yoğun saatlerde kuyruklar uzun olabilir.",
+      "explain_maybe": "Uçuşunuzun Schengen bölgesinin dışına gidip gitmediğini anlayamadık, bu yüzden her ihtimale karşı pasaport kontrolü için zaman ayırdık."
+    },
+    "walk_gate": {
+      "title": "Kapınıza yürüyün",
+      "do": "Ekranlardan kapı numaranıza bakın ve oraya yürüyün.",
+      "explain": "Kapı, uçağa bindiğiniz yerdir. Kapı numaraları kalkıştan yaklaşık bir saat önce ekranlarda görünür ve değişebilir, bu yüzden yolda tekrar kontrol edin. Kapılara giden yolda mağazalar ve tuvaletler vardır."
+    },
+    "boarding": {
+      "title": "Biniş başlıyor",
+      "do": "Kapınızda bekleyin ve uçuş numaranızın anonsunu dinleyin.",
+      "explain": "Görevliler kapıda biniş kartınızı ve pasaportunuzu kontrol eder. Sonra uçağa yürüyerek veya otobüsle gidersiniz. Biniş gruplar halinde yapılabilir, bu yüzden anonsları takip edin."
+    },
+    "gate_closes": {
+      "title": "Kapı kapanıyor",
+      "do": "Bu saatten önce kapıdan geçmiş olun.",
+      "explain": "Kapı kapandıktan sonra, uçak hâlâ orada olsa bile binemezsiniz. Bu, havalimanının değil havayolu şirketinin kuralıdır."
+    }
+  },
+  "disruption": {
+    "title": "Şimdi ne yapmalı",
+    "delayedTitle": "Uçuşunuz rötarlı",
+    "cancelledTitle": "Uçuşunuz iptal edildi",
+    "stayCalm": "Yalnız değilsiniz. Sıradaki adımlarınız bunlar.",
+    "rightsTitle": "Hak kazanabileceğiniz şeyler",
+    "rightsNote": "AB kurallarına göre. Hak kazanıp kazanmadığınız, bizim kontrol edemediğimiz ayrıntılara bağlıdır, bu yüzden havayolu şirketinize sorun.",
+    "notLegal": "Bu bir bilgilendirmedir, hukuki tavsiye değildir. İlk kararı havayolu şirketi verir; şikâyetlerle ulusal denetim kurumları ilgilenir.",
+    "conditions": "Koşullar",
+    "mayBe": "Şunlara hakkınız olabilir",
+    "readArticle": "Yasayı okuyun",
+    "showPlan": "Güncellenmiş planımı göster",
+    "hidePlan": "Planı gizle",
+    "whereToGo": "Nereye gitmeli",
+    "unknownPlace": "Bunun {airport} Havalimanı'nda nerede olduğu hakkında güvenilir bilgimiz yok. Danışma bankosuna sorun.",
+    "delay": {
+      "s1": "Havalimanı alanından ayrılmayın. Durum değişirse uçuşunuz yeni saatten daha erken de kalkabilir.",
+      "s2": "Kalkış ekranlarını ve havayolu şirketinizden gelen mesajları takip etmeye devam edin.",
+      "s3": "Beklerken aldığınız yiyecek ve içeceklerin fişlerini saklayın.",
+      "s4": "Rötar birkaç saate çıkarsa havayolu şirketinizden yemek kuponu isteyin."
+    },
+    "cancel": {
+      "s1": "Henüz eve gitmeyin ve güvenlik kontrolünden tekrar geçmeyin.",
+      "s2": "Havayolu şirketinizin bankosuna (bilet veya transfer bankosu) gidin. Bulamazsanız danışma bankosuna sorun.",
+      "s3": "Yeni bir uçuş veya paranızın iadesini isteyin. Havayolu şirketi seçimi size bırakmak zorundadır.",
+      "s4": "Bavulunuzu zaten teslim ettiyseniz, onu nereden alacağınızı sorun.",
+      "s5": "Beklemeniz gerekiyorsa yiyecek, içecek ve gerekirse gece için otel isteyin. Tüm fişleri saklayın."
+    },
+    "prm": {
+      "s0": "Herhangi bir görevliye yardıma ihtiyacınız olduğunu söyleyin. Sıra beklemeniz gerekmez: havayolu şirketi size öncelik vermek zorundadır.",
+      "contact": "Yardım iletişim bilgisi",
+      "noContact": "{airport} Havalimanı için doğrulanmış bir yardım telefon numaramız yok. Herhangi bir havalimanı görevlisinden veya danışma bankosundan sizin için yardım çağırmasını isteyin."
+    }
+  },
+  "rights": {
+    "care": {
+      "title": "Yemek, içecek ve iki telefon görüşmesi veya e-posta",
+      "cond": "Rötar en az 2 saat (1500 km'ye kadar uçuşlar), 3 saat (1500–3500 km) veya 4 saat (daha uzun uçuşlar) olduğunda ya da uçuş iptal edildiğinde."
+    },
+    "hotel": {
+      "title": "Otel ve otele ulaşım",
+      "cond": "Yeni kalkış için geceyi beklemeniz gerektiğinde."
+    },
+    "refund": {
+      "title": "Paranızın iadesi veya yeni bir uçuş",
+      "cond": "Uçuş iptal edildiğinde veya en az 5 saat rötar yaptığında (iade)."
+    },
+    "compensation": {
+      "title": "250 €, 400 € veya 600 € tazminat",
+      "cond": "Mesafeye bağlıdır. Size 14 gün veya daha önce haber verildiyse ya da iptal olağanüstü koşullardan (örneğin kötü hava) kaynaklandıysa ödenmez."
+    },
+    "priority": {
+      "title": "Hareket kısıtlılığı olan yolcular için öncelik ve ilgi",
+      "cond": "Havayolu şirketleri, hareket kısıtlılığı olan kişilere ve onlara eşlik edenlere öncelik vermek zorundadır."
+    },
+    "assistance": {
+      "title": "Havalimanında ücretsiz yardım",
+      "cond": "Hareket kısıtlılığı olan yolcular için. En iyisi havayolu şirketine 48 saat önceden haber vermenizdir, ama havalimanı haber verilmese bile makul çaba göstermek zorundadır."
+    },
+    "scope": "Bu kurallar geçerlidir, çünkü uçuşunuz AB'deki bir havalimanından kalkıyor.",
+    "distance": "Uçuşunuz yaklaşık {km} km.",
+    "distanceUnknown": "Uçuş mesafesini bilmiyoruz, bu yüzden tüm koşulları gösteriyoruz.",
+    "notYet": "Şu anki rötarda AB kuralları henüz yemek verilmesini zorunlu kılmıyor. Sizin uçuşunuz için bu, {h} saatlik rötarda başlar."
+  },
+  "ask": {
+    "title": "{airport} Havalimanı'na sorun",
+    "lead": "Hizmetler, açılış saatleri, güvenlik kuralları, emanet bagaj veya şehre nasıl gidileceği hakkında sorun.",
+    "placeholder": "Örneğin: Eczane var mı?",
+    "send": "Sor",
+    "thinking": "Havalimanı bilgilerinde aranıyor…",
+    "noInfo": "Bu konuda güvenilir bilgim yok.",
+    "noInfoHint": "Danışma bankosundaki görevliler yardımcı olabilir. Onlara sormanıza biz yardım edebiliriz.",
+    "talkToStaff": "Görevliye {lang} sorun",
+    "sources": "Kaynaklar",
+    "retrieved": "kontrol edildi: {date}",
+    "original": "Orijinal",
+    "error": "Bir sorun oluştu. Lütfen tekrar deneyin veya bir görevliye sorun.",
+    "offline": "Yanıt servisi şu anda kullanılamıyor. Havalimanının web sitesinden ilgili bilgiler şunlar:",
+    "suggestions": "Şunları sorabilirsiniz",
+    "s1": "Eczane var mı?",
+    "s2": "Güvenlik kontrolünden sıvı geçirebilir miyim?",
+    "s3": "Bagajımı nereye bırakabilirim?",
+    "s4": "Şehir merkezine nasıl giderim?",
+    "you": "Siz",
+    "airportSays": "Havalimanı bilgisi"
+  },
+  "staff": {
+    "title": "Görevliyle konuş",
+    "lead": "Neye ihtiyacınız olduğunu yazın veya söyleyin. Bunu görevliye gösterebileceğiniz veya dinletebileceğiniz kibar bir {lang} cümleye çeviririz.",
+    "yourQuestion": "Ne sormak istiyorsunuz?",
+    "placeholder": "Örneğin: Tekerlekli sandalyem için nereden yardım alabilirim?",
+    "make": "{lang} cümle oluştur",
+    "showThis": "Bunu görevliye gösterin",
+    "speak": "Sesli oynat",
+    "listen": "Görevlinin cevabını dinle",
+    "listening": "Dinleniyor… görevliden şimdi konuşmasını isteyin",
+    "stop": "Durdur",
+    "typeReply": "Ya da görevli cevabı buraya yazsın",
+    "replyPlaceholder": "Görevli buraya {lang} yazabilir",
+    "translate": "Cevabı çevir",
+    "theySaid": "Görevlinin söylediği",
+    "meaning": "Sizin dilinizde",
+    "noMic": "Bu tarayıcı sesli girişi desteklemiyor. Görevli cevabı yazabilir.",
+    "noVoice": "Bu tarayıcı cümleyi sesli okuyamıyor. Bunun yerine ekranı gösterin.",
+    "phrases": "Hazır cümleler",
+    "error": "Çeviri şu anda kullanılamıyor. Hazır bir cümle kullanın.",
+    "working": "Çevriliyor…",
+    "readyMade": {
+      "help": "Affedersiniz, bana yardım edebilir misiniz, lütfen?",
+      "cancelled": "Uçuşum iptal edildi. Nereye gitmeliyim?",
+      "wheelchair": "Tekerlekli sandalye kullanıyorum. Yardıma ihtiyacım var, lütfen.",
+      "gate": "Kapım nerede?",
+      "bag": "Bavulumu nereden alabilirim?"
+    }
+  },
+  "demo": {
+    "title": "Demo kontrolü",
+    "step": "Senaryo adımı",
+    "next": "Sonraki olay",
+    "reset": "Sıfırla",
+    "clock": "Saat farkı",
+    "loadSample": "Örnek bileti yükle"
+  },
+  "route": {
+    "use": "Yolculuk süresi için konumumu kullan",
+    "locating": "Rota bulunuyor…",
+    "result": "Arabayla yaklaşık {min} dk ({km} km). Trafik ve terminale giriş için ek süre ekledik.",
+    "error": "Rota bulamadık. Lütfen yukarıdan yolculuk sürenizi seçin.",
+    "denied": "Konum kapalı. Lütfen yukarıdan yolculuk sürenizi seçin.",
+    "privacy": "Konumunuz rotayı hesaplamak için bir kez kullanılır ve kaydedilmez."
+  },
+  "lang": {
+    "sk": "Slovakça",
+    "de": "Almanca"
+  },
+  "common": {
+    "close": "Kapat",
+    "back": "Geri",
+    "loading": "Yükleniyor…",
+    "minutes": "dk"
+  }
+}
