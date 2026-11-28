@@ -119,7 +119,9 @@ export function BoardingPass({ ticket, status: st, flight, airport, boardingAt, 
             {st?.gate ? (
               <Flap value={st.gate} className={`display-num block text-[40px] font-extrabold leading-[0.85] ${gateMoved ? "text-link" : ""}`} />
             ) : (
-              <span className="block pt-2 text-[16px] font-bold leading-tight text-muted">{t("status.gateTbd")}</span>
+              <a href="#board-h" className="block pt-1.5 text-[15px] font-bold leading-tight text-muted underline decoration-dotted underline-offset-2 hyphens-auto" data-gate-tbd>
+                {t("status.gateTbd")}
+              </a>
             )}
           </dd>
         </div>
@@ -155,9 +157,7 @@ function SourceLine({ status: st, stampLabel, stampTime }: { status: FlightStatu
     <>
       <Icon name="clock" size={14} className="shrink-0" />
       {st ? (
-        <span className="min-w-0 break-words">
-          {t("status.source")}: {st.source.name}
-        </span>
+        <span className="min-w-0 break-words">{st.source.kind === "board" ? st.source.name : `${t("status.source")}: ${st.source.name}`}</span>
       ) : null}
       <b className="whitespace-nowrap" data-updated>
         {stampLabel.charAt(0).toLocaleUpperCase() + stampLabel.slice(1)} {stampTime ?? "…"}

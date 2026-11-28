@@ -63,7 +63,7 @@
     "departed": "已起飞",
     "unknown": "无实时状态",
     "gate": "登机口",
-    "gateTbd": "待定",
+    "gateTbd": "请查看机场屏幕",
     "updated": "{time} 更新",
     "checked": "{time} 查询",
     "departs": "起飞",
@@ -435,5 +435,30 @@
   },
   "staffSide": {
     "typeHere": "请在此输入您的回答"
+  },
+  "board": {
+    "title": "出发信息屏",
+    "lead": "候机楼里的屏幕会显示您的登机口和最新状态。告诉我们您的屏幕上写了什么。",
+    "see": "我能看到我的登机口",
+    "scan": "扫描出发信息屏",
+    "privacy": "照片只在您的手机上读取，绝不会上传。",
+    "loadingEngine": "正在准备手机上的文字识别（仅首次需要）…",
+    "reading": "正在读取照片… {pct}%",
+    "cancel": "取消",
+    "found": "找到 {flight}。请核对，如有需要请更正：",
+    "fromPhoto": "从您的照片读取",
+    "typed": "由您输入",
+    "matched": "我们读取到的行",
+    "notFound": "在这张照片上找不到 {flight}。请手动输入屏幕上的内容，或拍一张更清晰的您那行的照片。",
+    "failed": "此手机无法读取该照片。请手动输入屏幕上的内容。",
+    "status": "状态",
+    "newTime": "新的出发时间",
+    "confirm": "保存",
+    "retake": "换一张照片",
+    "usingPhoto": "显示从您的照片读取的内容（{time}）。",
+    "usingTyped": "显示您输入的内容（{time}）。",
+    "note": "在您移除之前，它将替代航班状态。",
+    "edit": "更改",
+    "clear": "移除并使用航班状态"
   }
 }

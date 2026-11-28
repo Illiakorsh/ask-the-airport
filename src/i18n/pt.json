@@ -63,7 +63,7 @@
     "departed": "Partiu",
     "unknown": "Sem estado em direto",
     "gate": "Porta",
-    "gateTbd": "ainda não",
+    "gateTbd": "confira as telas do aeroporto",
     "updated": "atualizado {time}",
     "checked": "verificado {time}",
     "departs": "Partida",
@@ -435,5 +435,30 @@
   },
   "staffSide": {
     "typeHere": "Por favor, escreva a sua resposta aqui"
+  },
+  "board": {
+    "title": "Tela de partidas",
+    "lead": "As telas no terminal mostram seu portão e o status mais recente. Diga o que a sua mostra.",
+    "see": "Consigo ver meu portão",
+    "scan": "Escanear a tela de partidas",
+    "privacy": "A foto é lida no seu celular e nunca é enviada.",
+    "loadingEngine": "Preparando o leitor de texto no seu celular (só na primeira vez)…",
+    "reading": "Lendo a foto… {pct}%",
+    "cancel": "Cancelar",
+    "found": "Encontramos {flight}. Confira e corrija se precisar:",
+    "fromPhoto": "Lido da sua foto",
+    "typed": "Digitado por você",
+    "matched": "Linha que lemos",
+    "notFound": "Não encontramos {flight} nesta foto. Digite o que a tela mostra ou tente uma foto mais nítida da sua linha.",
+    "failed": "Não foi possível ler a foto neste celular. Digite o que a tela mostra.",
+    "status": "Status",
+    "newTime": "Novo horário de partida",
+    "confirm": "Salvar",
+    "retake": "Tentar outra foto",
+    "usingPhoto": "Mostrando o que lemos da sua foto ({time}).",
+    "usingTyped": "Mostrando o que você digitou ({time}).",
+    "note": "Isso substitui o status do voo até você remover.",
+    "edit": "Alterar",
+    "clear": "Remover e usar o status do voo"
   }
 }

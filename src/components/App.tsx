@@ -11,6 +11,8 @@ import { Home } from "./Home";
 import { Trip } from "./Trip";
 import { DemoPanel } from "./DemoPanel";
 import { BoardingPass, PassStub } from "./BoardingPass";
+import { BoardCheck } from "./BoardCheck";
+import { applyBoard, type BoardEntry } from "@/lib/board";
 import { TierBadge } from "./AirportPicker";
 import { SourceChip } from "./SourceChip";
 import { Icon, type IconName } from "./Icon";
@@ -46,6 +48,8 @@ function Shell({ locale, setLocale, ready }: { locale: Locale; setLocale: (l: Lo
   const [demo, setDemo] = useStored<boolean>("ata.demo", false);
   const [step, setStep] = useStored<number>("ata.step", 0);
   const [clockOffset, setClockOffset] = useStored<number>("ata.clock", 0);
+  // What the passenger read on the terminal screen (typed or from their photo); cleared with the trip.
+  const [board, setBoard] = useStored<BoardEntry | null>("ata.board", null);
   const [tab, setTab] = useState<Tab>("trip");
   const [staffText, setStaffText] = useState("");
   const [mapFocus, setMapFocus] = useState<MapFocus | null>(null);
@@ -110,6 +114,7 @@ function Shell({ locale, setLocale, ready }: { locale: Locale; setLocale: (l: Lo
   function resetTrip() {
     setConfirmReset(false);
     setTicket(null);
+    setBoard(null);
     setStep(0);
     setTravel(DEFAULT_TRAVEL);
     setTab("trip");
@@ -133,7 +138,10 @@ function Shell({ locale, setLocale, ready }: { locale: Locale; setLocale: (l: Lo
   }, [ticket, airport]);
   const now = useNow(demo ? clockOffset : 0);
   const flight = useFlightStatus(ticket, profile.code, demo ? step : null);
-  const st = flight.status;
+  const st = useMemo(
+    () => applyBoard(flight.status, board, ticket, profile.timeZone, { photo: t("board.fromPhoto"), typed: t("board.typed") }),
+    [flight.status, board, ticket, profile.timeZone, t],
+  );
   const plan = useMemo(() => (ticket ? computePlan(ticket, profile, st, prm, travel) : null), [ticket, profile, st, prm, travel]);
   const askFlight = useMemo(() => (ticket && plan ? flightContext(ticket, profile, st, plan, prm) : null), [ticket, profile, st, plan, prm]);
 
@@ -247,6 +255,7 @@ function Shell({ locale, setLocale, ready }: { locale: Locale; setLocale: (l: Lo
           ticket ? (
             <div className="space-y-4">
               <BoardingPass {...passProps} />
+              <BoardCheck flightNumber={ticket.flightNumber} status={st} timeZone={profile.timeZone} entry={board} setEntry={setBoard} />
               {/* Which guide applies here, and what that means. */}
               <div className="flex flex-wrap items-center gap-x-2 gap-y-1 px-1" data-trip-tier={profile.tier}>
                 <TierBadge tier={profile.tier} />
@@ -291,6 +300,7 @@ function Shell({ locale, setLocale, ready }: { locale: Locale; setLocale: (l: Lo
                 setStep(0);
                 setTravel(DEFAULT_TRAVEL);
                 setTicket(tk);
+                setBoard(null);
                 setDraftOpen(false);
                 // The filled-in form is replaced by the trip, so Back from the trip goes to the start screen.
                 navTo({ ticket: true, draft: false, tab: "trip" }, nav.current.draft ? "replace" : "push");

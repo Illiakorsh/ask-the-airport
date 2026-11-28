@@ -53,6 +53,7 @@ const P: Record<string, React.ReactNode> = {
   you: <><circle cx="12" cy="12" r="8.5" /><circle cx="12" cy="12" r="4" fill="currentColor" stroke="none" /></>,
   ticket: <><path d="M3 7.5a2 2 0 0 0 2-2h14a2 2 0 0 0 2 2v2.5a2 2 0 0 0 0 4v2.5a2 2 0 0 0-2 2H5a2 2 0 0 0-2-2V14a2 2 0 0 0 0-4z" /><path d="M15 5.5v13" strokeDasharray="2 2.2" /></>,
   grip: <path d="M8 10h8M8 14h8" />,
+  camera: <><path d="M3.5 8.5h3.5l1.8-2.5h6.4l1.8 2.5h3.5V19h-17z" /><circle cx="12" cy="13.3" r="3.4" /></>,
   tick: <path d="M5 12.5 10 17.5 19.5 7" />,
   route: <><circle cx="6" cy="18" r="2.5" /><circle cx="18" cy="6" r="2.5" /><path d="M8.5 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.5" /></>,
 };

@@ -63,7 +63,7 @@
     "departed": "Elindult",
     "unknown": "Nincs élő állapot",
     "gate": "Kapu",
-    "gateTbd": "még nincs",
+    "gateTbd": "nézd meg a repülőtéri képernyőket",
     "updated": "frissítve {time}",
     "checked": "ellenőrizve {time}",
     "departs": "Indul",
@@ -435,5 +435,30 @@
   },
   "staffSide": {
     "typeHere": "Kérem, írja ide a válaszát"
+  },
+  "board": {
+    "title": "Indulási képernyő",
+    "lead": "A terminál képernyőin látszik a kapud és a legfrissebb állapot. Mondd el, mit írnak.",
+    "see": "Látom a kapumat",
+    "scan": "Indulási tábla beolvasása",
+    "privacy": "A fotót a telefonod olvassa be, nem töltjük fel.",
+    "loadingEngine": "Szövegolvasó előkészítése a telefonodon (csak első alkalommal)…",
+    "reading": "Fotó olvasása… {pct}%",
+    "cancel": "Mégse",
+    "found": "Megtaláltuk: {flight}. Kérjük, ellenőrizd és javítsd, ha kell:",
+    "fromPhoto": "A fotódból olvasva",
+    "typed": "Általad beírva",
+    "matched": "Beolvasott sor",
+    "notFound": "Nem találtuk a(z) {flight} járatot ezen a fotón. Írd be, amit a képernyő mutat, vagy próbálj élesebb fotót a sorodról.",
+    "failed": "A fotót nem sikerült beolvasni ezen a telefonon. Írd be, amit a képernyő mutat.",
+    "status": "Állapot",
+    "newTime": "Új indulási idő",
+    "confirm": "Mentés",
+    "retake": "Másik fotó",
+    "usingPhoto": "A fotódból olvasott adatok ({time}).",
+    "usingTyped": "Az általad beírt adatok ({time}).",
+    "note": "Ez helyettesíti a járat állapotát, amíg el nem távolítod.",
+    "edit": "Módosítás",
+    "clear": "Eltávolítás és járatállapot használata"
   }
 }

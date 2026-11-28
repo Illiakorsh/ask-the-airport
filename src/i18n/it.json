@@ -63,7 +63,7 @@
     "departed": "Partito",
     "unknown": "Nessuno stato in tempo reale",
     "gate": "Gate",
-    "gateTbd": "non ancora",
+    "gateTbd": "controlla gli schermi in aeroporto",
     "updated": "aggiornato {time}",
     "checked": "controllato {time}",
     "departs": "Partenza",
@@ -435,5 +435,30 @@
   },
   "staffSide": {
     "typeHere": "Per favore, scriva qui la sua risposta"
+  },
+  "board": {
+    "title": "Schermata partenze",
+    "lead": "Gli schermi in aeroporto mostrano il tuo gate e lo stato aggiornato. Dicci cosa c'è scritto sul tuo.",
+    "see": "Vedo il mio gate",
+    "scan": "Scansiona lo schermo delle partenze",
+    "privacy": "La foto viene letta sul tuo telefono e non viene mai caricata.",
+    "loadingEngine": "Preparazione del lettore di testo sul tuo telefono (solo la prima volta)…",
+    "reading": "Lettura della foto… {pct}%",
+    "cancel": "Annulla",
+    "found": "Trovato {flight}. Controlla e correggi se serve:",
+    "fromPhoto": "Letto dalla tua foto",
+    "typed": "Inserito da te",
+    "matched": "Riga che abbiamo letto",
+    "notFound": "Non abbiamo trovato {flight} in questa foto. Scrivi quello che mostra lo schermo, o prova una foto più nitida della tua riga.",
+    "failed": "Non è stato possibile leggere la foto su questo telefono. Scrivi quello che mostra lo schermo.",
+    "status": "Stato",
+    "newTime": "Nuovo orario di partenza",
+    "confirm": "Salva",
+    "retake": "Prova un'altra foto",
+    "usingPhoto": "Mostriamo quello che abbiamo letto dalla tua foto ({time}).",
+    "usingTyped": "Mostriamo quello che hai inserito ({time}).",
+    "note": "Sostituisce lo stato del volo finché non lo rimuovi.",
+    "edit": "Modifica",
+    "clear": "Rimuovi e usa lo stato del volo"
   }
 }

@@ -9,6 +9,7 @@ const KIND_ICON: Record<string, IconName> = {
   ticket: "checkin",
   estimate: "estimate",
   map: "map",
+  board: "camera",
 };
 
 /**

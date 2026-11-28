@@ -63,7 +63,7 @@
     "departed": "Kalktı",
     "unknown": "Canlı durum yok",
     "gate": "Kapı",
-    "gateTbd": "henüz belli değil",
+    "gateTbd": "havalimanı ekranlarını kontrol edin",
     "updated": "güncellendi: {time}",
     "checked": "kontrol edildi: {time}",
     "departs": "Kalkış",
@@ -435,5 +435,30 @@
   },
   "staffSide": {
     "typeHere": "Lütfen cevabınızı buraya yazın"
+  },
+  "board": {
+    "title": "Kalkış ekranı",
+    "lead": "Terminaldeki ekranlar kapınızı ve son durumu gösterir. Sizinkinin ne dediğini bize söyleyin.",
+    "see": "Kapımı görebiliyorum",
+    "scan": "Kalkış ekranını tara",
+    "privacy": "Fotoğraf telefonunuzda okunur ve asla yüklenmez.",
+    "loadingEngine": "Telefonunuzda metin okuyucu hazırlanıyor (yalnızca ilk sefer)…",
+    "reading": "Fotoğraf okunuyor… %{pct}",
+    "cancel": "İptal",
+    "found": "{flight} bulundu. Lütfen kontrol edin ve gerekirse düzeltin:",
+    "fromPhoto": "Fotoğrafınızdan okundu",
+    "typed": "Sizin girdiğiniz",
+    "matched": "Okuduğumuz satır",
+    "notFound": "Bu fotoğrafta {flight} bulamadık. Ekranda yazanı yazın veya satırınızın daha net bir fotoğrafını deneyin.",
+    "failed": "Fotoğraf bu telefonda okunamadı. Ekranda yazanı yazın.",
+    "status": "Durum",
+    "newTime": "Yeni kalkış saati",
+    "confirm": "Kaydet",
+    "retake": "Başka bir fotoğraf dene",
+    "usingPhoto": "Fotoğrafınızdan okuduğumuz gösteriliyor ({time}).",
+    "usingTyped": "Girdiğiniz gösteriliyor ({time}).",
+    "note": "Siz kaldırana kadar uçuş durumunun yerini alır.",
+    "edit": "Değiştir",
+    "clear": "Kaldır ve uçuş durumunu kullan"
   }
 }

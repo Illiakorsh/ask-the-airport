@@ -26,7 +26,7 @@ export type FlightStatusKind =
 export interface SourceRef {
   name: string;
   url: string | null;
-  kind: "scenario" | "live" | "ticket" | "airport" | "law" | "estimate";
+  kind: "scenario" | "live" | "ticket" | "airport" | "law" | "estimate" | "board";
 }
 
 export interface FlightStatus {

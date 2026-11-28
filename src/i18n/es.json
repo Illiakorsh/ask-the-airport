@@ -63,7 +63,7 @@
     "departed": "Despegado",
     "unknown": "Sin estado en directo",
     "gate": "Puerta",
-    "gateTbd": "aún no",
+    "gateTbd": "consulta las pantallas del aeropuerto",
     "updated": "actualizado {time}",
     "checked": "comprobado {time}",
     "departs": "Salida",
@@ -435,5 +435,30 @@
   },
   "staffSide": {
     "typeHere": "Por favor, escriba su respuesta aquí"
+  },
+  "board": {
+    "title": "Pantalla de salidas",
+    "lead": "Las pantallas del aeropuerto muestran tu puerta y el estado más reciente. Dinos qué dice la tuya.",
+    "see": "Veo mi puerta",
+    "scan": "Escanear la pantalla de salidas",
+    "privacy": "La foto se lee en tu teléfono y nunca se sube.",
+    "loadingEngine": "Preparando el lector de texto en tu teléfono (solo la primera vez)…",
+    "reading": "Leyendo la foto… {pct}%",
+    "cancel": "Cancelar",
+    "found": "Encontramos {flight}. Revisa y corrige si hace falta:",
+    "fromPhoto": "Leído de tu foto",
+    "typed": "Lo que escribiste",
+    "matched": "Fila que leímos",
+    "notFound": "No encontramos {flight} en esta foto. Escribe lo que muestra la pantalla o intenta con una foto más nítida de tu fila.",
+    "failed": "No se pudo leer la foto en este teléfono. Escribe lo que muestra la pantalla.",
+    "status": "Estado",
+    "newTime": "Nueva hora de salida",
+    "confirm": "Guardar",
+    "retake": "Probar otra foto",
+    "usingPhoto": "Mostrando lo que leímos de tu foto ({time}).",
+    "usingTyped": "Mostrando lo que escribiste ({time}).",
+    "note": "Reemplaza el estado del vuelo hasta que lo quites.",
+    "edit": "Cambiar",
+    "clear": "Quitar y usar el estado del vuelo"
   }
 }

@@ -63,7 +63,7 @@
     "departed": "Odletěl",
     "unknown": "Bez aktuálního stavu",
     "gate": "Brána",
-    "gateTbd": "zatím ne",
+    "gateTbd": "zkontrolujte letištní tabule",
     "updated": "aktualizováno {time}",
     "checked": "ověřeno {time}",
     "departs": "Odlet",
@@ -435,5 +435,30 @@
   },
   "staffSide": {
     "typeHere": "Prosím, napište svou odpověď sem"
+  },
+  "board": {
+    "title": "Odletová tabule",
+    "lead": "Na obrazovkách v terminálu uvidíte svůj gate a aktuální stav. Řekněte nám, co tam je.",
+    "see": "Vidím svou bránu",
+    "scan": "Naskenovat odletovou tabuli",
+    "privacy": "Fotka se zpracuje v telefonu a nikam se neposílá.",
+    "loadingEngine": "Připravujeme čtečku textu v telefonu (jen poprvé)…",
+    "reading": "Čteme fotku… {pct} %",
+    "cancel": "Zrušit",
+    "found": "Našli jsme {flight}. Zkontrolujte a případně opravte:",
+    "fromPhoto": "Přečteno z vaší fotky",
+    "typed": "Zadali jste",
+    "matched": "Řádek, který jsme přečetli",
+    "notFound": "Na této fotce jsme {flight} nenašli. Napište, co je na tabuli, nebo zkuste ostřejší fotku svého řádku.",
+    "failed": "Fotku se v tomto telefonu nepodařilo přečíst. Napište, co je na tabuli.",
+    "status": "Stav",
+    "newTime": "Nový čas odletu",
+    "confirm": "Uložit",
+    "retake": "Zkusit jinou fotku",
+    "usingPhoto": "Zobrazujeme, co jsme přečetli z vaší fotky ({time}).",
+    "usingTyped": "Zobrazujeme, co jste zadali ({time}).",
+    "note": "Nahradí stav letu, dokud ho neodstraníte.",
+    "edit": "Změnit",
+    "clear": "Odstranit a použít stav letu"
   }
 }

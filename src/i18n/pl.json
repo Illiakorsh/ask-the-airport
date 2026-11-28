@@ -63,7 +63,7 @@
     "departed": "Odleciał",
     "unknown": "Brak statusu na żywo",
     "gate": "Wyjście",
-    "gateTbd": "jeszcze nie",
+    "gateTbd": "sprawdź ekrany na lotnisku",
     "updated": "aktualizacja {time}",
     "checked": "sprawdzono {time}",
     "departs": "Odlot",
@@ -435,5 +435,30 @@
   },
   "staffSide": {
     "typeHere": "Proszę wpisać odpowiedź tutaj"
+  },
+  "board": {
+    "title": "Ekran odlotów",
+    "lead": "Ekrany w terminalu pokazują Twoją bramkę i najnowszy status. Powiedz nam, co widzisz.",
+    "see": "Widzę swoje wyjście",
+    "scan": "Zeskanuj ekran odlotów",
+    "privacy": "Zdjęcie jest odczytywane na Twoim telefonie i nigdy nie jest wysyłane.",
+    "loadingEngine": "Przygotowujemy czytnik tekstu na Twoim telefonie (tylko za pierwszym razem)…",
+    "reading": "Odczytujemy zdjęcie… {pct}%",
+    "cancel": "Anuluj",
+    "found": "Znaleziono {flight}. Sprawdź i popraw, jeśli trzeba:",
+    "fromPhoto": "Odczytane ze zdjęcia",
+    "typed": "Wpisane przez Ciebie",
+    "matched": "Wiersz, który odczytaliśmy",
+    "notFound": "Nie udało się znaleźć {flight} na tym zdjęciu. Wpisz to, co pokazuje ekran, albo zrób wyraźniejsze zdjęcie swojego wiersza.",
+    "failed": "Nie udało się odczytać zdjęcia na tym telefonie. Wpisz to, co pokazuje ekran.",
+    "status": "Status",
+    "newTime": "Nowa godzina odlotu",
+    "confirm": "Zapisz",
+    "retake": "Spróbuj inne zdjęcie",
+    "usingPhoto": "Pokazujemy to, co odczytaliśmy ze zdjęcia ({time}).",
+    "usingTyped": "Pokazujemy to, co wpisałeś ({time}).",
+    "note": "Zastępuje status lotu, dopóki go nie usuniesz.",
+    "edit": "Zmień",
+    "clear": "Usuń i użyj statusu lotu"
   }
 }

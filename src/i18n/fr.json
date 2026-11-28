@@ -63,7 +63,7 @@
     "departed": "Parti",
     "unknown": "Pas de statut en direct",
     "gate": "Porte",
-    "gateTbd": "pas encore",
+    "gateTbd": "consultez les écrans de l'aéroport",
     "updated": "mis à jour {time}",
     "checked": "vérifié {time}",
     "departs": "Départ",
@@ -435,5 +435,30 @@
   },
   "staffSide": {
     "typeHere": "Veuillez écrire votre réponse ici"
+  },
+  "board": {
+    "title": "Écran des départs",
+    "lead": "Les écrans du terminal affichent votre porte et le dernier statut. Dites-nous ce que dit le vôtre.",
+    "see": "Je vois ma porte",
+    "scan": "Scanner l'écran des départs",
+    "privacy": "La photo est lue sur votre téléphone et n'est jamais envoyée.",
+    "loadingEngine": "Préparation du lecteur de texte sur votre téléphone (première fois seulement)…",
+    "reading": "Lecture de la photo… {pct}%",
+    "cancel": "Annuler",
+    "found": "{flight} trouvé. Vérifiez et corrigez si besoin :",
+    "fromPhoto": "Lu sur votre photo",
+    "typed": "Saisi par vous",
+    "matched": "Ligne lue",
+    "notFound": "Nous n'avons pas trouvé {flight} sur cette photo. Tapez ce que montre l'écran, ou essayez une photo plus nette de votre ligne.",
+    "failed": "La photo n'a pas pu être lue sur ce téléphone. Tapez ce que montre l'écran.",
+    "status": "Statut",
+    "newTime": "Nouvelle heure de départ",
+    "confirm": "Enregistrer",
+    "retake": "Essayer une autre photo",
+    "usingPhoto": "Affichage de ce que nous avons lu sur votre photo ({time}).",
+    "usingTyped": "Affichage de ce que vous avez saisi ({time}).",
+    "note": "Cela remplace le statut du vol jusqu'à ce que vous le supprimiez.",
+    "edit": "Modifier",
+    "clear": "Supprimer et utiliser le statut du vol"
   }
 }
