@@ -50,7 +50,7 @@ npm install
 npm run dev                  # http://localhost:3000
 ```
 
-Open `http://localhost:3000/?demo=1` to show the hidden demo control (scenario steps and a clock offset). `?demo=0` hides it again. See [docs/DEMO.md](docs/DEMO.md) for the 5-minute stage script.
+Open `http://localhost:3000/?demo=1` to show the hidden demo control (scenario steps and a clock offset). It appears only while the address has `?demo=1` (in-app navigation keeps it); demo mode is never saved, so opening the app without the parameter is always normal mode. See [docs/DEMO.md](docs/DEMO.md) for the 5-minute stage script.
 
 Checks: `npx tsc --noEmit` and `npm run build`. Deploys to Vercel with zero config (set the same env variables there); `vercel.json` only pins functions to `fra1` (Frankfurt), close to the airports and their users.
 

@@ -4,7 +4,7 @@ Uses the `scenario` provider, so nothing depends on a real flight or on venue Wi
 
 ## Before you go on stage
 
-1. Open the deployed app on the demo phone with **`?demo=1`** at the end of the URL (for example `https://<app>.vercel.app/?demo=1`). A small dark tab with a clock appears on the left edge of the screen: that is the hidden demo control.
+1. Open the deployed app on the demo phone with **`?demo=1`** at the end of the URL (for example `https://<app>.vercel.app/?demo=1`). A small dark tab with a clock appears on the left edge of the screen: that is the hidden demo control. It is there only while the address has `?demo=1`; opening the app without it is normal mode.
 2. If a flight is already loaded, tap the back arrow in the header (or **Change flight** at the bottom of the plan) and confirm.
 3. Open the demo control and tap **Reset**. Close it.
 4. Language: **English**. Airport: tap the **KSC Košice** chip under *Find your airport* (it shows **Full guide**). Accessibility toggle: off.

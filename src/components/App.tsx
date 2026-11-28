@@ -48,7 +48,9 @@ function Shell({ locale, setLocale, ready }: { locale: Locale; setLocale: (l: Lo
   const [prm, setPrm] = useStored<boolean>("ata.prm", false);
   // Travel mode and minutes persist for the browser session only.
   const [travel, setTravel] = useStored<TravelState>("ata.travelMode", DEFAULT_TRAVEL, "session");
-  const [demo, setDemo] = useStored<boolean>("ata.demo", false);
+  // Demo mode comes only from this page's address (?demo=1); it is never saved, so a later visit without
+  // the parameter is always normal mode. In-app navigation keeps the address, so the mode survives tab changes.
+  const [demo, setDemo] = useState(false);
   const [step, setStep] = useStored<number>("ata.step", 0);
   const [clockOffset, setClockOffset] = useStored<number>("ata.clock", 0);
   // What the passenger read on the terminal screen (typed or from their photo); cleared with the trip.
@@ -126,14 +128,17 @@ function Shell({ locale, setLocale, ready }: { locale: Locale; setLocale: (l: Lo
     mainRef.current?.scrollTo({ top: 0 });
   }
 
-  // Hidden demo control: ?demo=1 turns it on, ?demo=0 turns it off.
+  // Hidden demo control: only with ?demo=1 in the address.
   useEffect(() => {
-    const p = new URLSearchParams(location.search).get("demo");
-    if (p === "1") setDemo(true);
-    if (p === "0") setDemo(false);
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- read the address once after hydration
+    setDemo(new URLSearchParams(location.search).get("demo") === "1");
+    // Earlier versions saved the mode; remove it so it cannot switch the control on.
+    try {
+      localStorage.removeItem("ata.demo");
+    } catch {}
     // eslint-disable-next-line react-hooks/set-state-in-effect -- sync with class set before paint
     setDark(document.documentElement.classList.contains("dark"));
-  }, [setDemo]);
+  }, []);
 
   const profile = useMemo(() => {
     const ref = ticket && ticket.origin !== airport.iata && isFullAirport(ticket.origin) ? FULL_REFS[ticket.origin] : airport;
