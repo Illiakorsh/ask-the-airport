@@ -45,7 +45,8 @@
     "foundBy_llm": "Údaje z letenky prečítala umelá inteligencia. Skontrolujte ich, prosím.",
     "foundBy_pattern": "Údaje sme prečítali z letenky. Skontrolujte ich, prosím.",
     "notSupported": "Aplikácia zatiaľ pokrýva len odlety z Viedne (VIE) a Košíc (KSC).",
-    "required": "Vyplňte, prosím, toto pole"
+    "required": "Vyplňte, prosím, toto pole",
+    "cancelReading": "Zrušiť"
   },
   "status": {
     "on_time": "Načas",
@@ -225,7 +226,12 @@
     "s3": "Kde si môžem nechať batožinu?",
     "s4": "Ako sa dostanem do centra mesta?",
     "you": "Vy",
-    "airportSays": "Informácie letiska"
+    "airportSays": "Informácie letiska",
+    "f1": "Aký je stav môjho letu?",
+    "f2": "Kedy sa začína nástup?",
+    "f3": "Ku ktorej bráne mám ísť?",
+    "f4": "Čo ak bude môj let meškať?",
+    "yourTicket": "Vaša letenka"
   },
   "staff": {
     "title": "Hovoriť s personálom",
@@ -330,5 +336,13 @@
   },
   "staffSide": {
     "typeHere": "Napíšte odpoveď sem, prosím"
+  },
+  "trip": {
+    "back": "Späť na začiatok",
+    "change": "Zmeniť let",
+    "confirmTitle": "Začať odznova s iným letom?",
+    "confirmBody": "Týmto sa z tohto zariadenia odstráni váš let a cestovný plán. Vybrané letisko zostane.",
+    "confirmYes": "Áno, začať odznova",
+    "confirmNo": "Ponechať môj let"
   }
 }

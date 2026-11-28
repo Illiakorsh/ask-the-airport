@@ -45,7 +45,8 @@
     "foundBy_llm": "Přečteno z letenky pomocí AI. Zkontrolujte to prosím.",
     "foundBy_pattern": "Přečteno z letenky. Zkontrolujte to prosím.",
     "notSupported": "Aplikace zatím pokrývá odlety z Vídně (VIE) a Košic (KSC).",
-    "required": "Vyplňte prosím toto pole"
+    "required": "Vyplňte prosím toto pole",
+    "cancelReading": "Zrušit"
   },
   "status": {
     "on_time": "Včas",
@@ -225,7 +226,12 @@
     "s3": "Kde mohu nechat zavazadla?",
     "s4": "Jak se dostanu do centra města?",
     "you": "Vy",
-    "airportSays": "Informace letiště"
+    "airportSays": "Informace letiště",
+    "f1": "Jaký je stav mého letu?",
+    "f2": "Kdy začíná nástup?",
+    "f3": "Ke které bráně mám jít?",
+    "f4": "Co když bude můj let zpožděný?",
+    "yourTicket": "Vaše letenka"
   },
   "staff": {
     "title": "Mluvit s personálem",
@@ -327,5 +333,13 @@
     "tooFarWalk": "Příliš daleko pěšky (≈ {min} min)",
     "transitInfo": "{name} jede na letiště ze zastávky {from}.",
     "transitNoRide": "Dopravce nezveřejňuje, jak dlouho jízda trvá, proto ji neumíme odhadnout. Přesné spojení najdete v Google Maps, čas nastavte sami. Do té doby počítáme s {min} min."
+  },
+  "trip": {
+    "back": "Zpět na začátek",
+    "change": "Změnit let",
+    "confirmTitle": "Začít znovu s jiným letem?",
+    "confirmBody": "Tímto se z tohoto zařízení odstraní váš let a cestovní plán. Vybrané letiště zůstane.",
+    "confirmYes": "Ano, začít znovu",
+    "confirmNo": "Ponechat můj let"
   }
 }

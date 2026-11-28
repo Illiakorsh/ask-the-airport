@@ -45,7 +45,8 @@
     "foundBy_llm": "Letto dal suo biglietto con l'IA. Lo controlli, per favore.",
     "foundBy_pattern": "Letto dal suo biglietto. Lo controlli, per favore.",
     "notSupported": "Per ora questa app copre le partenze da Vienna (VIE) e Košice (KSC).",
-    "required": "Compili questo campo, per favore"
+    "required": "Compili questo campo, per favore",
+    "cancelReading": "Annulla"
   },
   "status": {
     "on_time": "In orario",
@@ -225,7 +226,12 @@
     "s3": "Dove posso lasciare i bagagli?",
     "s4": "Come arrivo in centro città?",
     "you": "Lei",
-    "airportSays": "Informazioni dell'aeroporto"
+    "airportSays": "Informazioni dell'aeroporto",
+    "f1": "Qual è lo stato del mio volo?",
+    "f2": "Quando inizia l'imbarco?",
+    "f3": "A quale gate devo andare?",
+    "f4": "E se il mio volo è in ritardo?",
+    "yourTicket": "Il suo biglietto"
   },
   "staff": {
     "title": "Parla con il personale",
@@ -327,5 +333,13 @@
     "tooFarWalk": "Troppo lontano a piedi (≈ {min} min)",
     "transitInfo": "{name} va all'aeroporto dalla fermata {from}.",
     "transitNoRide": "L'operatore non pubblica la durata del viaggio, quindi non possiamo stimarla. Usi Google Maps per un collegamento preciso e imposti il tempo da sé. Nel frattempo calcoliamo {min} min."
+  },
+  "trip": {
+    "back": "Torna all'inizio",
+    "change": "Cambia volo",
+    "confirmTitle": "Ricominciare con un altro volo?",
+    "confirmBody": "Il suo volo e il piano di viaggio verranno rimossi da questo dispositivo. La scelta dell'aeroporto resta.",
+    "confirmYes": "Sì, ricomincia",
+    "confirmNo": "Mantieni il mio volo"
   }
 }

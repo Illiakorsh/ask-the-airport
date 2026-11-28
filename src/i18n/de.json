@@ -45,7 +45,8 @@
     "foundBy_llm": "Von KI aus Ihrem Ticket gelesen. Bitte prüfen Sie die Angaben.",
     "foundBy_pattern": "Aus Ihrem Ticket gelesen. Bitte prüfen Sie die Angaben.",
     "notSupported": "Diese App deckt derzeit Abflüge von Wien (VIE) und Košice (KSC) ab.",
-    "required": "Bitte füllen Sie dieses Feld aus"
+    "required": "Bitte füllen Sie dieses Feld aus",
+    "cancelReading": "Abbrechen"
   },
   "status": {
     "on_time": "Pünktlich",
@@ -225,7 +226,12 @@
     "s3": "Wo kann ich mein Gepäck aufbewahren lassen?",
     "s4": "Wie komme ich ins Stadtzentrum?",
     "you": "Sie",
-    "airportSays": "Flughafeninformation"
+    "airportSays": "Flughafeninformation",
+    "f1": "Wie ist der Status meines Flugs?",
+    "f2": "Wann beginnt das Boarding?",
+    "f3": "Zu welchem Gate muss ich?",
+    "f4": "Was ist, wenn mein Flug Verspätung hat?",
+    "yourTicket": "Ihr Ticket"
   },
   "staff": {
     "title": "Mit Personal sprechen",
@@ -330,5 +336,13 @@
   },
   "staffSide": {
     "typeHere": "Bitte schreiben Sie Ihre Antwort hier"
+  },
+  "trip": {
+    "back": "Zurück zum Start",
+    "change": "Flug ändern",
+    "confirmTitle": "Mit einem anderen Flug neu beginnen?",
+    "confirmBody": "Damit werden Ihr Flug und Ihr Reiseplan von diesem Gerät entfernt. Ihre Flughafenauswahl bleibt erhalten.",
+    "confirmYes": "Ja, neu beginnen",
+    "confirmNo": "Meinen Flug behalten"
   }
 }

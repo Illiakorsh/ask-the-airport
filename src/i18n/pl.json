@@ -45,7 +45,8 @@
     "foundBy_llm": "Odczytane z biletu przez AI. Proszę to sprawdzić.",
     "foundBy_pattern": "Odczytane z biletu. Proszę to sprawdzić.",
     "notSupported": "Aplikacja obejmuje obecnie odloty z Wiednia (VIE) i Koszyc (KSC).",
-    "required": "Proszę wypełnić to pole"
+    "required": "Proszę wypełnić to pole",
+    "cancelReading": "Anuluj"
   },
   "status": {
     "on_time": "Planowo",
@@ -225,7 +226,12 @@
     "s3": "Gdzie mogę zostawić bagaż?",
     "s4": "Jak dojechać do centrum miasta?",
     "you": "Ty",
-    "airportSays": "Informacje lotniska"
+    "airportSays": "Informacje lotniska",
+    "f1": "Jaki jest status mojego lotu?",
+    "f2": "Kiedy zaczyna się boarding?",
+    "f3": "Do którego wyjścia mam iść?",
+    "f4": "Co, jeśli mój lot jest opóźniony?",
+    "yourTicket": "Bilet"
   },
   "staff": {
     "title": "Rozmowa z obsługą",
@@ -327,5 +333,13 @@
     "tooFarWalk": "Za daleko na pieszo (≈ {min} min)",
     "transitInfo": "{name} jedzie na lotnisko z przystanku {from}.",
     "transitNoRide": "Przewoźnik nie podaje czasu przejazdu, więc nie możemy go oszacować. Proszę sprawdzić dokładne połączenie w Google Maps i ustawić czas samodzielnie. Do tego czasu liczymy {min} min."
+  },
+  "trip": {
+    "back": "Wróć do początku",
+    "change": "Zmień lot",
+    "confirmTitle": "Zacząć od nowa z innym lotem?",
+    "confirmBody": "Spowoduje to usunięcie lotu i planu podróży z tego urządzenia. Wybór lotniska pozostanie.",
+    "confirmYes": "Tak, zacznij od nowa",
+    "confirmNo": "Zachowaj mój lot"
   }
 }

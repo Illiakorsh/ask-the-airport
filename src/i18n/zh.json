@@ -45,7 +45,8 @@
     "foundBy_llm": "由 AI 从您的机票中读取，请核对。",
     "foundBy_pattern": "已从您的机票中读取，请核对。",
     "notSupported": "本应用目前只支持从维也纳（VIE）和科希策（KSC）出发的航班。",
-    "required": "请填写此项"
+    "required": "请填写此项",
+    "cancelReading": "取消"
   },
   "status": {
     "on_time": "准点",
@@ -225,7 +226,12 @@
     "s3": "我可以在哪里寄存行李？",
     "s4": "怎么去市中心？",
     "you": "您",
-    "airportSays": "机场信息"
+    "airportSays": "机场信息",
+    "f1": "我的航班状态如何？",
+    "f2": "什么时候开始登机？",
+    "f3": "我应该去哪个登机口？",
+    "f4": "如果我的航班延误怎么办？",
+    "yourTicket": "您的机票"
   },
   "staff": {
     "title": "与工作人员沟通",
@@ -327,5 +333,13 @@
     "tooFarWalk": "太远，不适合步行（≈ {min} 分钟）",
     "transitInfo": "{name} 从 {from} 开往机场。",
     "transitNoRide": "运营方未公布乘车时长，因此我们无法估算。请使用 Google 地图查询准确的线路，并自行设置时间。在此之前，我们按 {min} 分钟计划。"
+  },
+  "trip": {
+    "back": "返回开始",
+    "change": "更换航班",
+    "confirmTitle": "要用另一个航班重新开始吗？",
+    "confirmBody": "这会从本设备上删除您的航班和出行计划。您选择的机场会保留。",
+    "confirmYes": "是，重新开始",
+    "confirmNo": "保留我的航班"
   }
 }

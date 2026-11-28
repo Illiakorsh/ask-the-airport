@@ -45,7 +45,8 @@
     "foundBy_llm": "Biletinizden yapay zekâ ile okundu. Lütfen kontrol edin.",
     "foundBy_pattern": "Biletinizden okundu. Lütfen kontrol edin.",
     "notSupported": "Bu uygulama şu anda yalnızca Viyana (VIE) ve Koşice (KSC) kalkışlı uçuşları kapsıyor.",
-    "required": "Lütfen bu alanı doldurun"
+    "required": "Lütfen bu alanı doldurun",
+    "cancelReading": "İptal"
   },
   "status": {
     "on_time": "Zamanında",
@@ -225,7 +226,12 @@
     "s3": "Bagajımı nereye bırakabilirim?",
     "s4": "Şehir merkezine nasıl giderim?",
     "you": "Siz",
-    "airportSays": "Havalimanı bilgisi"
+    "airportSays": "Havalimanı bilgisi",
+    "f1": "Uçuşumun durumu nedir?",
+    "f2": "Biniş ne zaman başlıyor?",
+    "f3": "Hangi kapıya gitmeliyim?",
+    "f4": "Uçuşum rötar yaparsa ne olur?",
+    "yourTicket": "Biletiniz"
   },
   "staff": {
     "title": "Görevliyle konuş",
@@ -327,5 +333,13 @@
     "tooFarWalk": "Yürümek için çok uzak (≈ {min} dk)",
     "transitInfo": "{name} havalimanına gider, kalkış: {from}.",
     "transitNoRide": "İşletmeci yolculuğun ne kadar sürdüğünü yayımlamıyor, bu yüzden tahmin edemiyoruz. Kesin bağlantı için Google Haritalar'ı kullanın ve süreyi kendiniz ayarlayın. O zamana kadar {min} dk ile planlıyoruz."
+  },
+  "trip": {
+    "back": "Başa dön",
+    "change": "Uçuşu değiştir",
+    "confirmTitle": "Başka bir uçuşla baştan başlamak ister misiniz?",
+    "confirmBody": "Bu işlem uçuşunuzu ve seyahat planınızı bu cihazdan kaldırır. Havalimanı seçiminiz korunur.",
+    "confirmYes": "Evet, baştan başla",
+    "confirmNo": "Uçuşumu koru"
   }
 }

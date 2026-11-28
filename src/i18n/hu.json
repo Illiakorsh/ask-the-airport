@@ -45,7 +45,8 @@
     "foundBy_llm": "Mesterséges intelligencia olvasta be a jegyéről. Kérjük, ellenőrizze.",
     "foundBy_pattern": "A jegyéről olvastuk be. Kérjük, ellenőrizze.",
     "notSupported": "Az alkalmazás jelenleg a bécsi (VIE) és a kassai (KSC) indulásokat ismeri.",
-    "required": "Kérjük, töltse ki ezt a mezőt"
+    "required": "Kérjük, töltse ki ezt a mezőt",
+    "cancelReading": "Mégse"
   },
   "status": {
     "on_time": "Menetrend szerint",
@@ -225,7 +226,12 @@
     "s3": "Hol hagyhatom a csomagomat?",
     "s4": "Hogyan jutok el a belvárosba?",
     "you": "Ön",
-    "airportSays": "Repülőtéri információ"
+    "airportSays": "Repülőtéri információ",
+    "f1": "Mi a járatom állapota?",
+    "f2": "Mikor kezdődik a beszállás?",
+    "f3": "Melyik kapuhoz kell mennem?",
+    "f4": "Mi a teendő, ha a járatom késik?",
+    "yourTicket": "Az Ön jegye"
   },
   "staff": {
     "title": "Beszéljen a személyzettel",
@@ -327,5 +333,13 @@
     "tooFarWalk": "Túl messze gyalog (≈ {min} perc)",
     "transitInfo": "{name} a repülőtérre megy, indulás: {from}.",
     "transitNoRide": "Az üzemeltető nem teszi közzé a menetidőt, ezért nem tudjuk megbecsülni. Pontos csatlakozásért használja a Google Térképet, és állítsa be az időt saját maga. Addig {min} perccel számolunk."
+  },
+  "trip": {
+    "back": "Vissza az elejére",
+    "change": "Járat módosítása",
+    "confirmTitle": "Újrakezdi egy másik járattal?",
+    "confirmBody": "Ezzel törli a járatát és az utazási tervét erről az eszközről. A kiválasztott repülőtér megmarad.",
+    "confirmYes": "Igen, újrakezdem",
+    "confirmNo": "Megtartom a járatomat"
   }
 }
