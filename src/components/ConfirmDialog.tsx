@@ -25,7 +25,7 @@ export function ConfirmDialog({
     return () => window.removeEventListener("keydown", onKey);
   }, [onCancel]);
   return (
-    <div className="fade-in fixed inset-0 z-[60] flex items-end justify-center bg-black/55 p-4 sm:items-center" onClick={onCancel}>
+    <div className="fade-in absolute inset-0 z-[60] flex items-end justify-center bg-black/55 p-4 sm:items-center" onClick={onCancel}>
       <div
         role="alertdialog"
         aria-modal="true"

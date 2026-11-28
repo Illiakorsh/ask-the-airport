@@ -245,8 +245,7 @@ export function MapTab({
   return (
     <div
       ref={wrap}
-      className="fixed inset-x-0 z-10 mx-auto w-full max-w-[440px] overflow-hidden bg-card-2"
-      style={{ top: "var(--hdr, 64px)", bottom: "var(--nav, 64px)" }}
+      className="absolute inset-0 z-10 overflow-hidden bg-card-2"
       data-map-tab
     >
       <h1 className="sr-only">{t("map.title", { airport: name })}</h1>

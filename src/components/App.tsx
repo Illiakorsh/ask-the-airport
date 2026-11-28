@@ -110,7 +110,7 @@ function Shell({ locale, setLocale, ready }: { locale: Locale; setLocale: (l: Lo
     if (id === "map") setMapFocus(null);
     setTab(id);
     navTo({ tab: id });
-    window.scrollTo({ top: 0 });
+    mainRef.current?.scrollTo({ top: 0 });
   };
 
   /** Start over: clear ticket, flight scenario and route state; keep the airport choice and preferences. */
@@ -123,7 +123,7 @@ function Shell({ locale, setLocale, ready }: { locale: Locale; setLocale: (l: Lo
     setTab("trip");
     setDraftOpen(false);
     navTo({ ticket: false, tab: "trip", draft: false });
-    window.scrollTo({ top: 0 });
+    mainRef.current?.scrollTo({ top: 0 });
   }
 
   // Hidden demo control: ?demo=1 turns it on, ?demo=0 turns it off.
@@ -165,27 +165,39 @@ function Shell({ locale, setLocale, ready }: { locale: Locale; setLocale: (l: Lo
     } catch {}
   }
 
-  // Header and tab-strip heights as CSS variables, so the map can fill exactly the space between them.
+  // The shell is exactly the visible viewport: only <main> scrolls. On phones the visible height follows
+  // the on-screen keyboard (visualViewport), and the tab strip steps aside while a text field is focused.
   const rootRef = useRef<HTMLDivElement>(null);
-  const headerRef = useRef<HTMLElement>(null);
-  const navRef = useRef<HTMLElement>(null);
+  const mainRef = useRef<HTMLElement>(null);
+  const [typing, setTyping] = useState(false);
   useEffect(() => {
+    const isText = (el: EventTarget | null) =>
+      el instanceof HTMLTextAreaElement || (el instanceof HTMLInputElement && !["button", "checkbox", "radio", "range", "file", "submit"].includes(el.type));
+    const vv = window.visualViewport;
+    const html = document.documentElement;
     const set = () => {
-      const r = rootRef.current;
-      if (!r || !headerRef.current || !navRef.current) return;
-      r.style.setProperty("--hdr", `${Math.round(headerRef.current.getBoundingClientRect().bottom)}px`);
-      r.style.setProperty("--nav", `${Math.round(window.innerHeight - navRef.current.getBoundingClientRect().top)}px`);
+      if (!vv) return;
+      html.style.setProperty("--app-h", `${Math.round(vv.height)}px`);
+      html.style.setProperty("--app-top", `${Math.round(vv.offsetTop)}px`);
+      // Keyboard opened or closed: keep the field being typed in visible inside the content area.
+      const el = document.activeElement;
+      if (el instanceof HTMLElement && isText(el)) requestAnimationFrame(() => el.scrollIntoView({ block: "nearest" }));
     };
     set();
-    const ro = new ResizeObserver(set);
-    if (headerRef.current) ro.observe(headerRef.current);
-    if (navRef.current) ro.observe(navRef.current);
-    window.addEventListener("resize", set);
+    vv?.addEventListener("resize", set);
+    vv?.addEventListener("scroll", set);
+    const coarse = matchMedia("(pointer: coarse)");
+    const onIn = (e: FocusEvent) => coarse.matches && isText(e.target) && setTyping(true);
+    const onOut = () => setTyping(false);
+    document.addEventListener("focusin", onIn);
+    document.addEventListener("focusout", onOut);
     return () => {
-      ro.disconnect();
-      window.removeEventListener("resize", set);
+      vv?.removeEventListener("resize", set);
+      vv?.removeEventListener("scroll", set);
+      document.removeEventListener("focusin", onIn);
+      document.removeEventListener("focusout", onOut);
     };
-  }, [ready]);
+  }, []);
 
   const passProps = {
     ticket: ticket!,
@@ -198,9 +210,11 @@ function Shell({ locale, setLocale, ready }: { locale: Locale; setLocale: (l: Lo
   };
 
   return (
-    <div ref={rootRef} className="mx-auto flex min-h-dvh w-full max-w-[440px] flex-col bg-surface shadow-[0_0_0_1px_var(--line),0_20px_60px_rgb(0_0_0/0.18)] md:my-6 md:min-h-[calc(100dvh-3rem)] md:rounded-[28px] md:overflow-hidden">
+    /* Phones: the shell fills the visible viewport. Tablet and desktop: a static phone frame, centred. */
+    <div className="app-stage">
+    <div ref={rootRef} className="app-frame relative flex flex-col overflow-hidden bg-surface" data-typing={typing || undefined}>
       {/* App bar on the desk; on tabs other than the trip it also carries the folded pass stub. */}
-      <header ref={headerRef} className="sticky top-0 z-30 bg-surface/85 backdrop-blur-md">
+      <header className="relative z-30 shrink-0 bg-surface">
         <div className="flex items-center gap-2 px-4 pt-[max(env(safe-area-inset-top),0.75rem)] pb-2.5">
           {ticket ? (
             /* The back arrow leaves the trip ("Change flight", with confirmation). */
@@ -232,7 +246,12 @@ function Shell({ locale, setLocale, ready }: { locale: Locale; setLocale: (l: Lo
         {ticket && ready && tab !== "trip" ? <PassStub ticket={ticket} status={st} airport={profile} onOpen={() => goTab("trip")} /> : null}
       </header>
 
-      <main className={`flex-1 px-4 pt-2 ${tab === "map" && ready ? "pb-0" : "pb-28"}`}>
+      {/* The only scrolling area. The map tab fills it exactly instead. */}
+      <main
+        ref={mainRef}
+        className={`relative min-h-0 flex-1 overscroll-contain ${tab === "map" && ready ? "overflow-hidden" : "overflow-y-auto px-4 pt-2 pb-6"}`}
+        data-scroll-area
+      >
         {!ready ? (
           <Splash label={t("common.loading")} name={t("app.name")} />
         ) : tab === "trip" ? (
@@ -324,9 +343,8 @@ function Shell({ locale, setLocale, ready }: { locale: Locale; setLocale: (l: Lo
 
       {/* Printed tab strip: the active tab is marked with the accent bar and filled icon tile. */}
       <nav
-        ref={navRef}
         aria-label="Main"
-        className="fixed inset-x-0 bottom-0 z-40 mx-auto w-full max-w-[440px] border-t border-line bg-card pb-[env(safe-area-inset-bottom)] shadow-[0_-10px_30px_-18px_rgb(0_0_0/0.45)] md:bottom-6 md:rounded-b-[28px]"
+        className={`relative z-40 shrink-0 border-t border-line bg-card pb-[env(safe-area-inset-bottom)] shadow-[0_-10px_30px_-18px_rgb(0_0_0/0.45)] md:pb-0 ${typing ? "hidden" : ""}`}
       >
         <ul className="grid grid-cols-4">
           {([
@@ -371,6 +389,7 @@ function Shell({ locale, setLocale, ready }: { locale: Locale; setLocale: (l: Lo
           setClockOffset={setClockOffset}
         />
       ) : null}
+    </div>
     </div>
   );
 }

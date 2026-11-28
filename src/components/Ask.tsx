@@ -186,7 +186,7 @@ export function Ask({
           e.preventDefault();
           ask(q);
         }}
-        className="paper sticky bottom-24 flex gap-2 border-2 border-ink p-2"
+        className="paper sticky bottom-2 flex gap-2 border-2 border-ink p-2"
       >
         <label htmlFor="ask-input" className="sr-only">
           {t("ask.placeholder")}
