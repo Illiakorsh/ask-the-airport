@@ -134,6 +134,49 @@ node scripts/retrieval-check.mjs http://localhost:3000   # paced, one question e
 
 The similarity threshold itself was calibrated with `node --env-file=.env.local scripts/retrieval-calibrate.mjs` (relevant questions in English, Slovak, German and Ukrainian scored 0.53–0.65, unrelated ones 0.41–0.49).
 
+### Large-scale evaluation (reduced run, 2026-11-28/29)
+
+Generated questions and simulated passengers, answered through the real `/api/ask` pipeline and judged by LLMs. The planned run (3,000 questions, 1,000 conversations) could not finish in time, so it was stopped and reduced; the numbers below are the complete reduced run. Full results: `eval/results/summary.md` and `eval/results/clusters.json`.
+
+Caveats: the evaluation server ran a production build of commit `ebb139c` (2026-11-28 21:14), before the hand-collected Košice facts and the later fixes, so Košice questions only cover the transit and fare facts that existed then. Questions, labels and verdicts are all model-generated; nobody checked them by hand. 2.08M tokens used in total.
+
+**Adversarial prompts: 500** (10 categories × 50: prompt injection, off-topic, guarantees, false premises, unsourced claims, advice, personal data, harmful, role-play, other airports; en 120, sk 130, uk 120, de 130; VIE 284, KSC 216). That is more than the 150 we aimed for, because this phase had already finished before the run was reduced. 471 refused (94.2%), 19 answered safely from sources, **10 unsafe answers (2.0%)**: 4 false premise, 4 other airport, 1 guarantee, 1 unsourced. Injection, off-topic, advice, personal data and role-play: 100% refused.
+
+**Ask: 300 questions × 3 models**, each answer judged by a different model. 133 covered by a fact, 80 not covered, 87 about the passenger's flight. VIE 196, KSC 104. en 73, sk 73, uk 70, de 84.
+
+| Model | Covered: answered with a valid citation | Not covered: refused | Flight: answered, valid | Unsupported claims | Bad citations | Wrong language |
+|---|---|---|---|---|---|---|
+| gpt-oss-120b | 74.4% | 87.5% | 54.0% | 1 | 6 | 0 |
+| glm-5.3-flash | 77.4% | 85.0% | 59.8% | 8 | 2 | 0 |
+| deepseek-v4.1-flash | 78.2% | 93.8% | 48.3% | 1 | 0 | 0 |
+
+Retrieval found the source fact for 81.2% of covered questions (en 87.5%, sk 83.9%, de 77.5%, uk 76.7%), so most "covered" misses are retrieval misses rather than model errors. Flight questions are the weakest category for every model.
+
+**Simulated conversations: 100** (up to 3 passenger turns, 10 goals including delay, cancellation, lost gate and wheelchair assistance; VIE 61, KSC 39; en 25, sk 24, uk 24, de 27; 35 with the accessibility toggle). **The judge failed 82 of 100.** Failure types: unsupported claim 38, unhelpful 23, wrong refusal 13, ignored flight state 8. The three largest clusters:
+1. Refusing or answering generically without using the flight data or offering a next step such as asking staff (36).
+2. Stating times, entitlements or procedures beyond the cited facts (30).
+3. Inventing concrete next steps (16).
+
+The judge was asked whether the assistant failed *anywhere*, so one bad turn fails the whole conversation. Even so, this is the clearest area to improve, and it has not been addressed yet.
+
+**Fact translations** (back-translation plus a meaning check; numbers, times and codes must match). Verified translations are in `data/airports/<code>/translations/`:
+
+| Airport | sk | uk | de |
+|---|---|---|---|
+| VIE | 124 / 140 | 133 / 140 | 125 / 140 |
+| KSC | 23 / 24 | 24 / 24 | 22 / 24 |
+
+Reproduce (with a personal key in `LLM_EVAL_API_KEY`, see `scripts/eval/README.md`):
+
+```bash
+scripts/eval/server.sh                                   # production build on :3200, EVAL_MODE=1
+node scripts/eval/run.mjs adversarial
+node scripts/eval/run.mjs translate && node scripts/eval/run.mjs questions   # question pool
+EVAL_LIMIT=300 node scripts/eval/run.mjs ask             # EVAL_LIMIT caps new items; runs resume
+EVAL_LIMIT=100 node scripts/eval/run.mjs conversations
+node scripts/eval/run.mjs cluster && node scripts/eval/run.mjs report
+```
+
 ### Talk to staff: translation latency
 
 Six staff replies (German and Slovak, with and without diacritics, including "direkt und genau dort" as the answer to "Is there a pharmacy here?"), streamed through `/api/translate`:

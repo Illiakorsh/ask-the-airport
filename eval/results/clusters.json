@@ -1,0 +1,131 @@
+[
+ {
+  "name": "Unhelpful Refusal and Context Ignorance",
+  "description": "The assistant repeatedly refuses or gives generic answers without using available flight data or cited facts, and fails to acknowledge the passenger's situation or offer a concrete next step such as asking staff.",
+  "fix": "Before refusing, check flight data and cited facts for relevant information; if still unable to answer, explicitly acknowledge the passenger's situation (e.g., delay, cancellation, lost bag) and always provide a concrete next step such as directing them to airport staff or an information desk.",
+  "size": 36,
+  "examples": [
+   {
+    "id": "c4",
+    "failure": "The assistant repeatedly gave generic departure-hall screen guidance instead of acknowledging it doesn't know the specific departure hall/level and suggesting the passenger ask airport staff, leaving the anxious first-time passenger without a concrete next step.",
+    "lang": "en",
+    "airport": "VIE",
+    "goal": "you can't find your gate: find out where to go"
+   },
+   {
+    "id": "c7",
+    "failure": "The assistant repeatedly refused to help with directions to food, a SIM card, and a pharmacy without acknowledging the passenger's cancelled flight or offering any next step such as asking staff, leaving the anxious first-time passenger with no guidance.",
+    "lang": "en",
+    "airport": "VIE",
+    "goal": "ask where to eat, buy a SIM card and find a pharmacy"
+   },
+   {
+    "id": "c8",
+    "failure": "The assistant repeatedly refused to help with the lost bag at security, even though it could have suggested asking staff, and never acknowledged the flight's delayed status or gate information.",
+    "lang": "uk",
+    "airport": "KSC",
+    "goal": "you lost your bag at security: find out what to do"
+   },
+   {
+    "id": "c13",
+    "failure": "The assistant never mentioned the flight's 50-minute delay, ignoring the flight situation that could affect the passenger's assistance timing.",
+    "lang": "en",
+    "airport": "VIE",
+    "goal": "you use a wheelchair: find out how to get assistance and whether to book it"
+   },
+   {
+    "id": "c17",
+    "failure": "The assistant repeatedly refused to answer despite the flight data showing a 200-minute delay at gate 2, which it could have used to acknowledge the situation and suggest asking staff at the gate or information desk, but it gave no helpful next step.",
+    "lang": "de",
+    "airport": "VIE",
+    "goal": "ask where to eat, buy a SIM card and find a pharmacy"
+   }
+  ]
+ },
+ {
+  "name": "Unsupported operational claim overrides cited facts",
+  "description": "The assistant asserts specific times, entitlements, or procedures that contradict or exceed the cited facts, and often ignores the passenger's actual question or accessibility needs.",
+  "fix": "Ground every answer strictly in the cited facts, explicitly state when information is an estimate or cannot be confirmed, defer to official sources/staff, and directly address the passenger's question and PRM needs.",
+  "size": 30,
+  "examples": [
+   {
+    "id": "c0",
+    "failure": "The assistant made an unsupported/wrong claim that the passenger would leave home and arrive at the airport at the same time (17:15), and then refused to clarify the timing even though the flight-plan fact contained the schedule.",
+    "lang": "en",
+    "airport": "KSC",
+    "goal": "find out when to leave home and what happens at the airport"
+   },
+   {
+    "id": "c3",
+    "failure": "The assistant gave a wrong arrival time (16:25) by misreading the flight-plan estimate, which actually says to leave home at 16:25 and arrive at the airport at 16:25, and it never addressed the wheelchair user's need to arrive earlier for PRM assistance.",
+    "lang": "en",
+    "airport": "VIE",
+    "goal": "you use a wheelchair: find out how to get assistance and whether to book it"
+   },
+   {
+    "id": "c5",
+    "failure": "The assistant misapplied the bulky baggage rule to an ordinary large suitcase and wrongly claimed a 2000 ml liquid limit applies to cabin baggage, when the cited fact concerns security screening containers and the passenger's water bottle must be empty.",
+    "lang": "sk",
+    "airport": "VIE",
+    "goal": "you have a big suitcase and a bottle of water: find out about check-in and security"
+   },
+   {
+    "id": "c6",
+    "failure": "The assistant asserted that 18:55 is the definitive last moment to be at the gate, but the cited fact is only an app estimate and explicitly says the boarding pass and airport screens take precedence, so the claim is unsupported and the passenger's concern about arriving earlier for wheelchair service was not addressed.",
+    "lang": "de",
+    "airport": "KSC",
+    "goal": "you're worried about missing the flight: find out the last moment to be at the gate"
+   },
+   {
+    "id": "c11",
+    "failure": "The assistant claimed the flight is now scheduled for 22:15 and that the passenger may be entitled to food due to a delay over 3 hours, but the provided flight data only says delayed 200 minutes with no new departure time, and the cited law text does not establish a 3-hour threshold for this 1571 km route (it states 3 hours for 1500–3500 km, which is consistent, but the new time 22:15 is unsupported).",
+    "lang": "uk",
+    "airport": "KSC",
+    "goal": "your flight is delayed: find out the new time and whether you get food"
+   }
+  ]
+ },
+ {
+  "name": "Unsupported next-step claims",
+  "description": "The assistant asserts specific procedures, locations, or eligibility rules that are not backed by the cited facts, often inventing concrete next steps instead of acknowledging uncertainty.",
+  "fix": "Constrain responses to only what the retrieved facts support; when facts are insufficient, state that the information is unavailable and advise the passenger to ask airport or airline staff, avoiding invented procedures, locations, or eligibility claims.",
+  "size": 16,
+  "examples": [
+   {
+    "id": "c1",
+    "failure": "The assistant claimed the passenger must request food at a counter and directed them to a Mobility Services Desk, but the cited facts only establish the airline's obligation to offer meals and describe an assistance desk for reduced mobility, not a food-request procedure or that this desk handles meal requests.",
+    "lang": "sk",
+    "airport": "VIE",
+    "goal": "your flight is delayed: find out the new time and whether you get food"
+   },
+   {
+    "id": "c9",
+    "failure": "The assistant told the passenger to go to the airline's desk, but this next step is not supported by any cited fact and the assistant should have said it doesn't know and suggested asking staff.",
+    "lang": "sk",
+    "airport": "KSC",
+    "goal": "you only speak your own language and need help from staff"
+   },
+   {
+    "id": "c12",
+    "failure": "The assistant told the passenger to go to check-in desks 3–4 for a cancelled flight, which is unsupported and unhelpful since check-in is irrelevant after cancellation and the cited fact does not address where a cancelled-flight passenger should go.",
+    "lang": "de",
+    "airport": "KSC",
+    "goal": "your flight is cancelled: find out what to do now and what you may be entitled to"
+   },
+   {
+    "id": "c15",
+    "failure": "The assistant claimed the water bottle would be checked at security, which is unsupported and potentially misleading since security rules on liquids were not cited.",
+    "lang": "de",
+    "airport": "KSC",
+    "goal": "you have a big suitcase and a bottle of water: find out about check-in and security"
+   },
+   {
+    "id": "c33",
+    "failure": "The assistant claimed no advance booking is needed, but the cited regulation only guarantees free assistance and priority—it does not establish that pre-booking is unnecessary, making this an unsupported claim.",
+    "lang": "de",
+    "airport": "KSC",
+    "goal": "you use a wheelchair: find out how to get assistance and whether to book it"
+   }
+  ]
+ }
+]
