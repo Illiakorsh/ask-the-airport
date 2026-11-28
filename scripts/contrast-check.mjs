@@ -40,6 +40,11 @@ const PAIRS = [
   ["link", "link-soft", 4.5, "gate-changed stamp fill"],
   ["ink", "link-soft", 4.5, "assistance card text"],
   ["ink", "sign-soft", 4.5, "notes on accent tint"],
+  ["ink", "card", 4.5, "native select options, inputs, language menu"],
+  ["card", "ink", 4.5, "selected option, active language-menu row"],
+  ["muted", "card", 4.5, "placeholders, language codes in the menu"],
+  ["ink", "card-2", 4.5, "autofilled fields"],
+  ["ink", "surface", 4.5, "date and time picker text on the desk"],
   ["edge", "card", 3, "form field borders"],
   ["sign", "surface", 3, "accent bar on the tab strip"],
 ];

@@ -6,7 +6,8 @@ import { FULL_REFS, isFullAirport, profileFor, type AirportRef } from "@/lib/air
 import { useFlightStatus, useNow, useStored } from "@/lib/hooks";
 import { DEFAULT_TRAVEL, type TravelState } from "@/lib/travel";
 import { formatClock } from "@/lib/time";
-import { I18nProvider, LOCALES, isOfferedLocale, useI18n } from "@/i18n";
+import { I18nProvider, isOfferedLocale, useI18n } from "@/i18n";
+import { LanguageMenu } from "./LanguageMenu";
 import { Home } from "./Home";
 import { Trip } from "./Trip";
 import { DemoPanel } from "./DemoPanel";
@@ -218,26 +219,7 @@ function Shell({ locale, setLocale, ready }: { locale: Locale; setLocale: (l: Lo
             </span>
           )}
           <span className="display flex-1 truncate text-[20px] font-extrabold">{t("app.name")}</span>
-          <label className="sr-only" htmlFor="lang">
-            {t("app.language")}
-          </label>
-          {/* Shows the short code; the native select (transparent, on top) lists full language names. */}
-          <div className="relative flex min-h-10 items-center gap-1.5 rounded-full border-2 border-line bg-card/70 px-3 text-[15px] font-extrabold">
-            <Icon name="globe" size={18} />
-            <span aria-hidden>{locale.toUpperCase()}</span>
-            <select
-              id="lang"
-              value={locale}
-              onChange={(e) => setLocale(e.target.value as Locale)}
-              className="absolute inset-0 h-full w-full cursor-pointer opacity-0"
-            >
-              {LOCALES.map((l) => (
-                <option key={l.code} value={l.code} className="text-black">
-                  {l.label}
-                </option>
-              ))}
-            </select>
-          </div>
+          <LanguageMenu locale={locale} setLocale={setLocale} label={t("app.language")} />
           <button
             type="button"
             onClick={toggleTheme}

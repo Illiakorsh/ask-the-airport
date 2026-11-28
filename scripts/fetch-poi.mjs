@@ -35,6 +35,12 @@ for (const [i, code] of codes.entries()) {
     failed.push(code);
     continue;
   }
+  // Too few points means the aerodrome was not matched (e.g. missing iata tag): keep the live route instead.
+  if (out.pois.length < 10) {
+    console.error(`${code}: only ${out.pois.length} points, not written`);
+    failed.push(code);
+    continue;
+  }
   const file = FULL.includes(code) ? `data/airports/${code.toLowerCase()}/poi.json` : `data/airports/poi/${code}.json`;
   mkdirSync(file.slice(0, file.lastIndexOf("/")), { recursive: true });
   // Keep a hand-set simulated position (see AIRPORT_PROFILES) by never writing it here; the app prefers the profile's.

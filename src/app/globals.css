@@ -93,6 +93,50 @@ body {
   -webkit-tap-highlight-color: transparent;
 }
 
+/*
+ * Native controls follow the theme. color-scheme (set on :root and .dark above) makes the browser draw
+ * dropdown lists, date and time pickers, scrollbars and the search clear button in light or dark; the
+ * rules below give options, placeholders, autofill and selection our own colours so nothing ends up as
+ * dark text on a dark list. Pairs are listed in scripts/contrast-check.mjs.
+ */
+select,
+input,
+textarea {
+  color-scheme: inherit;
+  accent-color: var(--sign);
+}
+select option,
+select optgroup {
+  background-color: var(--card);
+  color: var(--ink);
+}
+select option:checked {
+  background-color: var(--ink);
+  color: var(--card);
+}
+::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+textarea:-webkit-autofill {
+  -webkit-text-fill-color: var(--ink);
+  caret-color: var(--ink);
+  box-shadow: 0 0 0 1000px var(--card-2) inset;
+  transition: background-color 9999s;
+}
+::selection {
+  background: var(--ink);
+  color: var(--card);
+}
+input[type="date"]::-webkit-calendar-picker-indicator,
+input[type="time"]::-webkit-calendar-picker-indicator {
+  opacity: 0.85;
+  cursor: pointer;
+}
+
 :focus-visible {
   outline: 3px solid var(--link);
   outline-offset: 2px;
