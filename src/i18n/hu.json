@@ -1,1 +1,285 @@
-{}
+{
+  "app": {
+    "name": "Ask the Airport",
+    "tagline": "A bejárati ajtótól a beszállókapuig, lépésről lépésre.",
+    "language": "Nyelv",
+    "theme": "Megjelenés",
+    "themeLight": "Világos",
+    "themeDark": "Sötét"
+  },
+  "nav": {
+    "trip": "Az utam",
+    "ask": "Kérdezzen",
+    "staff": "Beszéljen a személyzettel"
+  },
+  "airport": {
+    "choose": "Melyik repülőtérről indul?",
+    "VIE": "Bécs",
+    "KSC": "Kassa",
+    "VIEfull": "Bécsi nemzetközi repülőtér",
+    "KSCfull": "Kassai nemzetközi repülőtér"
+  },
+  "home": {
+    "title": "Az Ön járata, érthetően",
+    "lead": "Adja meg a jegyét, és megmondjuk, mikor induljon el otthonról, és mit tegyen az egyes lépéseknél.",
+    "upload": "Jegy hozzáadása (PDF)",
+    "uploadHint": "Beszállókártya vagy e-jegy",
+    "privacy": "A jegyét csak a memóriában olvassuk be, és soha nem tároljuk. A nevét nem olvassuk be.",
+    "orType": "Nincs PDF? Írja be a járatát",
+    "flightNumber": "Járatszám",
+    "flightNumberHint": "Betűk és számok a jegyén, például OS712",
+    "date": "Dátum",
+    "departureTime": "Indulási idő",
+    "destination": "Úti cél (repülőtér kódja, nem kötelező)",
+    "destinationHint": "3 betű a jegyén, például LTN a London Luton esetén",
+    "bags": "Van feladandó bőröndje?",
+    "bagsYes": "Igen",
+    "bagsNo": "Nincs, csak kézipoggyász",
+    "bagsUnknown": "Nem tudom",
+    "continue": "Tervem megjelenítése",
+    "sample": "Mintajárat kipróbálása",
+    "sampleHint": "Kassa → London, indulás kb. 2 óra múlva",
+    "reading": "Beolvassuk a jegyét…",
+    "readFailed": "Nem tudtuk beolvasni ezt a fájlt. Kérjük, írja be a járatát.",
+    "checkDetails": "Kérjük, ellenőrizze, mit találtunk",
+    "foundBy_llm": "Mesterséges intelligencia olvasta be a jegyéről. Kérjük, ellenőrizze.",
+    "foundBy_pattern": "A jegyéről olvastuk be. Kérjük, ellenőrizze.",
+    "notSupported": "Az alkalmazás jelenleg a bécsi (VIE) és a kassai (KSC) indulásokat ismeri.",
+    "required": "Kérjük, töltse ki ezt a mezőt"
+  },
+  "status": {
+    "on_time": "Menetrend szerint",
+    "delayed": "Késik",
+    "cancelled": "Törölve",
+    "boarding": "Beszállás",
+    "departed": "Elindult",
+    "unknown": "Nincs élő állapot",
+    "gate": "Kapu",
+    "gateTbd": "még nincs",
+    "updated": "frissítve {time}",
+    "checked": "ellenőrizve {time}",
+    "departs": "Indul",
+    "newTime": "Új időpont",
+    "source": "Állapot forrása",
+    "noLive": "Ehhez a járathoz nincs élő állapotunk. Az alábbi időpontok a jegyéről származnak. Figyelje a repülőtéri indulási kijelzőket.",
+    "board": "Hivatalos indulási tábla",
+    "unavailable": "Élő állapot nem elérhető",
+    "unavailableSince": "Élő állapot nem elérhető · utolsó frissítés {time}",
+    "delayedBy": "+{min} perc"
+  },
+  "banner": {
+    "delayed": "Járata {min} percet késik. Új indulási idő: {time}. A tervét frissítettük.",
+    "gate": "Kapuváltozás: most a {gate} kapu (korábban {old}).",
+    "cancelled": "Járatát törölték. Most ezt tegye.",
+    "back": "Járata állapota megváltozott: {status}.",
+    "dismiss": "Rendben, értem"
+  },
+  "timeline": {
+    "title": "Az Ön terve",
+    "now": "Most",
+    "next": "Következő",
+    "done": "Kész",
+    "whatHappens": "Mi történik itt?",
+    "estimate": "Az idő a mi becslésünk, ha teheti, számoljon ráhagyással.",
+    "beforeStart": "Egyelőre nem kell semmit tennie. Az első lépés ekkor jön: {time}.",
+    "after": "A kapuja bezárt.",
+    "travel": "Utazási idő a repülőtérig",
+    "travelMin": "{min} perc",
+    "assistanceToggle": "Kerekesszéket használok vagy segítségre van szükségem",
+    "assistanceOn": "A segítségnyújtási terv be van kapcsolva. Több időt és egy segítségnyújtási lépést adtunk hozzá.",
+    "sourceEstimate": "Ask the Airport becslés",
+    "forget": "Járat eltávolítása"
+  },
+  "steps": {
+    "leave_home": {
+      "title": "Indulás otthonról",
+      "do": "Induljon el most a repülőtérre.",
+      "explain": "A repülőterek azt kérik, hogy jóval a járat előtt érkezzen, mert az utasfelvétel, a biztonsági ellenőrzés és a kapuhoz sétálás is időbe telik, és a sorok hosszúak lehetnek. Vigye magával az útlevelét vagy személyi igazolványát és a jegyét."
+    },
+    "arrive": {
+      "title": "Érkezés a repülőtérre",
+      "do": "Menjen be az indulási csarnokba, és keresse meg a kijelzőket.",
+      "explain": "Az indulási kijelzők minden járatot idő és járatszám szerint mutatnak. Keresse meg a járatszámát: a kijelző megmutatja, melyik utasfelvételi pulthoz menjen, később pedig azt is, melyik kapuhoz. Ha valami nem világos, az információs pultnál segítenek."
+    },
+    "assistance": {
+      "title": "Találkozás a segítővel",
+      "do": "Menjen a segítségnyújtási ponthoz, vagy szóljon az utasfelvételi személyzetnek, hogy segítségre van szüksége.",
+      "explain": "Az EU-ban a repülőtereknek ingyen kell segíteniük a csökkent mozgásképességű utasokat, az érkezéstől egészen a repülőgépen lévő ülésig. A segítség akkor működik a legjobban, ha legalább 48 órával a járat előtt jelezte a légitársaságnak, de az utazás napján is kérheti."
+    },
+    "checkin": {
+      "title": "Utasfelvétel és poggyászfeladás",
+      "do": "Menjen a légitársasága utasfelvételi pultjához, és adja le a bőröndjét.",
+      "do_no_bags": "Ha már online becsekkolt, hagyja ki a pultot, és menjen a biztonsági ellenőrzéshez.",
+      "do_unknown_bags": "Ha van bőröndje, adja le a légitársaság pultjánál. Ha nincs, és online becsekkolt, menjen a biztonsági ellenőrzéshez.",
+      "explain": "Az utasfelvétel megerősíti, hogy Ön utazik a járaton. A személyzet lemér a bőröndjét, és ad egy igazolást. Őrizze meg: szüksége lesz rá, ha a poggyásza elveszne. A kézipoggyász Önnél marad."
+    },
+    "security": {
+      "title": "Biztonsági ellenőrzés",
+      "do": "Kövesse a táblákat a biztonsági ellenőrzéshez, és tartsa kéznél a beszállókártyáját.",
+      "explain": "Mindenki átmegy a biztonsági ellenőrzésen. A kézipoggyászát, kabátját, övét és fémtárgyait egy tálcába teszi, majd átsétál egy kapun. A folyadékokra vonatkozó szabályok repülőterenként eltérnek, ezért kérdezzen erről a Kérdezzen fülön."
+    },
+    "passport": {
+      "title": "Útlevél-ellenőrzés",
+      "do": "Mutassa fel útlevelét vagy személyi igazolványát az útlevél-ellenőrzésnél.",
+      "do_maybe": "Ha útközben útlevél-ellenőrzést lát, ott mutassa fel útlevelét vagy személyi igazolványát.",
+      "explain": "Járata elhagyja a schengeni övezetet, ezért egy határrendész ellenőrzi az útlevelét, mielőtt a kapuhoz mehetne. Csúcsidőben hosszúak lehetnek a sorok.",
+      "explain_maybe": "Nem tudjuk biztosan, hogy járata elhagyja-e a schengeni övezetet, ezért a biztonság kedvéért időt terveztünk az útlevél-ellenőrzésre."
+    },
+    "walk_gate": {
+      "title": "Séta a kapuhoz",
+      "do": "Nézze meg a kijelzőkön a kapu számát, és menjen oda.",
+      "explain": "A kapu (gate) az a hely, ahol felszáll a repülőgépre. A kapuszámok nagyjából egy órával indulás előtt jelennek meg a kijelzőkön, és változhatnak, ezért útközben is ellenőrizze. Útban a kapuk felé üzletek és mosdók is vannak."
+    },
+    "boarding": {
+      "title": "Kezdődik a beszállás",
+      "do": "Maradjon a kapunál, és figyelje, mikor mondják be a járatszámát.",
+      "explain": "A kapunál a személyzet ellenőrzi a beszállókártyáját és az útlevelét. Ezután gyalog vagy busszal megy a repülőgéphez. Előfordul, hogy csoportonként szállnak be, ezért figyelje a bemondásokat."
+    },
+    "gate_closes": {
+      "title": "A kapu bezár",
+      "do": "Ez előtt az időpont előtt menjen át a kapun.",
+      "explain": "A kapu bezárása után már nem szállhat fel, még akkor sem, ha a gép még ott áll. Ez a légitársaság szabálya, nem a repülőtéré."
+    }
+  },
+  "disruption": {
+    "title": "Mit tegyen most",
+    "delayedTitle": "Járata késik",
+    "cancelledTitle": "Járatát törölték",
+    "stayCalm": "Nincs egyedül. Ezek a következő lépései.",
+    "rightsTitle": "Mire lehet jogosult",
+    "rightsNote": "Az uniós szabályok szerint. Hogy jogosult-e, olyan részleteken múlik, amelyeket nem tudunk ellenőrizni, ezért kérdezze meg a légitársaságát.",
+    "notLegal": "Tájékoztatás, nem jogi tanácsadás. Először a légitársaság dönt; a panaszokat a nemzeti jogérvényesítő szervek kezelik.",
+    "conditions": "Feltételek",
+    "mayBe": "Jogosult lehet erre:",
+    "readArticle": "A jogszabály elolvasása",
+    "showPlan": "Frissített terv megjelenítése",
+    "hidePlan": "Terv elrejtése",
+    "whereToGo": "Hová menjen",
+    "unknownPlace": "Nincs megbízható információnk arról, hol található ez a {airport} repülőtéren. Kérdezzen az információs pultnál.",
+    "delay": {
+      "s1": "Ne hagyja el a repülőteret. Ha változik a helyzet, a járat az új időpontnál korábban is indulhat.",
+      "s2": "Továbbra is figyelje az indulási kijelzőket és a légitársaság üzeneteit.",
+      "s3": "Őrizze meg a várakozás közben vásárolt ételek és italok blokkjait.",
+      "s4": "Ha a késés több órára nő, kérjen étkezési utalványt a légitársaságtól."
+    },
+    "cancel": {
+      "s1": "Még ne menjen haza, és ne menjen át újra a biztonsági ellenőrzésen.",
+      "s2": "Menjen a légitársasága pultjához (jegyértékesítési vagy transzferpult). Ha nem találja, kérdezzen az információs pultnál.",
+      "s3": "Kérjen új járatot vagy a pénze visszatérítését. A légitársaságnak választási lehetőséget kell adnia.",
+      "s4": "Ha már leadta a bőröndjét, kérdezze meg, hol veheti át.",
+      "s5": "Ha várnia kell, kérjen ételt, italt, és ha éjszakára is szükséges, szállodát. Őrizzen meg minden blokkot."
+    },
+    "prm": {
+      "s0": "Szóljon bármelyik munkatársnak, hogy segítségre van szüksége. Nem kell sorban állnia: a légitársaságnak elsőbbséget kell adnia Önnek.",
+      "contact": "Segítségnyújtás elérhetősége",
+      "noContact": "Nincs ellenőrzött telefonszámunk a segítségnyújtáshoz a {airport} repülőtéren. Kérje meg bármelyik repülőtéri munkatársat vagy az információs pultot, hogy hívjon segítséget Önnek."
+    }
+  },
+  "rights": {
+    "care": {
+      "title": "Étel, ital és két telefonhívás vagy e-mail",
+      "cond": "Ha a késés legalább 2 óra (1500 km-ig terjedő járatok), 3 óra (1500–3500 km) vagy 4 óra (hosszabb járatok), vagy ha a járatot törölték."
+    },
+    "hotel": {
+      "title": "Szálloda és odaszállítás",
+      "cond": "Ha az új indulásra éjszakán át kell várnia."
+    },
+    "refund": {
+      "title": "A pénz visszatérítése vagy új járat",
+      "cond": "Ha a járatot törölték, vagy legalább 5 órát késik (visszatérítés)."
+    },
+    "compensation": {
+      "title": "250 €, 400 € vagy 600 € kártalanítás",
+      "cond": "A távolságtól függ. Nem jár, ha legalább 14 nappal korábban értesítették, vagy ha a törlést rendkívüli körülmények (például rossz idő) okozták."
+    },
+    "priority": {
+      "title": "Elsőbbség és ellátás csökkent mozgásképességű utasoknak",
+      "cond": "A légitársaságoknak elsőbbséget kell adniuk a csökkent mozgásképességű utasoknak és kísérőiknek."
+    },
+    "assistance": {
+      "title": "Ingyenes segítségnyújtás a repülőtéren",
+      "cond": "Csökkent mozgásképességű utasoknak. Legjobb 48 órával előre jelezni a légitársaságnak, de a repülőtérnek bejelentés nélkül is meg kell tennie minden észszerű erőfeszítést."
+    },
+    "scope": "Ezek a szabályok azért érvényesek, mert járata egy uniós repülőtérről indul.",
+    "distance": "Járata kb. {km} km.",
+    "distanceUnknown": "Nem ismerjük a járat távolságát, ezért minden feltételt megmutatunk.",
+    "notYet": "A jelenlegi késésnél az uniós szabályok még nem írják elő az étkezést. Az Ön járatánál ez {h} órától jár."
+  },
+  "ask": {
+    "title": "Kérdezze a {airport} repülőteret",
+    "lead": "Kérdezzen a szolgáltatásokról, nyitvatartásról, a biztonsági ellenőrzés szabályairól, a csomagmegőrzőről vagy a városba jutásról.",
+    "placeholder": "Például: Van itt gyógyszertár?",
+    "send": "Kérdezek",
+    "thinking": "Keresünk a repülőtér információi között…",
+    "noInfo": "Erről nincs megbízható információm.",
+    "noInfoHint": "Az információs pultnál segítenek. Mi segítünk megkérdezni őket.",
+    "talkToStaff": "Kérdezze a személyzetet {lang}",
+    "sources": "Források",
+    "retrieved": "ellenőrizve {date}",
+    "original": "Eredeti",
+    "error": "Hiba történt. Kérjük, próbálja újra, vagy kérdezze a személyzetet.",
+    "offline": "A válaszszolgáltatás most nem érhető el. Ezek a repülőtér honlapjának kapcsolódó adatai:",
+    "suggestions": "Kérdezze például",
+    "s1": "Van itt gyógyszertár?",
+    "s2": "Átvihetek folyadékot a biztonsági ellenőrzésen?",
+    "s3": "Hol hagyhatom a csomagomat?",
+    "s4": "Hogyan jutok el a belvárosba?",
+    "you": "Ön",
+    "airportSays": "Repülőtéri információ"
+  },
+  "staff": {
+    "title": "Beszéljen a személyzettel",
+    "lead": "Írja le vagy mondja el, mire van szüksége. Udvarias mondatot készítünk belőle {lang}, amelyet megmutathat vagy lejátszhat a személyzetnek.",
+    "yourQuestion": "Mit szeretne kérdezni?",
+    "placeholder": "Például: Hol kaphatok segítséget a kerekesszékemmel?",
+    "make": "Mondat készítése {lang}",
+    "showThis": "Mutassa meg ezt a személyzetnek",
+    "speak": "Lejátszás hangosan",
+    "listen": "A személyzet válaszának meghallgatása",
+    "listening": "Figyelek… kérje meg a személyzetet, hogy most beszéljen",
+    "stop": "Leállítás",
+    "typeReply": "Vagy a személyzet ide is beírhatja a választ",
+    "replyPlaceholder": "A személyzet ide írhat {lang}",
+    "translate": "Válasz fordítása",
+    "theySaid": "A személyzet ezt mondta",
+    "meaning": "Az Ön nyelvén",
+    "noMic": "Ez a böngésző nem támogatja a hangbevitelt. A személyzet beírhatja a választ.",
+    "noVoice": "Ez a böngésző nem tudja hangosan lejátszani a mondatot. Mutassa meg inkább a képernyőt.",
+    "phrases": "Kész mondatok",
+    "error": "A fordítás most nem érhető el. Használjon egy kész mondatot.",
+    "working": "Fordítás…",
+    "readyMade": {
+      "help": "Elnézést, tudna nekem segíteni?",
+      "cancelled": "Törölték a járatomat. Hová menjek?",
+      "wheelchair": "Kerekesszéket használok. Segítségre van szükségem, kérem.",
+      "gate": "Hol van a kapum?",
+      "bag": "Hol vehetem át a bőröndömet?"
+    }
+  },
+  "demo": {
+    "title": "Bemutató vezérlése",
+    "step": "Forgatókönyv lépése",
+    "next": "Következő esemény",
+    "reset": "Visszaállítás",
+    "clock": "Óra eltolása",
+    "loadSample": "Mintajegy betöltése"
+  },
+  "route": {
+    "use": "Helyzetem használata az utazási idő beállításához",
+    "locating": "Útvonal keresése…",
+    "result": "Kb. {min} perc autóval ({km} km). Hozzáadtunk időt a forgalomra és a terminálba jutásra.",
+    "error": "Nem sikerült útvonalat tervezni. Kérjük, válassza ki fent az utazási időt.",
+    "denied": "A helymeghatározás ki van kapcsolva. Kérjük, válassza ki fent az utazási időt.",
+    "privacy": "A helyzetét csak egyszer használjuk az útvonal kiszámításához, és nem tároljuk."
+  },
+  "lang": {
+    "sk": "szlovákul",
+    "de": "németül"
+  },
+  "common": {
+    "close": "Bezárás",
+    "back": "Vissza",
+    "loading": "Betöltés…",
+    "minutes": "perc"
+  }
+}

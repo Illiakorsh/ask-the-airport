@@ -1,1 +1,285 @@
-{}
+{
+  "app": {
+    "name": "Ask the Airport",
+    "tagline": "Od drzwi domu aż do wyjścia do samolotu, krok po kroku.",
+    "language": "Język",
+    "theme": "Wygląd",
+    "themeLight": "Jasny",
+    "themeDark": "Ciemny"
+  },
+  "nav": {
+    "trip": "Moja podróż",
+    "ask": "Zapytaj",
+    "staff": "Rozmowa z obsługą"
+  },
+  "airport": {
+    "choose": "Z którego lotniska Państwo wylatują?",
+    "VIE": "Wiedeń",
+    "KSC": "Koszyce",
+    "VIEfull": "Międzynarodowy Port Lotniczy Wiedeń",
+    "KSCfull": "Międzynarodowy Port Lotniczy Koszyce"
+  },
+  "home": {
+    "title": "Państwa lot – wyjaśniony krok po kroku",
+    "lead": "Proszę dodać bilet, a powiemy, kiedy wyjść z domu i co zrobić na każdym etapie.",
+    "upload": "Dodaj bilet (PDF)",
+    "uploadHint": "Karta pokładowa lub bilet elektroniczny",
+    "privacy": "Bilet odczytujemy tylko w pamięci i nigdy go nie zapisujemy. Nie odczytujemy imienia ani nazwiska.",
+    "orType": "Nie mają Państwo PDF? Proszę wpisać lot",
+    "flightNumber": "Numer lotu",
+    "flightNumberHint": "Litery i cyfry z biletu, na przykład OS712",
+    "date": "Data",
+    "departureTime": "Godzina odlotu",
+    "destination": "Cel podróży (kod lotniska, opcjonalnie)",
+    "destinationHint": "3 litery z biletu, na przykład LTN dla Londynu Luton",
+    "bags": "Czy mają Państwo walizkę do nadania?",
+    "bagsYes": "Tak",
+    "bagsNo": "Nie, tylko bagaż podręczny",
+    "bagsUnknown": "Nie wiem",
+    "continue": "Pokaż mój plan",
+    "sample": "Wypróbuj przykładowy lot",
+    "sampleHint": "Koszyce → Londyn, odlot za około 2 godziny",
+    "reading": "Odczytujemy bilet…",
+    "readFailed": "Nie udało się odczytać tego pliku. Proszę wpisać lot ręcznie.",
+    "checkDetails": "Proszę sprawdzić, co znaleźliśmy",
+    "foundBy_llm": "Odczytane z biletu przez AI. Proszę to sprawdzić.",
+    "foundBy_pattern": "Odczytane z biletu. Proszę to sprawdzić.",
+    "notSupported": "Aplikacja obejmuje obecnie odloty z Wiednia (VIE) i Koszyc (KSC).",
+    "required": "Proszę wypełnić to pole"
+  },
+  "status": {
+    "on_time": "Planowo",
+    "delayed": "Opóźniony",
+    "cancelled": "Odwołany",
+    "boarding": "Wejście na pokład",
+    "departed": "Odleciał",
+    "unknown": "Brak statusu na żywo",
+    "gate": "Wyjście",
+    "gateTbd": "jeszcze nie",
+    "updated": "aktualizacja {time}",
+    "checked": "sprawdzono {time}",
+    "departs": "Odlot",
+    "newTime": "Nowa godzina",
+    "source": "Status z",
+    "noLive": "Nie mamy statusu na żywo dla tego lotu. Godziny poniżej pochodzą z biletu. Proszę sprawdzać ekrany odlotów na lotnisku.",
+    "board": "Oficjalna tablica odlotów",
+    "unavailable": "Status na żywo niedostępny",
+    "unavailableSince": "Status na żywo niedostępny · ostatnia aktualizacja {time}",
+    "delayedBy": "+{min} min"
+  },
+  "banner": {
+    "delayed": "Lot jest opóźniony o {min} minut. Nowa godzina odlotu: {time}. Plan został zaktualizowany.",
+    "gate": "Zmiana wyjścia: teraz wyjście {gate} (wcześniej {old}).",
+    "cancelled": "Lot został odwołany. Oto co teraz zrobić.",
+    "back": "Status lotu się zmienił: {status}.",
+    "dismiss": "OK, rozumiem"
+  },
+  "timeline": {
+    "title": "Państwa plan",
+    "now": "Teraz",
+    "next": "Następnie",
+    "done": "Zrobione",
+    "whatHappens": "Co się tu dzieje?",
+    "estimate": "Czas jest szacunkowy. Jeśli to możliwe, proszę doliczyć zapas.",
+    "beforeStart": "Na razie nie trzeba nic robić. Pierwszy krok o {time}.",
+    "after": "Wyjście do samolotu zostało zamknięte.",
+    "travel": "Czas dojazdu na lotnisko",
+    "travelMin": "{min} min",
+    "assistanceToggle": "Poruszam się na wózku lub potrzebuję pomocy",
+    "assistanceOn": "Plan z pomocą jest włączony. Dodaliśmy czas i krok z asystą.",
+    "sourceEstimate": "Szacunek Ask the Airport",
+    "forget": "Usuń ten lot"
+  },
+  "steps": {
+    "leave_home": {
+      "title": "Wyjście z domu",
+      "do": "Proszę teraz wyruszyć na lotnisko.",
+      "explain": "Lotniska proszą, by przyjechać dużo wcześniej przed lotem, bo odprawa, kontrola bezpieczeństwa i dojście do wyjścia zajmują czas, a kolejki bywają długie. Proszę zabrać paszport lub dowód osobisty oraz bilet."
+    },
+    "arrive": {
+      "title": "Przyjazd na lotnisko",
+      "do": "Proszę wejść do hali odlotów i znaleźć ekrany.",
+      "explain": "Na ekranach odlotów są wszystkie loty według godziny i numeru lotu. Proszę znaleźć swój numer lotu: ekran pokaże, przy którym stanowisku odprawy się zgłosić, a później, do którego wyjścia iść. Jeśli coś jest niejasne, pomoże punkt informacji."
+    },
+    "assistance": {
+      "title": "Spotkanie z asystą",
+      "do": "Proszę udać się do punktu pomocy dla osób z niepełnosprawnościami lub powiedzieć obsłudze odprawy, że potrzebują Państwo pomocy.",
+      "explain": "W UE lotniska muszą bezpłatnie pomagać osobom o ograniczonej sprawności ruchowej, od przyjazdu aż do miejsca w samolocie. Pomoc działa najlepiej, jeśli zgłoszą ją Państwo linii lotniczej co najmniej 48 godzin przed lotem, ale można o nią poprosić także w dniu lotu."
+    },
+    "checkin": {
+      "title": "Odprawa i nadanie bagażu",
+      "do": "Proszę podejść do stanowiska odprawy swojej linii lotniczej i oddać walizkę.",
+      "do_no_bags": "Jeśli odprawili się Państwo online, można pominąć stanowisko i iść do kontroli bezpieczeństwa.",
+      "do_unknown_bags": "Jeśli mają Państwo walizkę, proszę ją nadać przy stanowisku linii lotniczej. Jeśli nie, a odprawa była online, proszę iść do kontroli bezpieczeństwa.",
+      "explain": "Odprawa potwierdza, że lecą Państwo tym lotem. Obsługa waży walizkę i wydaje potwierdzenie. Proszę je zachować: będzie potrzebne, jeśli bagaż zaginie. Bagaż podręczny zostaje przy Państwu."
+    },
+    "security": {
+      "title": "Kontrola bezpieczeństwa",
+      "do": "Proszę iść za oznaczeniami do kontroli bezpieczeństwa i mieć gotową kartę pokładową.",
+      "explain": "Każdy przechodzi kontrolę bezpieczeństwa. Bagaż podręczny, kurtkę, pasek i metalowe przedmioty kładzie się do pojemnika, a potem przechodzi przez bramkę. Zasady dotyczące płynów różnią się między lotniskami, więc proszę zapytać o to lotnisko w zakładce Zapytaj."
+    },
+    "passport": {
+      "title": "Kontrola paszportowa",
+      "do": "Proszę pokazać paszport lub dowód osobisty na kontroli paszportowej.",
+      "do_maybe": "Jeśli po drodze będzie kontrola paszportowa, proszę tam pokazać paszport lub dowód osobisty.",
+      "explain": "Państwa lot wylatuje poza strefę Schengen, więc funkcjonariusz sprawdzi paszport, zanim będzie można przejść do wyjścia. W godzinach szczytu kolejki bywają długie.",
+      "explain_maybe": "Nie wiemy, czy lot wylatuje poza strefę Schengen, więc dla bezpieczeństwa zaplanowaliśmy czas na kontrolę paszportową."
+    },
+    "walk_gate": {
+      "title": "Przejście do wyjścia",
+      "do": "Proszę sprawdzić numer wyjścia na ekranach i tam pójść.",
+      "explain": "Wyjście (gate) to miejsce, z którego wchodzi się do samolotu. Numery wyjść pojawiają się na ekranach około godzinę przed odlotem i mogą się zmienić, więc proszę sprawdzać je po drodze. Sklepy i toalety są po drodze do wyjść."
+    },
+    "boarding": {
+      "title": "Początek wejścia na pokład",
+      "do": "Proszę zostać przy wyjściu i słuchać, czy wywołują Państwa numer lotu.",
+      "explain": "Przy wyjściu obsługa sprawdza kartę pokładową i paszport. Potem idzie się pieszo lub jedzie autobusem do samolotu. Pasażerowie mogą wchodzić grupami, więc proszę słuchać komunikatów."
+    },
+    "gate_closes": {
+      "title": "Zamknięcie wyjścia",
+      "do": "Proszę przejść przez wyjście przed tą godziną.",
+      "explain": "Po zamknięciu wyjścia nie można już wejść na pokład, nawet jeśli samolot wciąż stoi. To zasada linii lotniczej, a nie lotniska."
+    }
+  },
+  "disruption": {
+    "title": "Co teraz zrobić",
+    "delayedTitle": "Lot jest opóźniony",
+    "cancelledTitle": "Lot jest odwołany",
+    "stayCalm": "Nie są Państwo sami. Oto kolejne kroki.",
+    "rightsTitle": "Co może się Państwu należeć",
+    "rightsNote": "Według przepisów UE. To, czy przysługują Państwu te prawa, zależy od szczegółów, których nie możemy sprawdzić, więc proszę zapytać linię lotniczą.",
+    "notLegal": "To informacja, a nie porada prawna. Najpierw decyduje linia lotnicza; skargi rozpatrują krajowe organy nadzoru.",
+    "conditions": "Warunki",
+    "mayBe": "Może się Państwu należeć",
+    "readArticle": "Przeczytaj przepis",
+    "showPlan": "Pokaż zaktualizowany plan",
+    "hidePlan": "Ukryj plan",
+    "whereToGo": "Dokąd iść",
+    "unknownPlace": "Nie mamy pewnych informacji, gdzie to jest na lotnisku {airport}. Proszę zapytać w punkcie informacji.",
+    "delay": {
+      "s1": "Proszę nie opuszczać lotniska. Jeśli sytuacja się zmieni, lot może odlecieć wcześniej niż o nowej godzinie.",
+      "s2": "Proszę sprawdzać ekrany odlotów i wiadomości od linii lotniczej.",
+      "s3": "Proszę zachować paragony za jedzenie i napoje kupione podczas czekania.",
+      "s4": "Jeśli opóźnienie wydłuży się do kilku godzin, proszę poprosić linię lotniczą o bony na posiłek."
+    },
+    "cancel": {
+      "s1": "Proszę jeszcze nie wracać do domu i nie przechodzić ponownie kontroli bezpieczeństwa.",
+      "s2": "Proszę udać się do stanowiska swojej linii lotniczej (kasa biletowa lub stanowisko transferowe). Jeśli nie mogą go Państwo znaleźć, proszę zapytać w punkcie informacji.",
+      "s3": "Proszę poprosić o nowy lot albo zwrot pieniędzy. Linia lotnicza musi dać Państwu wybór.",
+      "s4": "Jeśli walizka została już nadana, proszę zapytać, gdzie ją odebrać.",
+      "s5": "Jeśli trzeba czekać, proszę poprosić o jedzenie, napoje, a w razie nocowania – o hotel. Proszę zachować wszystkie paragony."
+    },
+    "prm": {
+      "s0": "Proszę powiedzieć dowolnemu pracownikowi, że potrzebują Państwo pomocy. Nie trzeba stać w kolejce: linia lotnicza musi zapewnić Państwu pierwszeństwo.",
+      "contact": "Kontakt do asysty",
+      "noContact": "Nie mamy sprawdzonego numeru telefonu do asysty na lotnisku {airport}. Proszę poprosić dowolnego pracownika lotniska lub punkt informacji, aby wezwał dla Państwa pomoc."
+    }
+  },
+  "rights": {
+    "care": {
+      "title": "Posiłki, napoje i dwa telefony lub e-maile",
+      "cond": "Gdy opóźnienie wynosi co najmniej 2 godz. (loty do 1500 km), 3 godz. (1500–3500 km) lub 4 godz. (dłuższe loty) albo gdy lot jest odwołany."
+    },
+    "hotel": {
+      "title": "Hotel i transport do hotelu",
+      "cond": "Gdy na nowy odlot trzeba czekać do następnego dnia."
+    },
+    "refund": {
+      "title": "Zwrot pieniędzy lub nowy lot",
+      "cond": "Gdy lot jest odwołany lub opóźniony o co najmniej 5 godzin (zwrot pieniędzy)."
+    },
+    "compensation": {
+      "title": "Odszkodowanie 250 €, 400 € lub 600 €",
+      "cond": "Zależy od odległości. Nie przysługuje, jeśli poinformowano Państwa 14 dni wcześniej lub więcej albo jeśli odwołanie spowodowały nadzwyczajne okoliczności (np. zła pogoda)."
+    },
+    "priority": {
+      "title": "Pierwszeństwo i opieka dla osób o ograniczonej sprawności ruchowej",
+      "cond": "Linie lotnicze muszą zapewnić pierwszeństwo osobom o ograniczonej sprawności ruchowej i ich opiekunom."
+    },
+    "assistance": {
+      "title": "Bezpłatna pomoc na lotnisku",
+      "cond": "Dla osób o ograniczonej sprawności ruchowej. Najlepiej zgłosić to linii lotniczej 48 godzin wcześniej, ale lotnisko musi dołożyć rozsądnych starań także bez zgłoszenia."
+    },
+    "scope": "Te przepisy obowiązują, bo lot startuje z lotniska w UE.",
+    "distance": "Lot ma około {km} km.",
+    "distanceUnknown": "Nie znamy odległości lotu, więc pokazujemy wszystkie warunki.",
+    "notYet": "Przy obecnym opóźnieniu przepisy UE nie wymagają jeszcze zapewnienia posiłków. W przypadku Państwa lotu dzieje się to od {h} godz."
+  },
+  "ask": {
+    "title": "Zapytaj lotnisko {airport}",
+    "lead": "Proszę pytać o usługi, godziny otwarcia, zasady kontroli bezpieczeństwa, przechowalnię bagażu lub dojazd do miasta.",
+    "placeholder": "Na przykład: Czy jest tu apteka?",
+    "send": "Zapytaj",
+    "thinking": "Szukamy w informacjach lotniska…",
+    "noInfo": "Nie mam pewnych informacji na ten temat.",
+    "noInfoHint": "Pomoże obsługa w punkcie informacji. Możemy pomóc Państwu ją zapytać.",
+    "talkToStaff": "Zapytaj obsługę {lang}",
+    "sources": "Źródła",
+    "retrieved": "sprawdzono {date}",
+    "original": "Oryginał",
+    "error": "Coś poszło nie tak. Proszę spróbować ponownie lub zapytać obsługę.",
+    "offline": "Usługa odpowiedzi jest teraz niedostępna. Oto pasujące informacje ze strony internetowej lotniska:",
+    "suggestions": "Można zapytać",
+    "s1": "Czy jest tu apteka?",
+    "s2": "Czy mogę przenieść płyny przez kontrolę bezpieczeństwa?",
+    "s3": "Gdzie mogę zostawić bagaż?",
+    "s4": "Jak dojechać do centrum miasta?",
+    "you": "Ty",
+    "airportSays": "Informacje lotniska"
+  },
+  "staff": {
+    "title": "Rozmowa z obsługą",
+    "lead": "Proszę napisać lub powiedzieć, czego Państwo potrzebują. Zamienimy to na uprzejme zdanie {lang}, które można pokazać lub odtworzyć obsłudze.",
+    "yourQuestion": "O co chcą Państwo zapytać?",
+    "placeholder": "Na przykład: Gdzie mogę dostać pomoc z wózkiem inwalidzkim?",
+    "make": "Utwórz zdanie {lang}",
+    "showThis": "Pokaż to obsłudze",
+    "speak": "Odtwórz na głos",
+    "listen": "Posłuchaj odpowiedzi obsługi",
+    "listening": "Słucham… proszę poprosić obsługę, by teraz mówiła",
+    "stop": "Stop",
+    "typeReply": "Albo obsługa może wpisać odpowiedź tutaj",
+    "replyPlaceholder": "Obsługa może tu pisać {lang}",
+    "translate": "Przetłumacz odpowiedź",
+    "theySaid": "Obsługa powiedziała",
+    "meaning": "W Państwa języku",
+    "noMic": "Ta przeglądarka nie obsługuje wprowadzania głosowego. Obsługa może zamiast tego wpisać odpowiedź.",
+    "noVoice": "Ta przeglądarka nie może odtworzyć zdania na głos. Proszę zamiast tego pokazać ekran.",
+    "phrases": "Gotowe zwroty",
+    "error": "Tłumaczenie jest teraz niedostępne. Proszę użyć gotowego zwrotu.",
+    "working": "Tłumaczymy…",
+    "readyMade": {
+      "help": "Przepraszam, czy może mi Pan/Pani pomóc?",
+      "cancelled": "Mój lot został odwołany. Dokąd mam iść?",
+      "wheelchair": "Poruszam się na wózku inwalidzkim. Proszę o pomoc.",
+      "gate": "Gdzie jest moje wyjście do samolotu?",
+      "bag": "Gdzie mogę odebrać walizkę?"
+    }
+  },
+  "demo": {
+    "title": "Sterowanie demo",
+    "step": "Krok scenariusza",
+    "next": "Następne zdarzenie",
+    "reset": "Resetuj",
+    "clock": "Przesunięcie zegara",
+    "loadSample": "Wczytaj przykładowy bilet"
+  },
+  "route": {
+    "use": "Użyj mojej lokalizacji, aby ustalić czas dojazdu",
+    "locating": "Szukamy trasy…",
+    "result": "Około {min} min samochodem ({km} km). Doliczyliśmy czas na korki i dojście do terminalu.",
+    "error": "Nie udało się wyznaczyć trasy. Proszę wybrać czas dojazdu powyżej.",
+    "denied": "Lokalizacja jest wyłączona. Proszę wybrać czas dojazdu powyżej.",
+    "privacy": "Lokalizacja jest użyta jeden raz do wyznaczenia trasy i nie jest zapisywana."
+  },
+  "lang": {
+    "sk": "po słowacku",
+    "de": "po niemiecku"
+  },
+  "common": {
+    "close": "Zamknij",
+    "back": "Wstecz",
+    "loading": "Ładowanie…",
+    "minutes": "min"
+  }
+}
