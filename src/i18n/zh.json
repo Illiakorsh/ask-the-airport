@@ -319,6 +319,13 @@
       "route_failed": "我们已知道您的出发地，但路线服务没有响应。请重试，或自己设置时间。",
       "not_found": "我们找不到该地点。请尝试更完整的地址或城镇名称。",
       "geocode_failed": "地点搜索没有响应。请重试，或自己设置时间。"
-    }
+    },
+    "transitLink": "{name}，从 {from} 出发：约 {ride} 分钟，每 {every} 分钟一班",
+    "toStop": "您前往 {stop} 站点所需的时间：",
+    "transitHow": "估算：到站 {toStop} 分钟 + 等候下一班 {every} 分钟（最坏情况）+ 乘车 {ride} 分钟 = {total} 分钟。",
+    "transitFar": "您的出发地距离 {city} 约 {km} 公里，因此该市的机场交通线路不适用，我们无法估算公共交通时间。请使用 Google 地图查询准确的线路，并自行设置时间。在此之前，我们按 {min} 分钟计划。",
+    "tooFarWalk": "太远，不适合步行（≈ {min} 分钟）",
+    "transitInfo": "{name} 从 {from} 开往机场。",
+    "transitNoRide": "运营方未公布乘车时长，因此我们无法估算。请使用 Google 地图查询准确的线路，并自行设置时间。在此之前，我们按 {min} 分钟计划。"
   }
 }

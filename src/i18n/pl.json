@@ -319,6 +319,13 @@
       "route_failed": "Wiemy, skąd Państwo wyruszają, ale usługa wyznaczania tras nie odpowiedziała. Proszę spróbować ponownie lub ustawić czas samodzielnie.",
       "not_found": "Nie udało się znaleźć tego miejsca. Proszę podać pełniejszy adres lub nazwę miejscowości.",
       "geocode_failed": "Wyszukiwarka miejsc nie odpowiedziała. Proszę spróbować ponownie lub ustawić czas samodzielnie."
-    }
+    },
+    "transitLink": "{name} z przystanku {from}: ok. {ride} min, co {every} min",
+    "toStop": "Czas dojścia do przystanku {stop}:",
+    "transitHow": "Szacunek: {toStop} min do przystanku + {every} min na najbliższy odjazd (w najgorszym razie) + {ride} min jazdy = {total} min.",
+    "transitFar": "Punkt startu jest oddalony o ok. {km} km od miasta {city}, więc miejskie połączenia z lotniskiem nie mają zastosowania i nie możemy oszacować dojazdu transportem publicznym. Proszę sprawdzić dokładne połączenie w Google Maps i ustawić czas samodzielnie. Do tego czasu liczymy {min} min.",
+    "tooFarWalk": "Za daleko na pieszo (≈ {min} min)",
+    "transitInfo": "{name} jedzie na lotnisko z przystanku {from}.",
+    "transitNoRide": "Przewoźnik nie podaje czasu przejazdu, więc nie możemy go oszacować. Proszę sprawdzić dokładne połączenie w Google Maps i ustawić czas samodzielnie. Do tego czasu liczymy {min} min."
   }
 }

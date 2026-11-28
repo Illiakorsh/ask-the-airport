@@ -1,0 +1,139 @@
+{
+  "airport": "KSC",
+  "topic": "transport",
+  "note": "City-to-airport links from DPMK timetables (valid from 1.11.2026; new timetables from 1.12.2026 may change times). DPMK does not publish a ride time, so the app cannot estimate public transport for Košice. Stop coordinates are from OpenStreetMap (Nominatim, retrieved 2026-11-28).",
+  "city_centre": {
+    "name": "Hlavná (city centre)",
+    "lat": 48.71842,
+    "lon": 21.25857,
+    "coords_source": "OpenStreetMap (Nominatim)"
+  },
+  "facts": [
+    {
+      "id": "ksc-transit-bus-23",
+      "text": "City bus line 23 runs from Staničné námestie (the square at Košice main railway station) via Nám. osloboditeľov in the city centre to the airport stop Letisko; on working days the first bus leaves Staničné námestie at 03:58 and the last at 21:28, with departures at :03 and :33 past the hour between 09:03 and 16:33.",
+      "source_url": "https://www.dpmk.sk/cp/linka/40023/229/1/1",
+      "source_name": "DPMK – Cestovný poriadok linky 23",
+      "retrieved_at": "2026-11-28",
+      "lang": "sk",
+      "original": "Staničné námestie → Letisko; Cestovné poriadky platné od 1.11.2026; Pracovné dni, školský rok: 03 58 … 09 03 33 … 16 03 33 … 21 28 F",
+      "link": {
+        "mode": "bus",
+        "name": "Bus 23",
+        "from_name": "Staničné námestie",
+        "ride_min": null,
+        "every_min": 30,
+        "first": "03:58",
+        "last": "21:28",
+        "price": null,
+        "primary": true,
+        "direction": "to_airport",
+        "from_lat": 48.72202,
+        "from_lon": 21.26921,
+        "every_note": "departures at :03 and :33 past the hour, 09:03–16:33 on working days"
+      }
+    },
+    {
+      "id": "ksc-transit-bus-23-centre",
+      "text": "From the city-centre stop Nám. osloboditeľov, bus line 23 towards Letisko (airport) leaves on working days from 04:01 to 21:31, at :06 and :36 past the hour between 09:06 and 16:36.",
+      "source_url": "https://www.dpmk.sk/cp/linka/40023/113/4/1",
+      "source_name": "DPMK – Cestovný poriadok linky 23",
+      "retrieved_at": "2026-11-28",
+      "lang": "sk",
+      "original": "Nám. osloboditeľov → Letisko; Pracovné dni, školský rok: 04 01 36 F … 09 06 36 … 16 06 36 … 21 31 F",
+      "link": {
+        "mode": "bus",
+        "name": "Bus 23",
+        "from_name": "Nám. osloboditeľov",
+        "ride_min": null,
+        "every_min": 30,
+        "first": "04:01",
+        "last": "21:31",
+        "price": null,
+        "primary": false,
+        "direction": "to_airport",
+        "every_note": "departures at :06 and :36 past the hour, 09:06–16:36 on working days",
+        "from_lat": 48.71663,
+        "from_lon": 21.26152
+      }
+    },
+    {
+      "id": "ksc-transit-bus-23-return",
+      "text": "Bus line 23 from the airport stop Letisko back to Staničné námestie (railway station) leaves on working days from 05:07 to 22:07.",
+      "source_url": "https://www.dpmk.sk/cp/linka/40023/82/17/0",
+      "source_name": "DPMK – Cestovný poriadok linky 23",
+      "retrieved_at": "2026-11-28",
+      "lang": "sk",
+      "original": "Letisko → Staničné námestie; Pracovné dni, školský rok: 05 07 … 22 07",
+      "link": {
+        "mode": "bus",
+        "name": "Bus 23",
+        "from_name": "Letisko",
+        "ride_min": null,
+        "every_min": null,
+        "first": "05:07",
+        "last": "22:07",
+        "price": null,
+        "primary": false,
+        "direction": "from_airport"
+      }
+    },
+    {
+      "id": "ksc-transit-night-n3",
+      "text": "Night bus N3 calls at Letisko (airport) only in the direction towards the city (Staničné námestie), departing Letisko at 23:23 and 23:53 every day; it does not stop at Letisko in the direction from the city.",
+      "source_url": "https://www.dpmk.sk/cp/linka/40103/82/15/0",
+      "source_name": "DPMK – Cestovný poriadok linky N3",
+      "retrieved_at": "2026-11-28",
+      "lang": "sk",
+      "original": "Linka N3, Letisko → Staničné námestie; Pracovné dni, školský rok 23 53; Voľné dni 23 53",
+      "link": {
+        "mode": "bus",
+        "name": "Night bus N3",
+        "from_name": "Letisko",
+        "ride_min": null,
+        "every_min": null,
+        "first": "23:23",
+        "last": "23:53",
+        "price": null,
+        "primary": false,
+        "direction": "from_airport"
+      }
+    },
+    {
+      "id": "ksc-transit-fare-single",
+      "text": "A basic transfer ticket for Košice city transport (zone T1) costs 1.20 EUR for 30 minutes or 1.40 EUR for 60 minutes on paper, and 1.10 EUR / 1.30 EUR when bought in an app; basic tickets include 2 pieces of luggage.",
+      "source_url": "https://www.dpmk.sk/cestovanie/fares-excerpt-foreign-visitors",
+      "source_name": "DPMK – Excerpt from the price list for foreign visitors",
+      "retrieved_at": "2026-11-28",
+      "lang": "en",
+      "original": "Basic transfer ticket: 30 min. 1,20 € (paper) 1,10 € (app); 60 min. 1,40 € 1,30 €. All basic tickets include: 1 animal and 2 pieces of luggage"
+    },
+    {
+      "id": "ksc-transit-fare-where-to-buy",
+      "text": "Tickets cannot be bought from the driver; there is a ticket machine at the airport and ticket machines in front of the railway station building, and a 60-minute SMS ticket (1.50 EUR) can be bought by sending an empty text to 1166 from a Slovak mobile number and waiting for the confirmation before boarding.",
+      "source_url": "https://www.dpmk.sk/cestovanie/fares-excerpt-foreign-visitors",
+      "source_name": "DPMK – Excerpt from the price list for foreign visitors",
+      "retrieved_at": "2026-11-28",
+      "lang": "en",
+      "original": "The ticket cannot be purchased from the driver! … TRAVEL TICKET BY SMS – send empty text to 1166 … Airport: ticket machine available … Railway Station: … ticket machines available in front of the building"
+    },
+    {
+      "id": "ksc-transit-fare-apps",
+      "text": "DPMK virtual (mobile) tickets can be bought in the apps ANTIK SmartWay, HOPIN and UBIAN.",
+      "source_url": "https://www.dpmk.sk/prepravne-podmienky/virtualny-cestovny-listok",
+      "source_name": "DPMK – Virtuálny cestovný lístok",
+      "retrieved_at": "2026-11-28",
+      "lang": "sk",
+      "original": "ANTIK SmartWay, HOPIN, UBIAN"
+    },
+    {
+      "id": "ksc-transit-fare-discount-ends",
+      "text": "A temporary half-price offer on basic 30-minute, 60-minute, 24-hour, 3-day and 30-day tickets in Košice city transport ends on 30 November 2026, after which the original prices apply again; SMS ticket prices are not changing.",
+      "source_url": "https://www.dpmk.sk/aktuality/2026/mimoriadne-zvyhodnenie-cestovneho-v-kosickej-mhd-sa-skonci-30-novembra",
+      "source_name": "DPMK – Mimoriadne zvýhodnenie cestovného v košickej MHD sa skončí 30. novembra",
+      "retrieved_at": "2026-11-28",
+      "lang": "sk",
+      "original": "Cestujúci si môžu v košickej MHD kúpiť vybrané základné cestovné lístky za polovicu pôvodnej ceny … ešte do 30. novembra 2026 vrátane."
+    }
+  ]
+}

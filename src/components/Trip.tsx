@@ -74,7 +74,7 @@ export function Trip({
   const departure = status?.estimatedDeparture ? new Date(status.estimatedDeparture) : scheduled;
   const schengen = leavesSchengen(ticket.origin, ticket.destination);
   const km = distanceKm(ticket.origin, ticket.destination);
-  const travelMinutes = chosenMinutes(travel);
+  const travelMinutes = chosenMinutes(travel, airport.code);
 
   const steps = useMemo(
     () =>

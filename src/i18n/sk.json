@@ -319,7 +319,14 @@
       "route_failed": "Vieme, odkiaľ vyrážate, ale služba trás neodpovedala. Skúste to znova alebo nastavte čas sami.",
       "not_found": "Toto miesto sme nenašli. Skúste úplnejšiu adresu alebo názov obce.",
       "geocode_failed": "Vyhľadávanie miest neodpovedalo. Skúste to znova alebo nastavte čas sami."
-    }
+    },
+    "transitLink": "{name} zo zastávky {from}: asi {ride} min, každých {every} min",
+    "toStop": "Váš čas na cestu na zastávku {stop}:",
+    "transitHow": "Odhad: {toStop} min na zastávku + {every} min na najbližší spoj (v najhoršom prípade) + {ride} min jazdy = {total} min.",
+    "transitFar": "Začínate asi {km} km od mesta {city}, preto letiskové spojenia mesta neplatia a čas cesty verejnou dopravou nevieme odhadnúť. Presné spojenie nájdete v Google Maps, čas nastavte sami. Dovtedy počítame s {min} min.",
+    "tooFarWalk": "Príliš ďaleko na chôdzu (≈ {min} min)",
+    "transitInfo": "{name} ide na letisko zo zastávky {from}.",
+    "transitNoRide": "Dopravca nezverejňuje, ako dlho jazda trvá, preto ju nevieme odhadnúť. Presné spojenie nájdete v Google Maps, čas nastavte sami. Dovtedy počítame s {min} min."
   },
   "staffSide": {
     "typeHere": "Napíšte odpoveď sem, prosím"

@@ -25,7 +25,7 @@ Someone who has never been in an airport does not know what happens in which ord
 | 3 | Disruption re-planning with EU 261/2004 and 1107/2006 rights, accessibility toggle | done |
 | 4 | Ask the airport: sourced Q&A with citations, "I don't know" when nothing relevant is found | done |
 | 5 | Talk to staff (German / Slovak, speech in and out, typed fallback, ready-made phrases) | done |
-| 6 | Route to the airport: choose car, public transport, walking or taxi. Car, taxi and walking are estimated from the OSRM route (walking at 4.5 km/h); public transport is never estimated (no timetable source), so the passenger enters it. Manual time for every mode, "Open in Google Maps" per mode | done |
+| 6 | Route to the airport: choose car, public transport, walking or taxi, from the device location or a typed starting point. Car, taxi and walking are estimated from the OSRM route (walking at 4.5 km/h, greyed out above 60 min); public transport uses the official city–airport links (see below); manual time for every mode; "Open in Google Maps" per mode | done |
 | 7 | Crowding estimate | not built: it needs a full departures board, which would spend the live-status quota (see below) |
 | – | Language switcher: English, Slovak, Ukrainian, German (UI strings in `src/i18n/*.json`, answers generated in the selected language, source snippets kept in their original language) | done |
 
@@ -39,7 +39,7 @@ npm run dev                  # http://localhost:3000
 
 Open `http://localhost:3000/?demo=1` to show the hidden demo control (scenario steps and a clock offset). `?demo=0` hides it again. See [docs/DEMO.md](docs/DEMO.md) for the 5-minute stage script.
 
-Checks: `npx tsc --noEmit` and `npm run build`. Deploys to Vercel with zero config (set the same env variables there).
+Checks: `npx tsc --noEmit` and `npm run build`. Deploys to Vercel with zero config (set the same env variables there); `vercel.json` only pins functions to `fra1` (Frankfurt), close to the airports and their users.
 
 ### Environment
 
@@ -62,7 +62,13 @@ We checked the airports' own boards first. Vienna has a JSON departures feed, bu
 
 ### Ask the airport (retrieval)
 
-`/api/ask` embeds every fact in `data/airports/<code>/*.json` with `bge-m3` (multilingual), retrieves the closest facts above a similarity threshold calibrated with `scripts/retrieval-check.mjs`, and passes only those facts to the model, which must cite the fact ids it used. No relevant fact, or no valid citation, means the app answers "I don't have reliable information on that" and offers **Ask staff**. Košice has no facts yet (its site refuses automated access), so every Košice question takes that path by design.
+`/api/ask` embeds every fact in `data/airports/<code>/*.json` with `bge-m3` (multilingual), retrieves the closest facts above a similarity threshold calibrated with `scripts/retrieval-check.mjs`, and passes only those facts to the model, which must cite the fact ids it used. No relevant fact, or no valid citation, means the app answers "I don't have reliable information on that" and offers **Ask staff**. Košice has only public-transport facts from the city operator (the airport's own site refuses automated access), so most Košice questions take that path by design.
+
+### Getting to the airport
+
+- **Starting point:** device location (errors are told apart: permission denied, position unavailable, timeout; the last two are retried once) or a typed address/town geocoded with OpenStreetMap Nominatim (one request per submit, identifying User-Agent, cached). Neither is stored.
+- **Car / taxi / walking:** OSRM driving route. Car = drive × 1.2 + 10 min parking; taxi = drive × 1.2 + 5 min drop-off; walking = route distance at 4.5 km/h. All labelled as estimates.
+- **Public transport:** no timetable API is used. `data/airports/<code>/transit-links.json` holds the fixed city–airport links from official sources (line, boarding stop, ride time, interval, first/last, price, each with its source URL). The app picks the link whose boarding stop is nearest the starting point and estimates *time to the stop + one full interval + ride time*. Beyond ~30 km from the city centre it does not apply city links and points to Google Maps. The same facts feed the Q&A knowledge base.
 
 ### Privacy
 
@@ -77,7 +83,9 @@ The ticket PDF is read in memory in `/api/ticket`; nothing is written to disk or
 | AeroDataBox | Live flight status (when a key is configured) | https://aerodatabox.com | Basic plan: non-commercial use, attribution required. Credited next to the flight status. |
 | Vienna Airport website and *Vienna Airport Guide 2026* (PDF) | Airport facts for Vienna in `data/airports/vie/` (135 facts, retrieved 2026-11-28), each linking the exact page it came from | https://www.viennaairport.com | © Flughafen Wien AG, all rights reserved; see [terms of use](https://www.viennaairport.com/en/website_terms_of_use) and [imprint](https://www.viennaairport.com/en/imprint). **Note:** the terms prohibit automated reading of the site and reuse of its texts needs the operator's consent. Our facts are short paraphrases with attribution, not copied text; we have not yet obtained that consent and will remove the data if Flughafen Wien AG objects. |
 | Košice Airport website | Departures board link only; no facts collected (site refuses automated access) | https://www.airportkosice.sk | — |
+| Dopravný podnik mesta Košice (DPMK) | Bus 23 / N3 to the airport and city transport fares, in `data/airports/ksc/transit-links.json` (timetables valid from 1.11.2026, retrieved 2026-11-28) | https://www.dpmk.sk/cp/linka/40023, https://www.dpmk.sk/cestovanie/fares-excerpt-foreign-visitors | © Dopravný podnik mesta Košice, a.s., all rights reserved; [terms](https://www.dpmk.sk/node/89468) require prior written consent for reuse. Same approach as Vienna: short paraphrased facts with attribution and links, consent not yet obtained, removed on request. DPMK publishes no ride time, so the app does not estimate public transport for Košice. |
 | OSRM demo server (Project OSRM) with OpenStreetMap data | Driving time and route distance to the airport, on request only | https://router.project-osrm.org, https://www.openstreetmap.org/copyright | Map data © OpenStreetMap contributors, ODbL. The demo server is for light use; coordinates are rounded to ~100 m and not stored. |
+| OpenStreetMap Nominatim | Turning a typed starting point into coordinates; coordinates of transit stops | https://nominatim.openstreetmap.org, https://operations.osmfoundation.org/policies/nominatim/ | Data © OpenStreetMap contributors, ODbL. Used per the Nominatim usage policy (no autocomplete, one request per submit, identifying User-Agent, cached). |
 | Atkinson Hyperlegible Next | Typeface | https://fonts.google.com/specimen/Atkinson+Hyperlegible+Next | SIL Open Font License 1.1 |
 
 All icons were drawn for this project. Airport coordinates in `src/lib/geo.ts` are approximate and used only to decide Schengen exit and EU 261 distance bands. Step durations in the timeline are our own planning estimates and are labelled as such in the app.

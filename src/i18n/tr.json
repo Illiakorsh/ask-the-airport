@@ -319,6 +319,13 @@
       "route_failed": "Nereden yola çıktığınızı biliyoruz, ancak rota hizmeti yanıt vermedi. Tekrar deneyin veya süreyi kendiniz ayarlayın.",
       "not_found": "Bu yeri bulamadık. Daha ayrıntılı bir adres veya şehir adı deneyin.",
       "geocode_failed": "Yer araması yanıt vermedi. Tekrar deneyin veya süreyi kendiniz ayarlayın."
-    }
+    },
+    "transitLink": "{name}, kalkış: {from} – yaklaşık {ride} dk, {every} dk'da bir",
+    "toStop": "Durağa ulaşma süreniz ({stop}):",
+    "transitHow": "Tahmin: durağa {toStop} dk + sonraki kalkış için {every} dk (en kötü durumda) + {ride} dk yolculuk = {total} dk.",
+    "transitFar": "Başlangıç noktanız {city} şehrine yaklaşık {km} km uzaklıkta; bu yüzden şehrin havalimanı bağlantıları geçerli değil ve toplu taşıma süresini tahmin edemiyoruz. Kesin bağlantı için Google Haritalar'ı kullanın ve süreyi kendiniz ayarlayın. O zamana kadar {min} dk ile planlıyoruz.",
+    "tooFarWalk": "Yürümek için çok uzak (≈ {min} dk)",
+    "transitInfo": "{name} havalimanına gider, kalkış: {from}.",
+    "transitNoRide": "İşletmeci yolculuğun ne kadar sürdüğünü yayımlamıyor, bu yüzden tahmin edemiyoruz. Kesin bağlantı için Google Haritalar'ı kullanın ve süreyi kendiniz ayarlayın. O zamana kadar {min} dk ile planlıyoruz."
   }
 }

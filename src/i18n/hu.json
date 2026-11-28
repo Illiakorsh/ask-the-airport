@@ -319,6 +319,13 @@
       "route_failed": "Tudjuk, honnan indul, de az útvonaltervező szolgáltatás nem válaszolt. Próbálja újra, vagy állítsa be az időt kézzel.",
       "not_found": "Nem találtuk ezt a helyet. Próbálkozzon pontosabb címmel vagy a település nevével.",
       "geocode_failed": "A helykeresés nem válaszolt. Próbálja újra, vagy állítsa be az időt kézzel."
-    }
+    },
+    "transitLink": "{name}, indulás: {from} – kb. {ride} perc, {every} percenként",
+    "toStop": "Az Ön ideje a megállóig ({stop}):",
+    "transitHow": "Becslés: {toStop} perc a megállóig + {every} perc a következő indulásig (legrosszabb esetben) + {ride} perc utazás = {total} perc.",
+    "transitFar": "Az indulási hely kb. {km} km-re van ettől a várostól: {city}. Ezért a város reptéri járatai nem érvényesek, és nem tudjuk megbecsülni a tömegközlekedést. Pontos csatlakozásért használja a Google Térképet, és állítsa be az időt saját maga. Addig {min} perccel számolunk.",
+    "tooFarWalk": "Túl messze gyalog (≈ {min} perc)",
+    "transitInfo": "{name} a repülőtérre megy, indulás: {from}.",
+    "transitNoRide": "Az üzemeltető nem teszi közzé a menetidőt, ezért nem tudjuk megbecsülni. Pontos csatlakozásért használja a Google Térképet, és állítsa be az időt saját maga. Addig {min} perccel számolunk."
   }
 }

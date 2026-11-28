@@ -319,7 +319,14 @@
       "route_failed": "We know where you are starting from, but the route service did not answer. Try again, or set the time yourself.",
       "not_found": "We could not find that place. Try a fuller address or the name of the town.",
       "geocode_failed": "The place search did not answer. Try again, or set the time yourself."
-    }
+    },
+    "transitLink": "{name} from {from}: about {ride} min, every {every} min",
+    "toStop": "Your time to get to {stop}:",
+    "transitHow": "Estimate: {toStop} min to the stop + {every} min for the next departure (worst case) + {ride} min ride = {total} min.",
+    "transitFar": "You are starting about {km} km from {city}, so the city's airport links don't apply and we cannot estimate public transport. Use Google Maps for an exact connection and set the time yourself. Until then the plan uses {min} min.",
+    "tooFarWalk": "Too far to walk (≈ {min} min)",
+    "transitInfo": "{name} goes to the airport from {from}.",
+    "transitNoRide": "The operator does not publish how long the ride takes, so we cannot estimate it. Use Google Maps for an exact connection and set the time yourself. Until then the plan uses {min} min."
   },
   "staffSide": {
     "typeHere": "Please type your reply here"

@@ -1,0 +1,123 @@
+{
+  "airport": "VIE",
+  "topic": "transport",
+  "note": "Structured city-to-airport links. Every value is taken from the cited page; ride times are published for the airport–city journey. Stop coordinates are from OpenStreetMap (Nominatim, retrieved 2026-11-28) and are used only to pick the nearest link.",
+  "city_centre": {
+    "name": "Stephansplatz",
+    "lat": 48.20846,
+    "lon": 16.37204,
+    "coords_source": "OpenStreetMap (Nominatim)"
+  },
+  "facts": [
+    {
+      "id": "vie-transit-cat",
+      "text": "City Airport Train (CAT, currently run with coaches) from Wien Mitte to Vienna Airport: 21 minutes non-stop, every 12 minutes between 7 a.m. and 7 p.m. and every 15 minutes otherwise; first from Wien Mitte 05:30, last 23:07; €14.90 one way.",
+      "source_url": "https://viennaairport.com/en/passengers/arrival__parking/city_airport_train_cat",
+      "source_name": "Vienna Airport – City Airport Train (CAT)",
+      "retrieved_at": "2026-11-28",
+      "lang": "en",
+      "link": {
+        "mode": "train",
+        "name": "CAT",
+        "from_name": "Wien Mitte",
+        "from_lat": 48.20563,
+        "from_lon": 16.38425,
+        "ride_min": 21,
+        "every_min": 15,
+        "every_note": "every 12 min 7:00–19:00, otherwise 15 min",
+        "first": "05:30",
+        "last": "23:07",
+        "price": "€14.90 one way",
+        "primary": true
+      }
+    },
+    {
+      "id": "vie-transit-s7",
+      "text": "S7 suburban train from Wien Mitte to Vienna Airport: 25 minutes, every 30 minutes with extra trains in rush hour; fares from €4.10 including the whole Vienna public transport network.",
+      "source_url": "https://viennaairport.com/en/passengers/arrival__parking/s-bahn__suburban_railway",
+      "source_name": "Vienna Airport – S-Bahn (suburban railway)",
+      "retrieved_at": "2026-11-28",
+      "lang": "en",
+      "link": {
+        "mode": "train",
+        "name": "S7",
+        "from_name": "Wien Mitte",
+        "from_lat": 48.20563,
+        "from_lon": 16.38425,
+        "ride_min": 25,
+        "every_min": 30,
+        "every_note": "every 30 min, extra trains in rush hour",
+        "first": null,
+        "last": null,
+        "price": "from €4.10",
+        "primary": false
+      }
+    },
+    {
+      "id": "vie-transit-railjet",
+      "text": "ÖBB Railjet from Wien Hauptbahnhof (Vienna Central Station) to Vienna Airport: 15 minutes, every 30 minutes; fares from €4.10.",
+      "source_url": "https://viennaairport.com/en/passengers/arrival__parking/s-bahn__suburban_railway",
+      "source_name": "Vienna Airport – S-Bahn (suburban railway)",
+      "retrieved_at": "2026-11-28",
+      "lang": "en",
+      "link": {
+        "mode": "train",
+        "name": "ÖBB Railjet",
+        "from_name": "Wien Hauptbahnhof",
+        "from_lat": 48.18499,
+        "from_lon": 16.37794,
+        "ride_min": 15,
+        "every_min": 30,
+        "every_note": "every 30 min",
+        "first": null,
+        "last": null,
+        "price": "from €4.10",
+        "primary": false
+      }
+    },
+    {
+      "id": "vie-transit-vab2",
+      "text": "Vienna Airport Bus VAB2 from Morzinplatz/Schwedenplatz to Vienna Airport: about 20 minutes, around the clock.",
+      "source_url": "https://viennaairport.com/en/passengers/arrival__parking/bus_connections",
+      "source_name": "Vienna Airport – Bus connections",
+      "retrieved_at": "2026-11-28",
+      "lang": "en",
+      "link": {
+        "mode": "bus",
+        "name": "Vienna Airport Bus VAB2",
+        "from_name": "Morzinplatz/Schwedenplatz",
+        "from_lat": 48.21179,
+        "from_lon": 16.37761,
+        "ride_min": 20,
+        "every_min": null,
+        "every_note": null,
+        "first": null,
+        "last": null,
+        "price": null,
+        "primary": false
+      }
+    },
+    {
+      "id": "vie-transit-vab1",
+      "text": "Vienna Airport Bus VAB1 from Westbahnhof via Hauptbahnhof to Vienna Airport: about 40 minutes, half-hourly.",
+      "source_url": "https://viennaairport.com/en/passengers/arrival__parking/bus_connections",
+      "source_name": "Vienna Airport – Bus connections",
+      "retrieved_at": "2026-11-28",
+      "lang": "en",
+      "link": {
+        "mode": "bus",
+        "name": "Vienna Airport Bus VAB1",
+        "from_name": "Westbahnhof",
+        "from_lat": 48.19654,
+        "from_lon": 16.33628,
+        "ride_min": 40,
+        "every_min": 30,
+        "every_note": "half-hourly",
+        "first": null,
+        "last": null,
+        "price": null,
+        "primary": false
+      }
+    }
+  ]
+}

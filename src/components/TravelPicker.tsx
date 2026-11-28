@@ -2,7 +2,8 @@
 import { useState } from "react";
 import type { AirportProfile } from "@/lib/airports";
 import { addMinutes, formatClock } from "@/lib/time";
-import { TRAVEL_MODES, googleMapsUrl, minutesFor, type TravelMode, type TravelState, DEFAULT_MINUTES } from "@/lib/travel";
+import { TRAVEL_MODES, googleMapsUrl, minutesFor, pickById, WALK_MAX_MIN, type TravelMode, type TravelState, DEFAULT_MINUTES } from "@/lib/travel";
+import { pickTransit, transitEstimate } from "@/lib/transit";
 import { useI18n } from "@/i18n";
 import { Icon, type IconName } from "./Icon";
 import { SourceChip } from "./SourceChip";
@@ -51,7 +52,9 @@ export function TravelPicker({
   const busy = geo === "locating" || geo === "routing" || geo === "geocoding";
   const hasGeo = typeof navigator !== "undefined" && "geolocation" in navigator;
   const mode = travel.mode;
-  const current = minutesFor(travel, mode);
+  const current = minutesFor(travel, mode, airport.code);
+  const transit = travel.route?.farKm ? ({ kind: "far", km: travel.route.farKm } as const) : pickById(airport.code, travel.route?.transitLinkId);
+  const toStop = travel.toStopMin ?? 15;
   const destination = airport.name;
 
   /** Route from a known origin. Failures here are routing failures, not location failures. */
@@ -63,7 +66,16 @@ export function TravelPicker({
       const res = await fetch(`/api/route-time?${q}`);
       const d = await res.json();
       if (!res.ok) throw new Error(d?.error ?? String(res.status));
-      setTravel((p) => ({ ...p, route: { carMinutes: d.minutes, km: d.km } }));
+      const pick = pickTransit(airport.code, o);
+      setTravel((p) => ({
+        ...p,
+        route: {
+          carMinutes: d.minutes,
+          km: d.km,
+          transitLinkId: pick.kind === "link" ? pick.fact.id : null,
+          farKm: pick.kind === "far" ? pick.km : null,
+        },
+      }));
       setGeo("idle");
     } catch (e) {
       console.warn(`[travel] step=route failed: ${e instanceof Error ? e.message : e}`);
@@ -126,16 +138,20 @@ export function TravelPicker({
 
       <div className="grid grid-cols-2 gap-2" role="radiogroup" aria-label={t("travel.title")}>
         {TRAVEL_MODES.map((m) => {
-          const { minutes, source } = minutesFor(travel, m);
+          const { minutes, source } = minutesFor(travel, m, airport.code);
           const selected = m === mode;
+          // Walking far beyond an hour is not a realistic way to reach a flight: shown, but disabled.
+          const tooFar = m === "walk" && source === "estimate" && minutes !== null && minutes > WALK_MAX_MIN;
           return (
             <button
               key={m}
               type="button"
               role="radio"
               aria-checked={selected}
+              aria-disabled={tooFar && !selected}
+              disabled={tooFar && !selected}
               onClick={() => setTravel((p) => ({ ...p, mode: m }))}
-              className={`rounded-xl border-2 p-3 text-left ${selected ? "border-ink bg-sign-soft" : "border-line bg-surface"}`}
+              className={`rounded-xl border-2 p-3 text-left ${selected ? "border-ink bg-sign-soft" : "border-line bg-surface"} ${tooFar ? "opacity-50" : ""}`}
             >
               <span className="flex items-center gap-2">
                 <span className={`flex h-9 w-9 items-center justify-center rounded-lg ${selected ? "bg-sign text-sign-ink" : "bg-card"}`}>
@@ -146,6 +162,8 @@ export function TravelPicker({
               <span className="mt-2 block text-[15px] font-bold tabular">
                 {busy && m !== "transit" && source !== "manual" ? (
                   <span className="inline-block h-4 w-24 animate-pulse rounded bg-line align-middle" aria-label={t("travel.calculating")} />
+                ) : tooFar ? (
+                  <span className="text-muted">{t("travel.tooFarWalk", { min: minutes })}</span>
                 ) : minutes !== null ? (
                   <>
                     {source === "estimate" ? "≈ " : ""}
@@ -158,7 +176,7 @@ export function TravelPicker({
                   <span className="text-muted">{t("travel.needOrigin")}</span>
                 )}
               </span>
-              {minutes !== null ? (
+              {minutes !== null && !tooFar ? (
                 <span className="block text-[13px] font-semibold text-muted tabular">
                   {t("travel.leaveAt", { time: formatClock(addMinutes(arriveAt, -minutes), airport.timeZone) })}
                 </span>
@@ -168,8 +186,72 @@ export function TravelPicker({
         })}
       </div>
 
-      {mode === "transit" && current.minutes === null ? (
-        <p className="rounded-lg bg-warn-soft p-2.5 text-[14px] font-semibold">{t("travel.transitNote", { min: DEFAULT_MINUTES })}</p>
+      {mode === "transit" ? (
+        <div className="space-y-2 rounded-xl border border-line bg-surface p-3">
+          {transit.kind === "link" ? (
+            <>
+              <p className="text-[16px] font-bold leading-snug">
+                {t("travel.transitLink", {
+                  name: transit.fact.link.name,
+                  from: transit.fact.link.from_name,
+                  ride: transit.fact.link.ride_min,
+                  every: transit.fact.link.every_min,
+                })}
+              </p>
+              {transit.fact.link.every_note || transit.fact.link.price || transit.fact.link.first ? (
+                <p className="text-[14px] text-muted">
+                  {[
+                    transit.fact.link.every_note,
+                    transit.fact.link.first && transit.fact.link.last ? `${transit.fact.link.first}–${transit.fact.link.last}` : null,
+                    transit.fact.link.price,
+                  ]
+                    .filter(Boolean)
+                    .join(" · ")}
+                </p>
+              ) : null}
+              <label className="flex flex-wrap items-center gap-2 text-[14px] font-bold">
+                {t("travel.toStop", { stop: transit.fact.link.from_name })}
+                <select
+                  value={toStop}
+                  onChange={(e) => setTravel((p) => ({ ...p, toStopMin: Number(e.target.value) }))}
+                  className="min-h-10 rounded-lg border-2 border-line bg-card px-2 text-[16px] font-bold tabular"
+                >
+                  {[5, 10, 15, 20, 25, 30, 40, 45, 60].map((m) => (
+                    <option key={m} value={m}>
+                      {t("timeline.travelMin", { min: m })}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <p className="text-[13px] text-muted">
+                {t("travel.transitHow", {
+                  toStop,
+                  every: transit.fact.link.every_min,
+                  ride: transit.fact.link.ride_min,
+                  total: transitEstimate(transit.fact.link, toStop),
+                })}
+              </p>
+              <SourceChip label={transit.fact.source_name} date={transit.fact.retrieved_at} url={transit.fact.source_url} />
+            </>
+          ) : transit.kind === "info" ? (
+            <>
+              <p className="text-[16px] font-bold leading-snug">
+                {t("travel.transitInfo", { name: transit.fact.link.name, from: transit.fact.link.from_name })}
+              </p>
+              <p className="text-[14px] text-muted">
+                {[transit.fact.link.every_note, transit.fact.link.first && transit.fact.link.last ? `${transit.fact.link.first}–${transit.fact.link.last}` : null, transit.fact.link.price]
+                  .filter(Boolean)
+                  .join(" · ")}
+              </p>
+              <p className="rounded-lg bg-warn-soft p-2.5 text-[14px] font-semibold">{t("travel.transitNoRide", { min: DEFAULT_MINUTES })}</p>
+              <SourceChip label={transit.fact.source_name} date={transit.fact.retrieved_at} url={transit.fact.source_url} />
+            </>
+          ) : transit.kind === "far" ? (
+            <p className="text-[15px] font-semibold">{t("travel.transitFar", { km: transit.km, city: t(`airport.${airport.code}`), min: DEFAULT_MINUTES })}</p>
+          ) : (
+            <p className="text-[15px] font-semibold">{t("travel.transitNote", { min: DEFAULT_MINUTES })}</p>
+          )}
+        </div>
       ) : null}
 
       <div className="flex flex-wrap items-center gap-2">

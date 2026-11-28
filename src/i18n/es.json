@@ -319,6 +319,13 @@
       "route_failed": "Sabemos desde dónde sale, pero el servicio de rutas no ha respondido. Inténtelo de nuevo o fije el tiempo usted mismo.",
       "not_found": "No hemos encontrado ese lugar. Pruebe con una dirección más completa o el nombre de la localidad.",
       "geocode_failed": "La búsqueda de lugares no ha respondido. Inténtelo de nuevo o fije el tiempo usted mismo."
-    }
+    },
+    "transitLink": "{name} desde {from}: unos {ride} min, cada {every} min",
+    "toStop": "Su tiempo hasta la parada {stop}:",
+    "transitHow": "Estimación: {toStop} min hasta la parada + {every} min hasta la próxima salida (en el peor caso) + {ride} min de trayecto = {total} min.",
+    "transitFar": "Usted sale a unos {km} km de {city}, así que las conexiones de la ciudad con el aeropuerto no sirven y no podemos estimar el transporte público. Use Google Maps para ver una conexión exacta y fije el tiempo usted mismo. Mientras tanto, planificamos con {min} min.",
+    "tooFarWalk": "Demasiado lejos para ir a pie (≈ {min} min)",
+    "transitInfo": "{name} va al aeropuerto desde {from}.",
+    "transitNoRide": "El operador no publica cuánto dura el trayecto, así que no podemos estimarlo. Use Google Maps para ver una conexión exacta y fije el tiempo usted mismo. Mientras tanto, planificamos con {min} min."
   }
 }
