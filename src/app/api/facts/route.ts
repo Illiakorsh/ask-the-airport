@@ -9,6 +9,7 @@ export async function GET(req: Request) {
   if (!isAirportCode(airport)) return Response.json({ error: "bad_airport" }, { status: 400 });
   const ids = (u.searchParams.get("ids") ?? "").split(",").filter(Boolean);
   const all = await loadFacts(airport);
-  const facts = ids.length ? all.filter((f) => ids.includes(f.id)) : all;
+  const hinted = u.searchParams.get("hinted") === "1";
+  const facts = ids.length || hinted ? all.filter((f) => ids.includes(f.id) || (hinted && f.hints?.length)) : all;
   return Response.json({ facts, total: all.length });
 }

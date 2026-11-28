@@ -43,14 +43,11 @@ export function Trip({
   const prev = useRef<FlightStatus | null>(null);
 
   // Facts that back timeline steps and the disruption screen.
+  // Two ways a fact gets here: listed in the airport profile's factHints, or tagged with `hints` in its data file
+  // (e.g. hand-collected facts), so new data shows up without code changes.
   useEffect(() => {
     const ids = Object.values(airport.factHints).flat();
-    if (!ids.length) {
-      // eslint-disable-next-line react-hooks/set-state-in-effect -- reset for airports without hints
-      setFacts([]);
-      return;
-    }
-    fetch(`/api/facts?airport=${airport.code}&ids=${ids.join(",")}`)
+    fetch(`/api/facts?airport=${airport.code}&ids=${ids.join(",")}&hinted=1`)
       .then((r) => r.json())
       .then((d) => setFacts(d.facts ?? []))
       .catch(() => setFacts([]));
@@ -81,7 +78,8 @@ export function Trip({
   for (const [k, ids] of Object.entries(airport.factHints)) {
     byStep[k] = facts.filter((f) => ids?.includes(f.id));
   }
-  const pick = (k: "info" | "assistance") => facts.filter((f) => airport.factHints[k]?.includes(f.id));
+  for (const f of facts) for (const h of f.hints ?? []) if (!byStep[h]?.some((x) => x.id === f.id)) byStep[h] = [...(byStep[h] ?? []), f];
+  const pick = (k: "info" | "assistance") => byStep[k] ?? [];
 
   const disrupted = status && (status.status === "cancelled" || status.status === "delayed");
   const timeline = <Timeline steps={steps} now={now} timeZone={tz} facts={byStep} gate={status?.gate ?? null} />;

@@ -51,4 +51,7 @@ export interface Fact {
   lang?: string;
   original?: string;
   topic?: string;
+  /** Screens that should show this fact besides Ask (see data/airports/README.md). */
+  hints?: string[];
+  collected?: "manual" | string;
 }

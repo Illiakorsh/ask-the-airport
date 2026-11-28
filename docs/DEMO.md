@@ -26,10 +26,12 @@ Run the Talk to staff part in **Chrome on Android or desktop Chrome**. Firefox h
 | 1:45 | "The app doesn't just show red. It tells her what to do, and it's honest: at 50 minutes she isn't entitled to meals yet. For a 1,571 km flight that starts at 3 hours, and here's the article of the law." | Scroll to *What you may be entitled to*; tap **Reg. 261/2004 · Article 6** to show the verbatim text. Tap **Show my updated plan**. |
 | 2:15 | "Gate change." | Demo control → **3. Gate change**. Banner: gate 4 (was 2). |
 | 2:30 | "And now the hard case from the brief: the flight is cancelled and Jana uses a wheelchair." | Demo control → **4. Cancelled**. Turn on **I use a wheelchair or need assistance**. |
-| 2:45 | "First step: tell any staff member; the airline must give her priority. Her choice of refund or new flight, meals, hotel, compensation, each with its conditions and the article. Košice doesn't publish an assistance number we could verify, so we say so instead of making one up." | Scroll through *What to do now*, *Assistance contact*, rights cards. |
+| 2:45 | "First step: tell any staff member; the airline must give her priority. Her choice of refund or new flight, meals, hotel, compensation, each with its conditions and the article. Our data has no verified assistance contact for Košice yet, so the app says that and sends her to staff instead of making a number up." | Scroll through *What to do now*, *Assistance contact*, rights cards. |
 | 3:20 | "She has a question the airport doesn't answer online." | Tab **Ask** → type *Is there a pharmacy?* → "I don't have reliable information on that", with **Ask staff in Slovak**. |
 | 3:50 | "So we help her ask a person." | Tap **Ask staff in Slovak**. The sentence appears large in Slovak; tap **Play aloud**. Then **Listen to staff reply** (or let staff type) → translated into English. |
 | 4:30 | Close: "Jana always knows the next step, sees where every fact comes from, and gets 'ask staff' instead of a guess." | Switch language to Українська to show the UI and answers follow the passenger. |
+
+> **Note for whoever updates this script:** the Košice lines above describe the app with *no* hand-collected Košice facts. Once facts are added to `data/airports/ksc/` (see `data/airports/README.md`), the assistance card at 2:45 shows them with their source chips, and the 3:20 question should be one those facts still don't cover. Re-run `node scripts/check-facts.mjs` and `node --env-file=.env.local scripts/retrieval-check.mjs` and reword 2:45 and 3:20 to match what the app then says.
 
 ## If something goes wrong
 
