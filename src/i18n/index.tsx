@@ -4,16 +4,34 @@ import en from "./en.json";
 import sk from "./sk.json";
 import uk from "./uk.json";
 import de from "./de.json";
+import fr from "./fr.json";
+import es from "./es.json";
+import zh from "./zh.json";
+import it from "./it.json";
+import pl from "./pl.json";
+import pt from "./pt.json";
+import cs from "./cs.json";
+import hu from "./hu.json";
+import tr from "./tr.json";
 import type { Locale } from "@/lib/types";
 
 type Dict = { [k: string]: string | Dict };
-const DICTS: Record<Locale, Dict> = { en, sk, uk, de } as Record<Locale, Dict>;
+const DICTS: Record<Locale, Dict> = { en, sk, uk, de, fr, es, zh, it, pl, pt, cs, hu, tr } as Record<Locale, Dict>;
 
 export const LOCALES: { code: Locale; label: string; speechTag: string }[] = [
   { code: "en", label: "English", speechTag: "en-GB" },
   { code: "sk", label: "Slovenčina", speechTag: "sk-SK" },
   { code: "uk", label: "Українська", speechTag: "uk-UA" },
   { code: "de", label: "Deutsch", speechTag: "de-AT" },
+  { code: "fr", label: "Français", speechTag: "fr-FR" },
+  { code: "es", label: "Español", speechTag: "es-ES" },
+  { code: "zh", label: "中文", speechTag: "zh-CN" },
+  { code: "it", label: "Italiano", speechTag: "it-IT" },
+  { code: "pl", label: "Polski", speechTag: "pl-PL" },
+  { code: "pt", label: "Português", speechTag: "pt-PT" },
+  { code: "cs", label: "Čeština", speechTag: "cs-CZ" },
+  { code: "hu", label: "Magyar", speechTag: "hu-HU" },
+  { code: "tr", label: "Türkçe", speechTag: "tr-TR" },
 ];
 
 function lookup(d: Dict, key: string): string | undefined {

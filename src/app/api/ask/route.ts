@@ -5,7 +5,10 @@ import type { Fact, Locale } from "@/lib/types";
 
 export const runtime = "nodejs";
 
-const LANG: Record<Locale, string> = { en: "English", sk: "Slovak", uk: "Ukrainian", de: "German" };
+const LANG: Record<Locale, string> = {
+  en: "English", sk: "Slovak", uk: "Ukrainian", de: "German",
+  fr: "French", es: "Spanish", zh: "Simplified Chinese", it: "Italian", pl: "Polish", pt: "Portuguese", cs: "Czech", hu: "Hungarian", tr: "Turkish",
+};
 
 type Answer = { answerable: boolean; answer: string; cited_ids: string[] };
 const isAnswer = (x: unknown): x is Answer => {

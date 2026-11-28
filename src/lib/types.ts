@@ -1,5 +1,5 @@
 export type AirportCode = "VIE" | "KSC";
-export type Locale = "en" | "sk" | "uk" | "de";
+export type Locale = "en" | "sk" | "uk" | "de" | "fr" | "es" | "zh" | "it" | "pl" | "pt" | "cs" | "hu" | "tr";
 
 /** What we keep from a ticket. Deliberately no passenger name or booking reference. */
 export interface Ticket {

@@ -1,1 +1,285 @@
-{}
+{
+  "app": {
+    "name": "Ask the Airport",
+    "tagline": "Von Ihrer Haustür bis zum Gate, Schritt für Schritt.",
+    "language": "Sprache",
+    "theme": "Darstellung",
+    "themeLight": "Hell",
+    "themeDark": "Dunkel"
+  },
+  "nav": {
+    "trip": "Meine Reise",
+    "ask": "Fragen",
+    "staff": "Mit Personal sprechen"
+  },
+  "airport": {
+    "choose": "Von welchem Flughafen fliegen Sie ab?",
+    "VIE": "Wien",
+    "KSC": "Košice",
+    "VIEfull": "Flughafen Wien",
+    "KSCfull": "Flughafen Košice"
+  },
+  "home": {
+    "title": "Ihr Flug, einfach erklärt",
+    "lead": "Fügen Sie Ihr Ticket hinzu. Wir sagen Ihnen, wann Sie von zu Hause losfahren sollten und was bei jedem Schritt zu tun ist.",
+    "upload": "Ticket hinzufügen (PDF)",
+    "uploadHint": "Bordkarte oder E-Ticket",
+    "privacy": "Ihr Ticket wird nur kurz im Arbeitsspeicher gelesen und nie gespeichert. Ihren Namen lesen wir nicht.",
+    "orType": "Kein PDF? Flug selbst eingeben",
+    "flightNumber": "Flugnummer",
+    "flightNumberHint": "Buchstaben und Zahlen auf Ihrem Ticket, zum Beispiel OS712",
+    "date": "Datum",
+    "departureTime": "Abflugzeit",
+    "destination": "Ziel (Flughafencode, optional)",
+    "destinationHint": "3 Buchstaben auf Ihrem Ticket, zum Beispiel LTN für London Luton",
+    "bags": "Möchten Sie einen Koffer aufgeben?",
+    "bagsYes": "Ja",
+    "bagsNo": "Nein, nur Handgepäck",
+    "bagsUnknown": "Weiß ich nicht",
+    "continue": "Meinen Plan zeigen",
+    "sample": "Beispielflug ausprobieren",
+    "sampleHint": "Košice → London, Abflug in etwa 2 Stunden",
+    "reading": "Ihr Ticket wird gelesen…",
+    "readFailed": "Wir konnten diese Datei nicht lesen. Bitte geben Sie Ihren Flug selbst ein.",
+    "checkDetails": "Bitte prüfen Sie, was wir gefunden haben",
+    "foundBy_llm": "Von KI aus Ihrem Ticket gelesen. Bitte prüfen Sie die Angaben.",
+    "foundBy_pattern": "Aus Ihrem Ticket gelesen. Bitte prüfen Sie die Angaben.",
+    "notSupported": "Diese App deckt derzeit Abflüge von Wien (VIE) und Košice (KSC) ab.",
+    "required": "Bitte füllen Sie dieses Feld aus"
+  },
+  "status": {
+    "on_time": "Pünktlich",
+    "delayed": "Verspätet",
+    "cancelled": "Annulliert",
+    "boarding": "Boarding",
+    "departed": "Gestartet",
+    "unknown": "Kein Live-Status",
+    "gate": "Gate",
+    "gateTbd": "noch offen",
+    "updated": "aktualisiert {time}",
+    "checked": "geprüft {time}",
+    "departs": "Abflug",
+    "newTime": "Neue Zeit",
+    "source": "Status von",
+    "noLive": "Für diesen Flug haben wir keinen Live-Status. Die Zeiten unten stammen von Ihrem Ticket. Achten Sie am Flughafen auf die Abflugbildschirme.",
+    "board": "Offizielle Abflugtafel",
+    "unavailable": "Live-Status nicht verfügbar",
+    "unavailableSince": "Live-Status nicht verfügbar · letzte Aktualisierung {time}",
+    "delayedBy": "+{min} Min."
+  },
+  "banner": {
+    "delayed": "Ihr Flug hat {min} Minuten Verspätung. Neuer Abflug: {time}. Ihr Plan wurde angepasst.",
+    "gate": "Gate geändert: jetzt Gate {gate} (vorher {old}).",
+    "cancelled": "Ihr Flug wurde annulliert. So geht es jetzt weiter.",
+    "back": "Der Status Ihres Flugs hat sich geändert: {status}.",
+    "dismiss": "OK, verstanden"
+  },
+  "timeline": {
+    "title": "Ihr Plan",
+    "now": "Jetzt",
+    "next": "Als Nächstes",
+    "done": "Erledigt",
+    "whatHappens": "Was passiert hier?",
+    "estimate": "Die Zeit ist unsere Schätzung. Planen Sie wenn möglich etwas mehr ein.",
+    "beforeStart": "Sie müssen noch nichts tun. Ihr erster Schritt ist um {time}.",
+    "after": "Ihr Gate ist geschlossen.",
+    "travel": "Fahrzeit zum Flughafen",
+    "travelMin": "{min} Min.",
+    "assistanceToggle": "Ich nutze einen Rollstuhl oder brauche Unterstützung",
+    "assistanceOn": "Plan mit Unterstützung ist aktiv. Wir haben mehr Zeit und einen Schritt für die Unterstützung eingeplant.",
+    "sourceEstimate": "Schätzung von Ask the Airport",
+    "forget": "Diesen Flug entfernen"
+  },
+  "steps": {
+    "leave_home": {
+      "title": "Von zu Hause losfahren",
+      "do": "Fahren Sie jetzt zum Flughafen.",
+      "explain": "Flughäfen bitten Sie, deutlich vor dem Abflug da zu sein, denn Check-in, Sicherheitskontrolle und der Weg zum Gate brauchen Zeit, und die Warteschlangen können lang sein. Nehmen Sie Ihren Reisepass oder Personalausweis und Ihr Ticket mit."
+    },
+    "arrive": {
+      "title": "Ankunft am Flughafen",
+      "do": "Gehen Sie in die Abflughalle und suchen Sie die Bildschirme.",
+      "explain": "Auf den Abflugbildschirmen stehen alle Flüge nach Uhrzeit und Flugnummer. Suchen Sie Ihre Flugnummer: Dort steht, zu welchem Check-in-Schalter Sie gehen müssen, und später auch Ihr Gate. Wenn etwas unklar ist, hilft Ihnen der Informationsschalter."
+    },
+    "assistance": {
+      "title": "Treffpunkt für Unterstützung",
+      "do": "Gehen Sie zum Treffpunkt für Unterstützung oder sagen Sie beim Check-in, dass Sie Unterstützung brauchen.",
+      "explain": "In der EU müssen Flughäfen Reisenden mit eingeschränkter Mobilität kostenlos helfen, von der Ankunft bis zu Ihrem Sitzplatz im Flugzeug. Am besten klappt es, wenn Sie Ihrer Fluggesellschaft mindestens 48 Stunden vor dem Flug Bescheid gegeben haben. Sie können aber auch am Reisetag noch fragen."
+    },
+    "checkin": {
+      "title": "Check-in und Gepäckabgabe",
+      "do": "Gehen Sie zum Check-in-Schalter Ihrer Fluggesellschaft und geben Sie Ihren Koffer ab.",
+      "do_no_bags": "Wenn Sie schon online eingecheckt haben, gehen Sie direkt zur Sicherheitskontrolle.",
+      "do_unknown_bags": "Wenn Sie einen Koffer haben, geben Sie ihn am Schalter Ihrer Fluggesellschaft ab. Wenn nicht und Sie online eingecheckt haben, gehen Sie zur Sicherheitskontrolle.",
+      "explain": "Beim Check-in wird bestätigt, dass Sie mitfliegen. Das Personal wiegt Ihren Koffer und gibt Ihnen einen Gepäckabschnitt. Heben Sie ihn gut auf: Sie brauchen ihn, falls Ihr Koffer verloren geht. Ihr Handgepäck behalten Sie bei sich."
+    },
+    "security": {
+      "title": "Sicherheitskontrolle",
+      "do": "Folgen Sie den Schildern zur Sicherheitskontrolle und halten Sie Ihre Bordkarte bereit.",
+      "explain": "Alle Reisenden müssen durch die Sicherheitskontrolle. Sie legen Handgepäck, Jacke, Gürtel und Metallgegenstände in eine Wanne und gehen durch einen Scanner. Die Regeln für Flüssigkeiten sind je nach Flughafen verschieden. Fragen Sie uns dazu im Bereich „Fragen“."
+    },
+    "passport": {
+      "title": "Passkontrolle",
+      "do": "Zeigen Sie bei der Passkontrolle Ihren Reisepass oder Personalausweis.",
+      "do_maybe": "Wenn Sie unterwegs an einer Passkontrolle vorbeikommen, zeigen Sie dort Ihren Reisepass oder Personalausweis.",
+      "explain": "Ihr Flug verlässt den Schengen-Raum. Deshalb prüft ein Beamter oder eine Beamtin Ihren Pass, bevor Sie zum Gate gehen können. Zu Stoßzeiten können die Warteschlangen lang sein.",
+      "explain_maybe": "Wir konnten nicht feststellen, ob Ihr Flug den Schengen-Raum verlässt. Sicherheitshalber haben wir Zeit für die Passkontrolle eingeplant."
+    },
+    "walk_gate": {
+      "title": "Zum Gate gehen",
+      "do": "Suchen Sie auf den Bildschirmen Ihre Gate-Nummer und gehen Sie dorthin.",
+      "explain": "Das Gate ist der Ausgang, an dem Sie ins Flugzeug einsteigen. Gate-Nummern erscheinen etwa eine Stunde vor dem Abflug auf den Bildschirmen und können sich ändern. Schauen Sie unterwegs also noch einmal nach. Auf dem Weg zu den Gates gibt es Geschäfte und Toiletten."
+    },
+    "boarding": {
+      "title": "Boarding beginnt",
+      "do": "Bleiben Sie an Ihrem Gate und achten Sie auf die Durchsage Ihrer Flugnummer.",
+      "explain": "Am Gate prüft das Personal Ihre Bordkarte und Ihren Pass. Dann gehen Sie zu Fuß oder fahren mit einem Bus zum Flugzeug. Oft wird in Gruppen eingestiegen, achten Sie daher auf die Durchsagen."
+    },
+    "gate_closes": {
+      "title": "Gate schließt",
+      "do": "Gehen Sie spätestens bis zu dieser Uhrzeit durch das Gate.",
+      "explain": "Wenn das Gate geschlossen ist, können Sie nicht mehr einsteigen, auch wenn das Flugzeug noch da ist. Das ist eine Regel der Fluggesellschaft, nicht des Flughafens."
+    }
+  },
+  "disruption": {
+    "title": "Was Sie jetzt tun können",
+    "delayedTitle": "Ihr Flug ist verspätet",
+    "cancelledTitle": "Ihr Flug ist annulliert",
+    "stayCalm": "Sie sind damit nicht allein. Das sind Ihre nächsten Schritte.",
+    "rightsTitle": "Worauf Sie Anspruch haben könnten",
+    "rightsNote": "Nach EU-Recht. Ob Sie Anspruch haben, hängt von Details ab, die wir nicht prüfen können. Fragen Sie daher Ihre Fluggesellschaft.",
+    "notLegal": "Information, keine Rechtsberatung. Zuerst entscheidet die Fluggesellschaft; für Beschwerden sind die nationalen Durchsetzungsstellen zuständig.",
+    "conditions": "Voraussetzungen",
+    "mayBe": "Sie haben möglicherweise Anspruch auf",
+    "readArticle": "Gesetzestext lesen",
+    "showPlan": "Meinen angepassten Plan zeigen",
+    "hidePlan": "Plan ausblenden",
+    "whereToGo": "Wohin Sie gehen",
+    "unknownPlace": "Wir haben keine verlässlichen Informationen, wo das am Flughafen {airport} ist. Fragen Sie am Informationsschalter.",
+    "delay": {
+      "s1": "Verlassen Sie den Flughafen nicht. Wenn sich etwas ändert, kann Ihr Flug auch früher als zur neuen Zeit starten.",
+      "s2": "Achten Sie weiter auf die Abflugbildschirme und auf Nachrichten Ihrer Fluggesellschaft.",
+      "s3": "Heben Sie die Belege für Essen und Getränke auf, die Sie während der Wartezeit kaufen.",
+      "s4": "Wenn die Verspätung auf mehrere Stunden anwächst, fragen Sie Ihre Fluggesellschaft nach Essensgutscheinen."
+    },
+    "cancel": {
+      "s1": "Fahren Sie noch nicht nach Hause und gehen Sie nicht noch einmal durch die Sicherheitskontrolle.",
+      "s2": "Gehen Sie zum Schalter Ihrer Fluggesellschaft (Ticket- oder Transferschalter). Wenn Sie ihn nicht finden, fragen Sie am Informationsschalter.",
+      "s3": "Bitten Sie um einen neuen Flug oder um Erstattung Ihres Geldes. Die Fluggesellschaft muss Sie wählen lassen.",
+      "s4": "Wenn Sie schon einen Koffer aufgegeben haben, fragen Sie, wo Sie ihn abholen können.",
+      "s5": "Wenn Sie warten müssen, bitten Sie um Essen, Getränke und, falls nötig, eine Hotelübernachtung. Heben Sie alle Belege auf."
+    },
+    "prm": {
+      "s0": "Sagen Sie einer beliebigen Mitarbeiterin oder einem Mitarbeiter, dass Sie Unterstützung brauchen. Sie müssen sich nicht anstellen: Die Fluggesellschaft muss Ihnen Vorrang geben.",
+      "contact": "Kontakt für Unterstützung",
+      "noContact": "Wir haben keine geprüfte Telefonnummer für Unterstützung am Flughafen {airport}. Bitten Sie eine Mitarbeiterin oder einen Mitarbeiter des Flughafens oder den Informationsschalter, die Unterstützung für Sie zu rufen."
+    }
+  },
+  "rights": {
+    "care": {
+      "title": "Essen, Getränke und zwei Telefonate oder E-Mails",
+      "cond": "Bei einer Verspätung von mindestens 2 Std. (Flüge bis 1500 km), 3 Std. (1500–3500 km) oder 4 Std. (längere Flüge) oder wenn der Flug annulliert wird."
+    },
+    "hotel": {
+      "title": "Hotel und Transport dorthin",
+      "cond": "Wenn Sie für den neuen Abflug über Nacht warten müssen."
+    },
+    "refund": {
+      "title": "Geld zurück oder ein neuer Flug",
+      "cond": "Wenn der Flug annulliert wird oder sich um mindestens 5 Stunden verspätet (Erstattung)."
+    },
+    "compensation": {
+      "title": "Ausgleichszahlung von 250 €, 400 € oder 600 €",
+      "cond": "Hängt von der Entfernung ab. Kein Anspruch, wenn Sie mindestens 14 Tage vorher informiert wurden oder wenn die Annullierung auf außergewöhnliche Umstände (zum Beispiel schlechtes Wetter) zurückgeht."
+    },
+    "priority": {
+      "title": "Vorrang und Betreuung für Reisende mit eingeschränkter Mobilität",
+      "cond": "Fluggesellschaften müssen Personen mit eingeschränkter Mobilität und ihren Begleitpersonen Vorrang geben."
+    },
+    "assistance": {
+      "title": "Kostenlose Unterstützung am Flughafen",
+      "cond": "Für Reisende mit eingeschränkter Mobilität. Am besten melden Sie sich 48 Stunden vorher bei der Fluggesellschaft an, aber der Flughafen muss sich auch ohne Anmeldung angemessen bemühen."
+    },
+    "scope": "Diese Regeln gelten, weil Ihr Flug von einem Flughafen in der EU abfliegt.",
+    "distance": "Ihr Flug ist etwa {km} km lang.",
+    "distanceUnknown": "Wir kennen die Flugstrecke nicht und zeigen daher alle Voraussetzungen.",
+    "notYet": "Bei der aktuellen Verspätung schreibt das EU-Recht noch keine Mahlzeiten vor. Bei Ihrem Flug gilt das ab {h} Stunden."
+  },
+  "ask": {
+    "title": "Fragen Sie den Flughafen {airport}",
+    "lead": "Fragen Sie nach Services, Öffnungszeiten, Regeln bei der Sicherheitskontrolle, Gepäckaufbewahrung oder dem Weg in die Stadt.",
+    "placeholder": "Zum Beispiel: Gibt es hier eine Apotheke?",
+    "send": "Fragen",
+    "thinking": "Suche in den Flughafeninformationen…",
+    "noInfo": "Dazu habe ich keine verlässlichen Informationen.",
+    "noInfoHint": "Das Personal am Informationsschalter kann helfen. Wir helfen Ihnen, dort zu fragen.",
+    "talkToStaff": "Personal auf {lang} fragen",
+    "sources": "Quellen",
+    "retrieved": "geprüft {date}",
+    "original": "Original",
+    "error": "Etwas ist schiefgelaufen. Bitte versuchen Sie es erneut oder fragen Sie das Personal.",
+    "offline": "Der Antwortdienst ist gerade nicht verfügbar. Das sind passende Informationen von der Website des Flughafens:",
+    "suggestions": "Fragen Sie zum Beispiel",
+    "s1": "Gibt es hier eine Apotheke?",
+    "s2": "Darf ich Flüssigkeiten durch die Sicherheitskontrolle mitnehmen?",
+    "s3": "Wo kann ich mein Gepäck aufbewahren lassen?",
+    "s4": "Wie komme ich ins Stadtzentrum?",
+    "you": "Sie",
+    "airportSays": "Flughafeninformation"
+  },
+  "staff": {
+    "title": "Mit Personal sprechen",
+    "lead": "Schreiben oder sagen Sie, was Sie brauchen. Wir machen daraus einen höflichen Satz auf {lang}, den Sie dem Personal zeigen oder vorspielen können.",
+    "yourQuestion": "Was möchten Sie fragen?",
+    "placeholder": "Zum Beispiel: Wo bekomme ich Hilfe mit meinem Rollstuhl?",
+    "make": "Satz auf {lang} erstellen",
+    "showThis": "Dem Personal zeigen",
+    "speak": "Vorlesen",
+    "listen": "Antwort des Personals anhören",
+    "listening": "Hört zu… bitten Sie das Personal, jetzt zu sprechen",
+    "stop": "Stopp",
+    "typeReply": "Oder das Personal tippt die Antwort hier ein",
+    "replyPlaceholder": "Das Personal kann hier auf {lang} schreiben",
+    "translate": "Antwort übersetzen",
+    "theySaid": "Das Personal sagte",
+    "meaning": "In Ihrer Sprache",
+    "noMic": "Spracheingabe wird in diesem Browser nicht unterstützt. Das Personal kann die Antwort stattdessen eintippen.",
+    "noVoice": "Dieser Browser kann den Satz nicht vorlesen. Zeigen Sie stattdessen den Bildschirm.",
+    "phrases": "Fertige Sätze",
+    "error": "Die Übersetzung ist gerade nicht verfügbar. Verwenden Sie einen fertigen Satz.",
+    "working": "Wird übersetzt…",
+    "readyMade": {
+      "help": "Entschuldigung, könnten Sie mir bitte helfen?",
+      "cancelled": "Mein Flug wurde annulliert. Wohin soll ich gehen?",
+      "wheelchair": "Ich sitze im Rollstuhl und bräuchte bitte Unterstützung.",
+      "gate": "Wo finde ich mein Gate?",
+      "bag": "Wo kann ich meinen Koffer abholen?"
+    }
+  },
+  "demo": {
+    "title": "Demo-Steuerung",
+    "step": "Szenario-Schritt",
+    "next": "Nächstes Ereignis",
+    "reset": "Zurücksetzen",
+    "clock": "Zeitversatz",
+    "loadSample": "Beispielticket laden"
+  },
+  "route": {
+    "use": "Fahrzeit über meinen Standort ermitteln",
+    "locating": "Route wird gesucht…",
+    "result": "Etwa {min} Min. mit dem Auto ({km} km). Wir haben Zeit für Verkehr und den Weg ins Terminal eingeplant.",
+    "error": "Wir konnten keine Route finden. Bitte wählen Sie Ihre Fahrzeit oben aus.",
+    "denied": "Standort ist ausgeschaltet. Bitte wählen Sie Ihre Fahrzeit oben aus.",
+    "privacy": "Ihr Standort wird einmal zur Berechnung der Route verwendet und nicht gespeichert."
+  },
+  "lang": {
+    "sk": "Slowakisch",
+    "de": "Deutsch"
+  },
+  "common": {
+    "close": "Schließen",
+    "back": "Zurück",
+    "loading": "Wird geladen…",
+    "minutes": "Min."
+  }
+}

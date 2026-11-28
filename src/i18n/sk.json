@@ -1,1 +1,285 @@
-{}
+{
+  "app": {
+    "name": "Ask the Airport",
+    "tagline": "Od dverí domova až k bráne, krok za krokom.",
+    "language": "Jazyk",
+    "theme": "Vzhľad",
+    "themeLight": "Svetlý",
+    "themeDark": "Tmavý"
+  },
+  "nav": {
+    "trip": "Moja cesta",
+    "ask": "Opýtať sa",
+    "staff": "Hovoriť s personálom"
+  },
+  "airport": {
+    "choose": "Z ktorého letiska odlietate?",
+    "VIE": "Viedeň",
+    "KSC": "Košice",
+    "VIEfull": "Medzinárodné letisko Viedeň",
+    "KSCfull": "Medzinárodné letisko Košice"
+  },
+  "home": {
+    "title": "Váš let, jednoducho vysvetlený",
+    "lead": "Pridajte svoju letenku a povieme vám, kedy vyraziť z domu a čo robiť v každom kroku.",
+    "upload": "Pridať letenku (PDF)",
+    "uploadHint": "Palubný lístok alebo elektronická letenka",
+    "privacy": "Vašu letenku spracujeme len v pamäti a nikdy ju neukladáme. Vaše meno nečítame.",
+    "orType": "Nemáte PDF? Zadajte let ručne",
+    "flightNumber": "Číslo letu",
+    "flightNumberHint": "Písmená a čísla na letenke, napríklad OS712",
+    "date": "Dátum",
+    "departureTime": "Čas odletu",
+    "destination": "Kam letíte (kód letiska, nepovinné)",
+    "destinationHint": "3 písmená na letenke, napríklad LTN pre Londýn Luton",
+    "bags": "Máte kufor, ktorý odovzdáte pri odbavení?",
+    "bagsYes": "Áno",
+    "bagsNo": "Nie, len príručnú batožinu",
+    "bagsUnknown": "Neviem",
+    "continue": "Ukázať môj plán",
+    "sample": "Vyskúšať ukážkový let",
+    "sampleHint": "Košice → Londýn, odlet približne o 2 hodiny",
+    "reading": "Čítame vašu letenku…",
+    "readFailed": "Tento súbor sa nám nepodarilo prečítať. Zadajte, prosím, let ručne.",
+    "checkDetails": "Skontrolujte, prosím, čo sme našli",
+    "foundBy_llm": "Údaje z letenky prečítala umelá inteligencia. Skontrolujte ich, prosím.",
+    "foundBy_pattern": "Údaje sme prečítali z letenky. Skontrolujte ich, prosím.",
+    "notSupported": "Aplikácia zatiaľ pokrýva len odlety z Viedne (VIE) a Košíc (KSC).",
+    "required": "Vyplňte, prosím, toto pole"
+  },
+  "status": {
+    "on_time": "Načas",
+    "delayed": "Mešká",
+    "cancelled": "Zrušený",
+    "boarding": "Nástup",
+    "departed": "Odletel",
+    "unknown": "Bez aktuálneho stavu",
+    "gate": "Brána",
+    "gateTbd": "zatiaľ nie",
+    "updated": "aktualizované {time}",
+    "checked": "overené {time}",
+    "departs": "Odlet",
+    "newTime": "Nový čas",
+    "source": "Stav podľa",
+    "noLive": "Pre tento let nemáme aktuálny stav. Časy nižšie sú z vašej letenky. Na letisku sledujte obrazovky s odletmi.",
+    "board": "Oficiálna tabuľa odletov",
+    "unavailable": "Aktuálny stav nie je dostupný",
+    "unavailableSince": "Aktuálny stav nie je dostupný · posledná aktualizácia {time}",
+    "delayedBy": "+{min} min"
+  },
+  "banner": {
+    "delayed": "Váš let mešká {min} minút. Nový čas odletu je {time}. Váš plán sme upravili.",
+    "gate": "Zmena brány: teraz brána {gate} (predtým {old}).",
+    "cancelled": "Váš let bol zrušený. Tu je, čo robiť teraz.",
+    "back": "Stav vášho letu sa zmenil: {status}.",
+    "dismiss": "OK, rozumiem"
+  },
+  "timeline": {
+    "title": "Váš plán",
+    "now": "Teraz",
+    "next": "Ďalej",
+    "done": "Hotovo",
+    "whatHappens": "Čo sa tu deje?",
+    "estimate": "Čas je náš odhad. Ak môžete, nechajte si rezervu.",
+    "beforeStart": "Zatiaľ nemusíte nič robiť. Prvý krok je o {time}.",
+    "after": "Vaša brána je už zatvorená.",
+    "travel": "Čas cesty na letisko",
+    "travelMin": "{min} min",
+    "assistanceToggle": "Používam invalidný vozík alebo potrebujem asistenciu",
+    "assistanceOn": "Plán s asistenciou je zapnutý. Pridali sme čas a krok s asistenciou.",
+    "sourceEstimate": "Odhad Ask the Airport",
+    "forget": "Odstrániť tento let"
+  },
+  "steps": {
+    "leave_home": {
+      "title": "Odchod z domu",
+      "do": "Teraz vyrazte na letisko.",
+      "explain": "Letiská odporúčajú prísť s dostatočným predstihom, pretože odbavenie, bezpečnostná kontrola aj cesta k bráne zaberú čas a rady môžu byť dlhé. Vezmite si pas alebo občiansky preukaz a letenku."
+    },
+    "arrive": {
+      "title": "Príchod na letisko",
+      "do": "Choďte do odletovej haly a nájdite obrazovky s odletmi.",
+      "explain": "Na obrazovkách s odletmi sú všetky lety podľa času a čísla letu. Nájdite svoje číslo letu: obrazovka vám ukáže, ku ktorej prepážke odbavenia máte ísť, a neskôr aj číslo brány. Ak vám niečo nie je jasné, pomôžu vám na informáciách."
+    },
+    "assistance": {
+      "title": "Stretnutie s asistenciou",
+      "do": "Choďte na miesto pre asistenciu alebo pri odbavení povedzte, že potrebujete asistenciu.",
+      "explain": "V EÚ musia letiská bezplatne pomáhať cestujúcim so zníženou pohyblivosťou, od príchodu na letisko až po vaše miesto v lietadle. Najlepšie je dať leteckej spoločnosti vedieť aspoň 48 hodín pred letom, ale požiadať o pomoc môžete aj v deň odletu."
+    },
+    "checkin": {
+      "title": "Odbavenie a podanie batožiny",
+      "do": "Choďte k prepážke odbavenia vašej leteckej spoločnosti a odovzdajte kufor.",
+      "do_no_bags": "Ak ste sa už odbavili online, prepážku vynechajte a choďte rovno na bezpečnostnú kontrolu.",
+      "do_unknown_bags": "Ak máte kufor, odovzdajte ho pri prepážke vašej leteckej spoločnosti. Ak nie a odbavili ste sa online, choďte na bezpečnostnú kontrolu.",
+      "explain": "Odbavenie potvrdí, že letíte. Personál odváži váš kufor a dá vám potvrdenku. Potvrdenku si odložte: budete ju potrebovať, ak sa kufor stratí. Príručnú batožinu si necháte pri sebe."
+    },
+    "security": {
+      "title": "Bezpečnostná kontrola",
+      "do": "Riaďte sa značením k bezpečnostnej kontrole a majte pripravený palubný lístok.",
+      "explain": "Bezpečnostnou kontrolou prechádza každý. Príručnú batožinu, bundu, opasok a kovové predmety vložíte do vaničky a prejdete cez rám so skenerom. Pravidlá pre tekutiny sa na letiskách líšia, preto sa nás na toto letisko opýtajte v časti Opýtať sa."
+    },
+    "passport": {
+      "title": "Pasová kontrola",
+      "do": "Na pasovej kontrole ukážte pas alebo občiansky preukaz.",
+      "do_maybe": "Ak cestou uvidíte pasovú kontrolu, ukážte tam pas alebo občiansky preukaz.",
+      "explain": "Váš let smeruje mimo schengenského priestoru, preto vám policajt skontroluje pas skôr, než môžete ísť k bráne. V rušných časoch môžu byť rady dlhé.",
+      "explain_maybe": "Nevieme zistiť, či váš let smeruje mimo schengenského priestoru, preto sme pre istotu naplánovali čas aj na pasovú kontrolu."
+    },
+    "walk_gate": {
+      "title": "Cesta k bráne",
+      "do": "Na obrazovkách nájdite číslo svojej brány a choďte k nej.",
+      "explain": "Brána je miesto, odkiaľ sa nastupuje do lietadla. Čísla brán sa na obrazovkách zobrazia asi hodinu pred odletom a môžu sa zmeniť, preto ich cestou skontrolujte znova. Obchody a toalety sú po ceste k bránam."
+    },
+    "boarding": {
+      "title": "Začína nástup",
+      "do": "Zostaňte pri bráne a počúvajte, kedy ohlásia číslo vášho letu.",
+      "explain": "Pri bráne vám personál skontroluje palubný lístok a pas. Potom prejdete k lietadlu pešo alebo autobusom. Niekedy sa nastupuje po skupinách, preto sledujte hlásenia."
+    },
+    "gate_closes": {
+      "title": "Brána sa zatvára",
+      "do": "Prejdite bránou ešte pred týmto časom.",
+      "explain": "Po zatvorení brány už nemôžete nastúpiť, ani keď lietadlo ešte stojí na mieste. Je to pravidlo leteckej spoločnosti, nie letiska."
+    }
+  },
+  "disruption": {
+    "title": "Čo robiť teraz",
+    "delayedTitle": "Váš let mešká",
+    "cancelledTitle": "Váš let je zrušený",
+    "stayCalm": "Nie ste na to sami. Toto sú vaše ďalšie kroky.",
+    "rightsTitle": "Na čo môžete mať nárok",
+    "rightsNote": "Podľa pravidiel EÚ. Či máte nárok, závisí od podrobností, ktoré nevieme overiť, preto sa opýtajte svojej leteckej spoločnosti.",
+    "notLegal": "Ide o informácie, nie o právne poradenstvo. Najprv rozhoduje letecká spoločnosť; sťažnosti riešia vnútroštátne orgány dohľadu.",
+    "conditions": "Podmienky",
+    "mayBe": "Môžete mať nárok na",
+    "readArticle": "Prečítať si predpis",
+    "showPlan": "Ukázať upravený plán",
+    "hidePlan": "Skryť plán",
+    "whereToGo": "Kam ísť",
+    "unknownPlace": "Nemáme spoľahlivé informácie o tom, kde to je na letisku {airport}. Opýtajte sa na informáciách.",
+    "delay": {
+      "s1": "Neodchádzajte z letiska. Ak sa situácia zmení, váš let môže odletieť aj skôr, než je nový čas.",
+      "s2": "Priebežne sledujte obrazovky s odletmi a správy od vašej leteckej spoločnosti.",
+      "s3": "Odkladajte si pokladničné bloky za jedlo a nápoje, ktoré si počas čakania kúpite.",
+      "s4": "Ak sa meškanie predĺži na niekoľko hodín, požiadajte leteckú spoločnosť o poukážky na jedlo."
+    },
+    "cancel": {
+      "s1": "Zatiaľ nechoďte domov a neprechádzajte znova bezpečnostnou kontrolou.",
+      "s2": "Choďte k prepážke vašej leteckej spoločnosti (predaj leteniek alebo transfer). Ak ju nenájdete, opýtajte sa na informáciách.",
+      "s3": "Požiadajte o nový let alebo o vrátenie peňazí. Letecká spoločnosť vám musí dať na výber.",
+      "s4": "Ak ste už odovzdali kufor, opýtajte sa, kde si ho vyzdvihnete.",
+      "s5": "Ak musíte čakať, požiadajte o jedlo, nápoje a v prípade potreby aj o hotel na noc. Odkladajte si všetky doklady o platbe."
+    },
+    "prm": {
+      "s0": "Povedzte ktorémukoľvek zamestnancovi, že potrebujete asistenciu. Nemusíte stáť v rade: letecká spoločnosť vám musí dať prednosť.",
+      "contact": "Kontakt na asistenciu",
+      "noContact": "Pre letisko {airport} nemáme overené telefónne číslo na asistenciu. Požiadajte ktoréhokoľvek zamestnanca letiska alebo informácie, aby vám asistenciu privolali."
+    }
+  },
+  "rights": {
+    "care": {
+      "title": "Jedlo, nápoje a dva telefonáty alebo e-maily",
+      "cond": "Ak meškanie trvá aspoň 2 h (lety do 1500 km), 3 h (1500–3500 km) alebo 4 h (dlhšie lety), alebo ak je let zrušený."
+    },
+    "hotel": {
+      "title": "Hotel a doprava do hotela",
+      "cond": "Ak musíte na nový odlet čakať cez noc."
+    },
+    "refund": {
+      "title": "Vrátenie peňazí alebo nový let",
+      "cond": "Ak je let zrušený alebo mešká aspoň 5 hodín (vrátenie peňazí)."
+    },
+    "compensation": {
+      "title": "Odškodnenie 250 €, 400 € alebo 600 €",
+      "cond": "Závisí od vzdialenosti. Nárok nevzniká, ak vám zrušenie oznámili 14 alebo viac dní vopred, alebo ak ho spôsobili mimoriadne okolnosti (napríklad zlé počasie)."
+    },
+    "priority": {
+      "title": "Prednosť a starostlivosť pre cestujúcich so zníženou pohyblivosťou",
+      "cond": "Letecké spoločnosti musia dať prednosť osobám so zníženou pohyblivosťou a ich sprievodu."
+    },
+    "assistance": {
+      "title": "Bezplatná asistencia na letisku",
+      "cond": "Pre cestujúcich so zníženou pohyblivosťou. Najlepšie je oznámiť to leteckej spoločnosti 48 hodín vopred, ale letisko musí vyvinúť primerané úsilie pomôcť aj bez oznámenia."
+    },
+    "scope": "Tieto pravidlá platia, pretože váš let odlieta z letiska v EÚ.",
+    "distance": "Váš let má približne {km} km.",
+    "distanceUnknown": "Nepoznáme vzdialenosť letu, preto zobrazujeme všetky podmienky.",
+    "notYet": "Pri súčasnom meškaní pravidlá EÚ ešte nevyžadujú poskytnutie jedla. Pri vašom lete to platí od {h} hodín meškania."
+  },
+  "ask": {
+    "title": "Opýtajte sa letiska {airport}",
+    "lead": "Pýtajte sa na služby, otváracie hodiny, pravidlá bezpečnostnej kontroly, úschovňu batožiny alebo cestu do mesta.",
+    "placeholder": "Napríklad: Je tu lekáreň?",
+    "send": "Opýtať sa",
+    "thinking": "Hľadáme v informáciách letiska…",
+    "noInfo": "Na túto otázku nemám spoľahlivé informácie.",
+    "noInfoHint": "Personál na informáciách vám pomôže. Pomôžeme vám ich osloviť.",
+    "talkToStaff": "Opýtať sa personálu {lang}",
+    "sources": "Zdroje",
+    "retrieved": "overené {date}",
+    "original": "Originál",
+    "error": "Niečo sa pokazilo. Skúste to znova alebo sa opýtajte personálu.",
+    "offline": "Služba odpovedí momentálne nie je dostupná. Toto sú súvisiace informácie z webovej stránky letiska:",
+    "suggestions": "Skúste sa opýtať",
+    "s1": "Je tu lekáreň?",
+    "s2": "Môžem si zobrať tekutiny cez bezpečnostnú kontrolu?",
+    "s3": "Kde si môžem nechať batožinu?",
+    "s4": "Ako sa dostanem do centra mesta?",
+    "you": "Vy",
+    "airportSays": "Informácie letiska"
+  },
+  "staff": {
+    "title": "Hovoriť s personálom",
+    "lead": "Napíšte alebo povedzte, čo potrebujete. Premeníme to na zdvorilú vetu {lang}, ktorú môžete personálu ukázať alebo prehrať.",
+    "yourQuestion": "Na čo sa chcete opýtať?",
+    "placeholder": "Napríklad: Kde mi pomôžu s invalidným vozíkom?",
+    "make": "Vytvoriť vetu {lang}",
+    "showThis": "Ukážte toto personálu",
+    "speak": "Prehrať nahlas",
+    "listen": "Vypočuť odpoveď personálu",
+    "listening": "Počúvam… požiadajte personál, aby teraz hovoril",
+    "stop": "Zastaviť",
+    "typeReply": "Alebo nech personál napíše odpoveď sem",
+    "replyPlaceholder": "Personál sem môže písať {lang}",
+    "translate": "Preložiť odpoveď",
+    "theySaid": "Personál povedal",
+    "meaning": "Vo vašom jazyku",
+    "noMic": "Tento prehliadač nepodporuje hlasové zadávanie. Personál môže odpoveď napísať.",
+    "noVoice": "Tento prehliadač nevie vetu prehrať nahlas. Ukážte radšej obrazovku.",
+    "phrases": "Hotové frázy",
+    "error": "Preklad momentálne nie je dostupný. Použite hotovú frázu.",
+    "working": "Prekladáme…",
+    "readyMade": {
+      "help": "Prepáčte, mohli by ste mi, prosím, pomôcť?",
+      "cancelled": "Môj let bol zrušený. Kam mám ísť?",
+      "wheelchair": "Som na invalidnom vozíku a potrebujem asistenciu, prosím.",
+      "gate": "Kde nájdem svoju bránu?",
+      "bag": "Kde si môžem vyzdvihnúť svoj kufor?"
+    }
+  },
+  "demo": {
+    "title": "Ovládanie ukážky",
+    "step": "Krok scenára",
+    "next": "Ďalšia udalosť",
+    "reset": "Obnoviť",
+    "clock": "Posun času",
+    "loadSample": "Načítať ukážkovú letenku"
+  },
+  "route": {
+    "use": "Nastaviť čas cesty podľa mojej polohy",
+    "locating": "Hľadáme trasu…",
+    "result": "Približne {min} min autom ({km} km). Pridali sme čas na dopravu a cestu do terminálu.",
+    "error": "Trasu sa nepodarilo nájsť. Vyberte, prosím, čas cesty vyššie.",
+    "denied": "Poloha je vypnutá. Vyberte, prosím, čas cesty vyššie.",
+    "privacy": "Vašu polohu použijeme iba raz na výpočet trasy a neukladáme ju."
+  },
+  "lang": {
+    "sk": "po slovensky",
+    "de": "po nemecky"
+  },
+  "common": {
+    "close": "Zavrieť",
+    "back": "Späť",
+    "loading": "Načítava sa…",
+    "minutes": "min"
+  }
+}
