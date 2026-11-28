@@ -69,6 +69,7 @@ export function MapTab({
   const watchId = useRef<number | null>(null);
   const wrap = useRef<HTMLDivElement>(null);
   const rows = useRef(new Map<string, HTMLLIElement>());
+  const listRef = useRef<HTMLDivElement>(null);
 
   // Points: bundled for the full guide, from our server (OpenStreetMap via Overpass, cached) otherwise.
   const focusGate = focus?.gate ?? null;
@@ -193,7 +194,6 @@ export function MapTab({
     setSelectedId(id);
     if (id && from === "map") {
       setSheet((s) => (s === "peek" ? "half" : s));
-      requestAnimationFrame(() => rows.current.get(id)?.scrollIntoView({ block: "nearest", behavior: "smooth" }));
     }
   };
   const pick = (c: PoiCategory | null) => {
@@ -214,6 +214,30 @@ export function MapTab({
   const [drag, setDrag] = useState<number | null>(null);
   const dragStart = useRef<{ y: number; h: number } | null>(null);
   const sheetH = drag ?? SNAP[sheet];
+
+  // Keep the selected place fully visible in the list, below the sheet header: after any selection (map,
+  // list, "Your gate", "Show on map") and after the sheet changes height. It runs once the height transition
+  // (200 ms) has finished, because measuring during it scrolls against the old, shorter list.
+  useEffect(() => {
+    if (!selectedId || drag !== null) return;
+    const id = setTimeout(() => {
+      const list = listRef.current;
+      const row = rows.current.get(selectedId);
+      if (!list || !row) return;
+      const gap = 8;
+      const top = row.getBoundingClientRect().top - list.getBoundingClientRect().top + list.scrollTop;
+      const visible = top - gap >= list.scrollTop && top + row.offsetHeight + gap <= list.scrollTop + list.clientHeight;
+      // When it has to move, put the row at the top of the list, just under the header, so no half-cut row
+      // is left between the header and the selection.
+      const target = visible ? null : top - gap;
+      if (target !== null) {
+        // Smooth only for short moves; a long way down the list jumps, so the row is there at once.
+        const smooth = !matchMedia("(prefers-reduced-motion: reduce)").matches && Math.abs(target - list.scrollTop) < 2 * list.clientHeight;
+        list.scrollTo({ top: Math.max(0, target), behavior: smooth ? "smooth" : "auto" });
+      }
+    }, 240);
+    return () => clearTimeout(id);
+  }, [selectedId, sheet, drag, data]);
   const onDown = (e: React.PointerEvent) => {
     dragStart.current = { y: e.clientY, h: SNAP[sheet] };
     (e.target as HTMLElement).setPointerCapture(e.pointerId);
@@ -404,7 +428,7 @@ export function MapTab({
           </span>
         </p>
 
-        <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-3 pb-4">
+        <div ref={listRef} className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-3 pb-4" data-sheet-list>
           {load.state === "loading" ? (
             <div className="space-y-2 pt-1" role="status">
               <p className="px-1 text-[14px] font-semibold">
@@ -444,6 +468,7 @@ export function MapTab({
                       setQuery("");
                       setCategory((c) => (c && c !== "gates" ? null : c));
                       select(myGatePoi.id, "list");
+                      setSheet((v) => (v === "peek" ? "half" : v)); // the peek list is too short to show the row
                     }}
                     className="mb-2 flex min-h-11 w-full items-center gap-2 rounded-xl bg-ink px-3 text-left text-[15px] font-extrabold text-card"
                   >
