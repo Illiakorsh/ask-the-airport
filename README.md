@@ -4,7 +4,7 @@
 
 > "How might we help passengers understand their options and make informed decisions when airport information is unfamiliar, unclear or changing?"
 
-![Ask the Airport on a phone: personal timeline for flight XY123](docs/screenshot.png)
+![Ask the Airport on a phone: boarding pass for flight XY123 from Košice to London Luton, stamped Delayed +50 min, with the new departure time](docs/screenshot.png)
 
 ## The passenger problem
 
@@ -27,8 +27,17 @@ Someone who has never been in an airport does not know what happens in which ord
 | 5 | Talk to staff (German / Slovak, speech in and out, typed fallback, ready-made phrases) | done |
 | 6 | Route to the airport: choose car, public transport, walking or taxi, from the device location or a typed starting point. Car, taxi and walking are estimated from the OSRM route (walking at 4.5 km/h, greyed out above 60 min); public transport uses the official city–airport links (see below); manual time for every mode; "Open in Google Maps" per mode | done |
 | 7 | Crowding estimate | not built: it needs a full departures board, which would spend the live-status quota (see below) |
-| 8 | Airport map: OpenStreetMap points (food, shops, toilets, pharmacy, cash, information, gates, transport stops) on a MapLibre map with 3D buildings, floor selector where floors are tagged, the passenger's gate highlighted, assistance mode ringing wheelchair-tagged points; "Show on map" from Ask | done |
+| 8 | Airport map: full-height MapLibre map, flat by default (3D optional), OpenStreetMap points as category icons with clustering and labels at high zoom, a list sheet sorted by walking time from the passenger, search by name, floor selector where floors are tagged, blue dot from the device location or a labelled simulated position at the terminal, the passenger's gate highlighted, assistance mode ringing wheelchair-tagged points; "Show on map" from Ask | done |
+| 9 | Find your airport: any European airport with scheduled service (OurAirports). **Full guide** for Vienna and Košice; **Basic guide** elsewhere (see below) | done |
 | – | Language switcher: 13 languages (UI strings in `src/i18n/*.json`, answers generated in the selected language, source snippets kept in their original language) | done |
+
+## Design
+
+One idea throughout: **the flight is a boarding pass you hold.** The trip screen opens on the pass (route printed large on a dashed flight path, status stamped on in red, a perforated stub with departure, gate and boarding), and the plan continues the flight path down the page as a journey: walked steps struck through on a solid line, the current step raised with a live marker, the next one outlined. Every fact carries a printed source tag with its source and update time. When the time or gate changes, the numerals flip once like a departure board.
+
+- One accent colour (stamp red); status always pairs colour with an icon and words (on time, delayed, gate changed, cancelled have distinct stamps).
+- WCAG AA for every text and control colour pair in light and dark: `node scripts/contrast-check.mjs`.
+- All motion is switched off under `prefers-reduced-motion`; skeletons keep the final layout's size so content arriving does not shift the page.
 
 ## Run it
 
@@ -71,12 +80,22 @@ We checked the airports' own boards first. Vienna has a JSON departures feed, bu
 - **Car / taxi / walking:** OSRM driving route. Car = drive × 1.2 + 10 min parking; taxi = drive × 1.2 + 5 min drop-off; walking = route distance at 4.5 km/h. All labelled as estimates.
 - **Public transport:** no timetable API is used. `data/airports/<code>/transit-links.json` holds the fixed city–airport links from official sources (line, boarding stop, ride time, interval, first/last, price, each with its source URL). The app picks the link whose boarding stop is nearest the starting point and estimates *time to the stop + one full interval + ride time*. Beyond ~30 km from the city centre it does not apply city links and points to Google Maps. The same facts feed the Q&A knowledge base.
 
+### Full guide and basic guide
+
+The start screen searches European airports with scheduled passenger service and an IATA code (527 airports, `data/airports/europe.json`, built by `node scripts/fetch-airports.mjs` from OurAirports). An uploaded ticket selects its departure airport automatically and says which guide applies.
+
+- **Full guide (VIE, KSC):** everything above, including hand-collected, cited airport facts in Ask, the timeline and the disruption screen.
+- **Basic guide (all other airports):** ticket to timeline (with the app's generic step estimates, labelled as estimates), flight status, disruption and passenger rights, travel time to the airport, the map, and Talk to staff in the country's main language. **Ask never answers airport-specific questions here**: the tab says we have no checked facts for the airport yet and offers Talk to staff; `/api/ask` refuses on the server too.
+- **Staff language** comes from a country table (`src/lib/countries.ts`). Where the app has no translation for that language (e.g. Dutch, Greek, Croatian), Talk to staff uses English and says so.
+- **Time zone** per airport comes from the same table, with the Canary Islands, Madeira and the Azores handled separately.
+
 ### Airport map
 
-- **Points** come from OpenStreetMap, collected at build time by `node scripts/fetch-poi.mjs` (Overpass API) into `data/airports/<code>/poi.json` with the retrieval date. The browser never queries Overpass. Points per category: Vienna 266 (food 47, shops 38, toilets 27, medical 9, cash 16, information 10, gates 102, transport 17), Košice 25 (information 0, so that filter says "Nothing mapped here; ask staff").
+- **Points** come from OpenStreetMap. For Vienna and Košice they are collected at build time by `node scripts/fetch-poi.mjs` (Overpass API) into `data/airports/<code>/poi.json` with the retrieval date. For basic-guide airports, `/api/poi` asks Overpass on the first request and the checked result is cached at the CDN (fresh 1 day, then served stale up to a week while it refreshes) and in server memory, shared by all passengers; failures are never cached. The browser never queries Overpass. While points load the sheet shows a loading state; if Overpass fails or has nothing, the app says so and keeps the base map. Points per category: Vienna 266 (food 47, shops 38, toilets 27, medical 9, cash 16, information 10, gates 102, transport 17), Košice 25 (information 0, so that filter says "Nothing mapped here; ask staff").
 - **Every point card** shows name, category, floor, opening hours and wheelchair tag as mapped (or "Not mapped"), with a source chip linking the OSM object. The map says it is community-mapped and may be incomplete.
 - **Floors:** Vienna has a floor selector (levels with at least 3 tagged points); Košice has only one tagged level, so no selector.
 - **Show on map:** `/api/ask` compares the question's `bge-m3` embedding with short multilingual descriptions of each category (`src/lib/map-category.ts`, threshold set with `scripts/map-category-check.mjs`: 39 of 40 labelled questions; the miss gives no link rather than a wrong one). This only chooses a link; it never produces an answer. A gate number in the question ("gate C35") selects that gate.
+- **Position:** the blue dot with its accuracy ring appears only when location permission is already granted or the passenger taps "Use my location"; the position stays in memory. Outside the airport area (more than 2.5 km from the terminal), and always in demo mode, the marker is a labelled "simulated position" at the terminal centre, with a note of the real distance. Walking times are straight-line distance × 1.3 at 80 m per minute, shown with "≈".
 - **Tiles:** OpenFreeMap public instance, no key; MapLibre GL is loaded only when the Map tab opens. Its worker file is copied to `public/maplibre/` before `dev` and `build` (`scripts/copy-map-worker.mjs`).
 
 ### Privacy
@@ -145,10 +164,13 @@ node scripts/translate-check.mjs https://ask-the-airport.vercel.app   # or http:
 | Dopravný podnik mesta Košice (DPMK) | Bus 23 / N3 to the airport and city transport fares, in `data/airports/ksc/transit-links.json` (timetables valid from 1.11.2026, retrieved 2026-11-28) | https://www.dpmk.sk/cp/linka/40023, https://www.dpmk.sk/cestovanie/fares-excerpt-foreign-visitors | © Dopravný podnik mesta Košice, a.s., all rights reserved; [terms](https://www.dpmk.sk/node/89468) require prior written consent for reuse. Same approach as Vienna: short paraphrased facts with attribution and links, consent not yet obtained, removed on request. DPMK publishes no ride time, so the app does not estimate public transport for Košice. |
 | OSRM demo server (Project OSRM) with OpenStreetMap data | Driving time and route distance to the airport, on request only | https://router.project-osrm.org, https://www.openstreetmap.org/copyright | Map data © OpenStreetMap contributors, ODbL. The demo server is for light use; coordinates are rounded to ~100 m and not stored. |
 | OpenStreetMap Nominatim | Turning a typed starting point into coordinates; coordinates of transit stops | https://nominatim.openstreetmap.org, https://operations.osmfoundation.org/policies/nominatim/ | Data © OpenStreetMap contributors, ODbL. Used per the Nominatim usage policy (no autocomplete, one request per submit, identifying User-Agent, cached). |
-| OpenStreetMap (via Overpass API) | Airport points of interest on the map, `data/airports/<code>/poi.json` (retrieved 2026-11-28) | https://www.openstreetmap.org/copyright, https://overpass-api.de | © OpenStreetMap contributors, ODbL 1.0. Credited on the map and under it; each point links its OSM object. Collected by a build-time script, never queried at runtime. |
+| OpenStreetMap (via Overpass API) | Airport points of interest on the map: bundled for VIE/KSC (`data/airports/<code>/poi.json`, retrieved 2026-11-28), fetched and cached by the server for other airports | https://www.openstreetmap.org/copyright, https://overpass-api.de | © OpenStreetMap contributors, ODbL 1.0. Credited on the map and in the list; each point links its OSM object. Never queried from the browser. |
 | OpenFreeMap (tiles), OpenMapTiles (schema) | Base map tiles and styles (Liberty, Dark) | https://openfreemap.org, https://openmaptiles.org | Free public instance, no key or registration; attribution required and shown by MapLibre ("OpenFreeMap © OpenMapTiles Data from OpenStreetMap"). [Terms](https://openfreemap.org/tos/). |
 | MapLibre GL JS | Map rendering | https://maplibre.org | BSD-3-Clause |
-| Atkinson Hyperlegible Next | Typeface | https://fonts.google.com/specimen/Atkinson+Hyperlegible+Next | SIL Open Font License 1.1 |
+| OurAirports | List of European airports with scheduled service (`data/airports/europe.json`, retrieved 2026-11-28) for Find your airport | https://ourairports.com/data/ | Public domain |
+| Bricolage Grotesque (Mathieu Triay) | Display typeface: route codes, times, gate, headings | https://fonts.google.com/specimen/Bricolage+Grotesque | SIL Open Font License 1.1 |
+| Atkinson Hyperlegible Next (Braille Institute) | Text typeface | https://fonts.google.com/specimen/Atkinson+Hyperlegible+Next | SIL Open Font License 1.1 |
+| Onest | Cyrillic companion for both typefaces (Ukrainian) | https://fonts.google.com/specimen/Onest | SIL Open Font License 1.1 |
 
 All icons were drawn for this project. Airport coordinates in `src/lib/geo.ts` are approximate and used only to decide Schengen exit and EU 261 distance bands. Step durations in the timeline are our own planning estimates and are labelled as such in the app.
 
