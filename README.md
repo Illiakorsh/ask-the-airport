@@ -23,8 +23,11 @@ Someone who has never been in an airport does not know what happens in which ord
 | 1 | Ticket in (PDF or typed), personal timeline out | done |
 | 2 | Flight status: `scenario` (recorded) and `live` (AeroDataBox) providers | done |
 | 3 | Disruption re-planning with EU 261/2004 and 1107/2006 rights, accessibility toggle | done |
-| 4 | Ask the airport: sourced Q&A with citations | in progress |
-| 5 | Talk to staff (German / Slovak, speech in and out) | planned |
+| 4 | Ask the airport: sourced Q&A with citations, "I don't know" when nothing relevant is found | done |
+| 5 | Talk to staff (German / Slovak, speech in and out, typed fallback, ready-made phrases) | done |
+| 6 | Route to the airport: travel time from the device location (OSRM, no key) or chosen manually | done |
+| 7 | Crowding estimate | not built: it needs a full departures board, which would spend the live-status quota (see below) |
+| – | Language switcher: English, Slovak, Ukrainian, German (UI strings in `src/i18n/*.json`, answers generated in the selected language, source snippets kept in their original language) | done |
 
 ## Run it
 
@@ -57,6 +60,10 @@ Model names live in one place: `src/lib/llm.ts` (`MODELS`). `scripts/llm-bench.m
 
 We checked the airports' own boards first. Vienna has a JSON departures feed, but its website terms prohibit automated access. Košice's site blocks automated requests. Neither is used.
 
+### Ask the airport (retrieval)
+
+`/api/ask` embeds every fact in `data/airports/<code>/*.json` with `bge-m3` (multilingual), retrieves the closest facts above a similarity threshold calibrated with `scripts/retrieval-check.mjs`, and passes only those facts to the model, which must cite the fact ids it used. No relevant fact, or no valid citation, means the app answers "I don't have reliable information on that" and offers **Ask staff**. Košice has no facts yet (its site refuses automated access), so every Košice question takes that path by design.
+
 ### Privacy
 
 The ticket PDF is read in memory in `/api/ticket`; nothing is written to disk or logged, and the passenger name and booking reference are never extracted. The extracted flight details stay in the browser's local storage until the passenger taps "Remove this flight".
@@ -70,6 +77,7 @@ The ticket PDF is read in memory in `/api/ticket`; nothing is written to disk or
 | AeroDataBox | Live flight status (when a key is configured) | https://aerodatabox.com | Basic plan: non-commercial use, attribution required. Credited next to the flight status. |
 | Vienna Airport website and *Vienna Airport Guide 2026* (PDF) | Airport facts for Vienna in `data/airports/vie/` (135 facts, retrieved 2026-11-28), each linking the exact page it came from | https://www.viennaairport.com | © Flughafen Wien AG, all rights reserved; see [terms of use](https://www.viennaairport.com/en/website_terms_of_use) and [imprint](https://www.viennaairport.com/en/imprint). **Note:** the terms prohibit automated reading of the site and reuse of its texts needs the operator's consent. Our facts are short paraphrases with attribution, not copied text; we have not yet obtained that consent and will remove the data if Flughafen Wien AG objects. |
 | Košice Airport website | Departures board link only; no facts collected (site refuses automated access) | https://www.airportkosice.sk | — |
+| OSRM demo server (Project OSRM) with OpenStreetMap data | Driving time to the airport, on request only | https://router.project-osrm.org, https://www.openstreetmap.org/copyright | Map data © OpenStreetMap contributors, ODbL. The demo server is for light use; coordinates are rounded to ~100 m and not stored. |
 | Atkinson Hyperlegible Next | Typeface | https://fonts.google.com/specimen/Atkinson+Hyperlegible+Next | SIL Open Font License 1.1 |
 
 All icons were drawn for this project. Airport coordinates in `src/lib/geo.ts` are approximate and used only to decide Schengen exit and EU 261 distance bands. Step durations in the timeline are our own planning estimates and are labelled as such in the app.

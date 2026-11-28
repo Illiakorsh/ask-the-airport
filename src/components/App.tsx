@@ -13,6 +13,7 @@ import { SourceChip, UpdatedStamp } from "./SourceChip";
 import { Icon, type IconName } from "./Icon";
 import { Ask } from "./Ask";
 import { Staff } from "./Staff";
+import { RouteTime } from "./RouteTime";
 
 export type Tab = "trip" | "ask" | "staff";
 
@@ -188,6 +189,7 @@ function Shell({ locale, setLocale, ready }: { locale: Locale; setLocale: (l: Lo
                 setNeedsAssistance={setPrm}
                 travelMinutes={travel}
                 setTravelMinutes={setTravel}
+                routeSlot={<RouteTime airport={profile} onMinutes={setTravel} />}
                 onForget={() => {
                   setTicket(null);
                   setStep(0);

@@ -242,5 +242,14 @@
     "clock": "Clock offset",
     "loadSample": "Load sample ticket"
   },
+  "route": {
+    "use": "Use my location to set travel time",
+    "locating": "Finding the route…",
+    "result": "About {min} min by car ({km} km). We added time for traffic and getting into the terminal.",
+    "error": "We could not get a route. Please choose your travel time above.",
+    "denied": "Location is off. Please choose your travel time above.",
+    "privacy": "Your location is used once to calculate the route and is not stored."
+  },
+  "lang": { "sk": "Slovak", "de": "German" },
   "common": { "close": "Close", "back": "Back", "loading": "Loading…", "minutes": "min" }
 }

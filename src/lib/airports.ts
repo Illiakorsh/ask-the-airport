@@ -37,8 +37,9 @@ export const AIRPORT_PROFILES: Record<AirportCode, AirportProfile> = {
     city: "Vienna",
     timeZone: "Europe/Vienna",
     localLanguage: { code: "de", speechTag: "de-AT", name: "Deutsch" },
-    lat: 48.1103,
-    lon: 16.5697,
+    // Routing target: departures road (Abflugstraße), not the airfield centre.
+    lat: 48.1205,
+    lon: 16.5615,
     departuresUrl: "https://www.viennaairport.com/en/passengers/arrival__departure/departures",
     website: "https://www.viennaairport.com",
     minutes: {
@@ -66,8 +67,9 @@ export const AIRPORT_PROFILES: Record<AirportCode, AirportProfile> = {
     city: "Košice",
     timeZone: "Europe/Bratislava",
     localLanguage: { code: "sk", speechTag: "sk-SK", name: "Slovenčina" },
-    lat: 48.6631,
-    lon: 21.2411,
+    // Routing target: terminal access road (Bielych albatrosov), not the runway.
+    lat: 48.6682,
+    lon: 21.234,
     departuresUrl: "https://www.airportkosice.sk",
     website: "https://www.airportkosice.sk",
     minutes: {

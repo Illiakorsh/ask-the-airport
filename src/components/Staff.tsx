@@ -132,7 +132,7 @@ export function Staff({ airport, initialText }: { airport: AirportProfile; initi
     <div className="space-y-5">
       <div>
         <h1 className="text-[28px] font-extrabold leading-tight">{t("staff.title")}</h1>
-        <p className="mt-1 text-[17px] text-muted">{t("staff.lead", { lang: target.name })}</p>
+        <p className="mt-1 text-[17px] text-muted">{t("staff.lead", { lang: t(`lang.${target.code}`) })}</p>
       </div>
 
       <div className="space-y-3 rounded-2xl border border-line bg-card p-4">
@@ -154,7 +154,7 @@ export function Staff({ airport, initialText }: { airport: AirportProfile; initi
           className="flex min-h-14 w-full items-center justify-center gap-2 rounded-xl bg-sign px-4 text-[18px] font-extrabold text-sign-ink disabled:opacity-60"
         >
           <Icon name="people" size={22} />
-          {busy === "to" ? t("staff.working") : t("staff.make", { lang: target.name })}
+          {busy === "to" ? t("staff.working") : t("staff.make", { lang: t(`lang.${target.code}`) })}
         </button>
         {error ? (
           <p role="alert" className="rounded-lg bg-bad-soft p-3 text-[15px] font-semibold text-bad">
@@ -211,7 +211,7 @@ export function Staff({ airport, initialText }: { airport: AirportProfile; initi
             setReply(e.target.value);
             setReplyMeaning(null);
           }}
-          placeholder={t("staff.replyPlaceholder", { lang: target.name })}
+          placeholder={t("staff.replyPlaceholder", { lang: t(`lang.${target.code}`) })}
           rows={3}
           className="block w-full rounded-xl border-2 border-line bg-surface p-3 text-[18px] outline-none focus:border-link"
         />

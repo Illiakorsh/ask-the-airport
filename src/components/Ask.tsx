@@ -19,7 +19,7 @@ export function Ask({ airport, onAskStaff }: { airport: AirportProfile; onAskSta
   const [q, setQ] = useState("");
   const endRef = useRef<HTMLDivElement>(null);
   const airportName = t(`airport.${airport.code}`);
-  const staffLang = airport.localLanguage.name;
+  const staffLang = t(`lang.${airport.localLanguage.code}`);
 
   useEffect(() => {
     endRef.current?.scrollIntoView({ behavior: "smooth", block: "end" });
