@@ -5,7 +5,7 @@ Uses the `scenario` provider, so nothing depends on a real flight or on venue Wi
 ## Before you go on stage
 
 1. Open the deployed app on the demo phone with **`?demo=1`** at the end of the URL (for example `https://<app>.vercel.app/?demo=1`). A round yellow-ringed clock button appears bottom right: that is the hidden demo control.
-2. If a flight is already loaded, tap **Remove this flight** at the bottom of the plan.
+2. If a flight is already loaded, tap the back arrow in the header (or **Change flight** at the bottom of the plan) and confirm.
 3. Open the demo control and tap **Reset**. Close it.
 4. Language: **English**. Airport: **Košice**. Accessibility toggle: off.
 5. Mirror the phone to the projector. On desktop, the app is a centred phone-width column.

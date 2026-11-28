@@ -151,15 +151,15 @@ export function TravelPicker({
               aria-disabled={tooFar && !selected}
               disabled={tooFar && !selected}
               onClick={() => setTravel((p) => ({ ...p, mode: m }))}
-              className={`rounded-xl border-2 p-3 text-left ${selected ? "border-ink bg-sign-soft" : "border-line bg-surface"} ${tooFar ? "opacity-50" : ""}`}
+              className={`min-w-0 rounded-xl border-2 p-3 text-left ${selected ? "border-ink bg-sign-soft" : "border-line bg-surface"} ${tooFar ? "opacity-50" : ""}`}
             >
               <span className="flex items-center gap-2">
-                <span className={`flex h-9 w-9 items-center justify-center rounded-lg ${selected ? "bg-sign text-sign-ink" : "bg-card"}`}>
+                <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg ${selected ? "bg-sign text-sign-ink" : "bg-card"}`}>
                   <Icon name={MODE_ICON[m]} size={22} />
                 </span>
-                <span className="text-[16px] font-extrabold leading-tight">{t(`travel.mode.${m}`)}</span>
+                <span className="min-w-0 break-words text-[16px] font-extrabold leading-tight hyphens-auto">{t(`travel.mode.${m}`)}</span>
               </span>
-              <span className="mt-2 block text-[15px] font-bold tabular">
+              <span className="mt-2 block break-words text-[15px] font-bold tabular hyphens-auto">
                 {busy && m !== "transit" && source !== "manual" ? (
                   <span className="inline-block h-4 w-24 animate-pulse rounded bg-line align-middle" aria-label={t("travel.calculating")} />
                 ) : tooFar ? (

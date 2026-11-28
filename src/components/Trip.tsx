@@ -132,8 +132,14 @@ export function Trip({
         </>
       )}
 
-      <button type="button" onClick={onForget} className="mx-auto block min-h-12 px-4 text-[15px] font-bold text-muted underline underline-offset-4">
-        {t("timeline.forget")}
+      {/* Secondary action: leave this plan (confirmation dialog clears ticket, flight and route). */}
+      <button
+        type="button"
+        onClick={onForget}
+        className="flex min-h-13 w-full items-center justify-center gap-2 rounded-xl border-2 border-line bg-card px-4 text-[17px] font-extrabold"
+      >
+        <Icon name="back" size={20} />
+        {t("trip.change")}
       </button>
     </div>
   );

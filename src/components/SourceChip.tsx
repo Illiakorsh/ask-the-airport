@@ -48,12 +48,12 @@ export function SourceChip({
 export function UpdatedStamp({ text, tone = "default" }: { text: string; tone?: "default" | "inverse" }) {
   return (
     <span
-      className={`inline-flex items-center gap-1 rounded-md px-1.5 py-0.5 text-[12px] font-bold uppercase tracking-wide tabular ${
+      className={`inline-flex max-w-full items-center gap-1 rounded-md px-1.5 py-0.5 text-[12px] font-bold uppercase leading-tight tracking-normal tabular ${
         tone === "inverse" ? "bg-white/10 text-white/85" : "bg-surface text-muted"
       }`}
     >
-      <Icon name="clock" size={13} />
-      {text}
+      <Icon name="clock" size={13} className="shrink-0" />
+      <span className="min-w-0 break-words">{text}</span>
     </span>
   );
 }
