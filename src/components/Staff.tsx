@@ -81,15 +81,35 @@ export function Staff({ airport, initialText }: { airport: AirportProfile; initi
     setText(initialText);
   }, [initialText]);
 
-  async function translate(mode: "to_staff" | "from_staff", input: string) {
+  /** Streams the translation; calls onText with the full text so far. Resolves with the final text. */
+  async function translate(mode: "to_staff" | "from_staff", input: string, onText: (sofar: string) => void, question = "") {
+    const t0 = performance.now();
     const res = await fetch("/api/translate", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ mode, text: input, to: mode === "to_staff" ? target.code : locale }),
+      body: JSON.stringify({
+        mode,
+        text: input,
+        question,
+        from: mode === "to_staff" ? locale : target.code,
+        to: mode === "to_staff" ? target.code : locale,
+      }),
     });
-    const d = await res.json();
-    if (!res.ok || !d.text) throw new Error();
-    return d.text as string;
+    if (!res.ok || !res.body) throw new Error();
+    const reader = res.body.getReader();
+    const dec = new TextDecoder();
+    let sofar = "";
+    let firstAt: number | null = null;
+    for (;;) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      if (firstAt === null) firstAt = performance.now();
+      sofar += dec.decode(value, { stream: true });
+      onText(sofar);
+    }
+    console.info(`[translate] ${mode} first text ${Math.round((firstAt ?? performance.now()) - t0)} ms, done ${Math.round(performance.now() - t0)} ms`);
+    if (!sofar.trim()) throw new Error();
+    return sofar.trim();
   }
 
   async function makeSentence() {
@@ -97,7 +117,9 @@ export function Staff({ airport, initialText }: { airport: AirportProfile; initi
     setBusy("to");
     setError(false);
     try {
-      setSentence({ text: await translate("to_staff", text), meaning: text });
+      setSentence({ text: "", meaning: text });
+      const final = await translate("to_staff", text, (sofar) => setSentence({ text: sofar, meaning: text }));
+      setSentence({ text: final, meaning: text });
     } catch {
       setError(true);
     } finally {
@@ -167,14 +189,19 @@ export function Staff({ airport, initialText }: { airport: AirportProfile; initi
     if (!reply.trim()) return;
     setBusy("from");
     setError(false);
+    setReplyMeaning(""); // show the result box with a loading state immediately
     try {
-      setReplyMeaning(await translate("from_staff", reply));
+      const question = sentence?.meaning || text;
+      const final = await translate("from_staff", reply, (sofar) => setReplyMeaning(sofar), question);
+      setReplyMeaning(final);
     } catch {
+      setReplyMeaning(null);
       setError(true);
     } finally {
       setBusy(null);
     }
   }
+
 
   return (
     <div className="space-y-5">
@@ -214,11 +241,11 @@ export function Staff({ airport, initialText }: { airport: AirportProfile; initi
       {sentence ? (
         <div className="rounded-2xl bg-[#0e1116] p-5 text-white">
           <p className="text-[12px] font-extrabold uppercase tracking-widest text-sign">{t("staff.showThis")}</p>
-          <p lang={target.code} className="mt-2 text-[30px] font-extrabold leading-tight">
-            {sentence.text}
+          <p lang={target.code} className="mt-2 min-h-9 text-[30px] font-extrabold leading-tight">
+            {sentence.text || <span className="text-[18px] font-semibold text-white/60">{t("staff.working")}</span>}
           </p>
           <p className="mt-3 border-t border-white/15 pt-2 text-[15px] text-white/70">{sentence.meaning}</p>
-          {voice ? (
+          {voice && sentence.text && busy !== "to" ? (
             <button
               type="button"
               onClick={() => speak(sentence.text)}
@@ -293,12 +320,7 @@ export function Staff({ airport, initialText }: { airport: AirportProfile; initi
           <Icon name="globe" size={20} />
           {busy === "from" ? t("staff.working") : t("staff.translate")}
         </button>
-        {replyMeaning ? (
-          <div className="rounded-xl border-2 border-ok bg-ok-soft p-4" aria-live="polite">
-            <p className="text-[12px] font-extrabold uppercase tracking-widest text-ok">{t("staff.meaning")}</p>
-            <p className="mt-1 text-[22px] font-extrabold leading-snug">{replyMeaning}</p>
-          </div>
-        ) : null}
+        {replyMeaning !== null ? <ReplyMeaning text={replyMeaning} loading={busy === "from"} /> : null}
       </div>
 
       <div>
@@ -320,6 +342,41 @@ export function Staff({ airport, initialText }: { airport: AirportProfile; initi
           ))}
         </ul>
       </div>
+    </div>
+  );
+}
+
+/** Renders the streamed meaning: **exact details** highlighted, [UNCLEAR] shown as an honest warning. */
+function ReplyMeaning({ text, loading }: { text: string; loading: boolean }) {
+  const { t } = useI18n();
+  const unclear = /^\s*\[UNCLEAR\]/i.test(text);
+  const body = text.replace(/^\s*\[UNCLEAR\]\s*/i, "");
+  const parts = body.split(/(\*\*[^*]+\*\*)/g).filter(Boolean);
+  return (
+    <div
+      className={`rounded-xl border-2 p-4 ${unclear ? "border-[#f59e0b] bg-warn-soft" : "border-ok bg-ok-soft"}`}
+      aria-live="polite"
+      aria-busy={loading}
+    >
+      <p className={`text-[12px] font-extrabold uppercase tracking-widest ${unclear ? "text-warn" : "text-ok"}`}>
+        {unclear ? t("staff.unclear") : t("staff.meaning")}
+      </p>
+      {body ? (
+        <p className="mt-1 text-[22px] font-extrabold leading-snug">
+          {parts.map((p, i) =>
+            p.startsWith("**") && p.endsWith("**") ? (
+              <mark key={i} className="rounded bg-sign px-1 text-sign-ink">
+                {p.slice(2, -2)}
+              </mark>
+            ) : (
+              <span key={i}>{p.replace(/\*\*/g, "")}</span>
+            ),
+          )}
+        </p>
+      ) : (
+        <p className="mt-1 text-[18px] font-semibold text-muted">{t("staff.working")}</p>
+      )}
+      {unclear && !loading ? <p className="mt-2 text-[16px] font-semibold">{t("staff.unclearHint")}</p> : null}
     </div>
   );
 }

@@ -7,6 +7,15 @@ export const MODELS = {
   /** Fastest model returning valid ticket JSON in scripts/llm-bench.mjs (~245 ms with reasoning_effort "low"). */
   extract: ["glm-5.3-flash", "gpt-oss-120b", "deepseek-v4.1-flash"],
   embedding: "bge-m3",
+  /**
+   * Translation (Talk to staff). Benchmarked with scripts/translate-bench.mjs: deepseek-v4.1-flash with
+   * thinking disabled answered in ~125 ms with no reasoning tokens; glm-5.3-flash with reasoning_effort "low"
+   * (~160 ms, still some reasoning) is the fallback. gpt-oss-120b is kept for Q&A and ticket parsing.
+   */
+  translate: [
+    { model: "deepseek-v4.1-flash", extra: { chat_template_kwargs: { enable_thinking: false }, reasoning_effort: "none" } },
+    { model: "glm-5.3-flash", extra: { reasoning_effort: "low" } },
+  ],
 } as const;
 
 type Msg = { role: "system" | "user" | "assistant"; content: string };
@@ -130,4 +139,91 @@ export async function embed(texts: string[]): Promise<number[][]> {
   }
   if (out.length !== texts.length) throw new Error("embedding count mismatch");
   return out;
+}
+
+/**
+ * Streams answer text (never reasoning) from the first model that starts answering.
+ * Each candidate carries its own extra body params (e.g. reasoning switched off).
+ * Yields { model } once, then text deltas.
+ */
+export async function* chatStream(
+  messages: Msg[],
+  candidates: readonly { model: string; extra?: Record<string, unknown> }[],
+  opts: { temperature?: number; maxTokens?: number } = {},
+): AsyncGenerator<{ model: string } | string> {
+  const c = cfg();
+  if (!c) throw new Error("LLM not configured");
+  let lastErr: unknown = new Error("no model answered");
+  for (const cand of candidates) {
+    let res: Response;
+    try {
+      res = await fetch(`${c.base}/chat/completions`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Authorization: `Bearer ${c.key}` },
+        body: JSON.stringify({
+          model: cand.model,
+          messages,
+          temperature: opts.temperature ?? 0.1,
+          max_tokens: opts.maxTokens ?? 600,
+          stream: true,
+          ...cand.extra,
+        }),
+        signal: AbortSignal.timeout(20000),
+        cache: "no-store",
+      });
+    } catch (e) {
+      lastErr = e;
+      continue;
+    }
+    if (!res.ok || !res.body) {
+      lastErr = new Error(`LLM HTTP ${res.status}`);
+      continue;
+    }
+    const reader = res.body.getReader();
+    const dec = new TextDecoder();
+    let buf = "";
+    let started = false;
+    let finish: string | null = null;
+    try {
+      for (;;) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        buf += dec.decode(value, { stream: true });
+        let nl: number;
+        while ((nl = buf.indexOf("\n")) >= 0) {
+          const line = buf.slice(0, nl).trim();
+          buf = buf.slice(nl + 1);
+          if (!line.startsWith("data:")) continue;
+          const data = line.slice(5).trim();
+          if (data === "[DONE]") continue;
+          let j: { choices?: { delta?: { content?: string | null }; finish_reason?: string | null }[] };
+          try {
+            j = JSON.parse(data);
+          } catch {
+            continue;
+          }
+          const ch = j.choices?.[0];
+          if (ch?.finish_reason) finish = ch.finish_reason;
+          const delta = ch?.delta?.content;
+          if (delta) {
+            if (!started) {
+              started = true;
+              yield { model: cand.model };
+            }
+            yield delta;
+          }
+        }
+      }
+    } catch (e) {
+      if (started) throw e;
+      lastErr = e;
+      continue;
+    }
+    if (started) {
+      if (finish === "length") yield " …";
+      return;
+    }
+    lastErr = new Error(`${cand.model}: empty answer`);
+  }
+  throw lastErr;
 }

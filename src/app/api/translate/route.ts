@@ -1,4 +1,4 @@
-import { chat, llmConfigured } from "@/lib/llm";
+import { MODELS, chatStream, llmConfigured } from "@/lib/llm";
 import type { Locale } from "@/lib/types";
 
 export const runtime = "nodejs";
@@ -9,12 +9,28 @@ const LANG: Record<Locale, string> = {
 };
 const isLocale = (x: unknown): x is Locale => typeof x === "string" && x in LANG;
 
+function toStaffPrompt(to: Locale) {
+  return `Rewrite the passenger's message as ONE short, polite sentence (two at most) that an airport staff member can read quickly, in ${LANG[to]}. Start politely (e.g. "Excuse me"). Keep every concrete detail (flight number, gate, wheelchair, etc.). Do not add facts. Use the standard spelling of ${LANG[to]} with all diacritics. Output only the sentence.`;
+}
+
+function fromStaffPrompt(to: Locale, from: Locale | null, question: string) {
+  return `You help a first-time air passenger understand an airport staff member.
+The passenger asked staff: "${question || "(question not given)"}"
+The user message is the staff member's SPOKEN reply${from ? ` in ${LANG[from]}` : ""}, captured by speech recognition or typed quickly on a foreign keyboard: fragments, missing punctuation and missing diacritics (e.g. "Gepack" = "Gepäck", "prepazke" = "prepážke") are normal.
+
+Write what the staff member MEANS, as a natural answer to the passenger's question, in ${LANG[to]}: one or two short, simple sentences. Translate the meaning, not word for word. Do not add advice or facts that were not said.
+Keep every direction, place, time, gate, desk/counter number, bus number or other number exactly as said, and wrap each of them in **double asterisks** (e.g. **gate C34**, **counter 3**, **10 minutes**, **turn left**).
+If the reply cannot be understood with confidence on its own (for example it only says "there" or "over there" without saying where, or is garbled), start your output with [UNCLEAR] and then say in one short sentence what was said and what is missing. Never guess a place.
+Write in the standard script and spelling of ${LANG[to]} (Cyrillic for Ukrainian, Chinese characters for Chinese). Output only the text, no quotes.`;
+}
+
 /**
- * to_staff:   passenger's question -> one short, polite sentence in the airport's language.
- * from_staff: staff reply -> passenger's language, faithfully, no additions.
+ * Streams plain text. to_staff: passenger message -> polite sentence in the airport's language.
+ * from_staff: staff reply (+ the passenger's question) -> meaning in the passenger's language.
+ * Only timings and the model name are logged, never the text.
  */
 export async function POST(req: Request) {
-  const b = (await req.json().catch(() => ({}))) as { mode?: string; text?: string; to?: string; from?: string };
+  const b = (await req.json().catch(() => ({}))) as { mode?: string; text?: string; to?: string; from?: string; question?: string };
   const text = (b.text ?? "").trim().slice(0, 600);
   if (!text || !isLocale(b.to) || (b.mode !== "to_staff" && b.mode !== "from_staff")) {
     return Response.json({ error: "bad_request" }, { status: 400 });
@@ -22,12 +38,42 @@ export async function POST(req: Request) {
   if (!llmConfigured()) return Response.json({ error: "unavailable" }, { status: 503 });
   const system =
     b.mode === "to_staff"
-      ? `Rewrite the passenger's message as ONE short, polite sentence (or two at most) that an airport staff member can read quickly, in ${LANG[b.to]}. Start politely (e.g. "Excuse me"). Keep every concrete detail (flight number, gate, wheelchair, etc.). Do not add facts. Use the standard spelling of ${LANG[b.to]} with all diacritics. Output only the sentence.`
-      : `Translate what an airport staff member said into ${LANG[b.to]} for a passenger. Translate faithfully and simply; do not add advice or details. The reply may be typed on a foreign keyboard without diacritics (e.g. Slovak "Lekaren je v terminali" for "Lekáreň je v termináli", German "Gepack" for "Gepäck"): read it as the intended words. If the text is unclear or garbled (speech recognition errors), translate what is there and add "(unclear)" in ${LANG[b.to]}. Write the translation in the standard script and spelling of ${LANG[b.to]} (Cyrillic for Ukrainian, Chinese characters for Chinese, correct diacritics), even when the input has no diacritics. Output only the translation.`;
+      ? toStaffPrompt(b.to)
+      : fromStaffPrompt(b.to, isLocale(b.from) ? b.from : null, (b.question ?? "").trim().slice(0, 300));
+
+  const t0 = Date.now();
+  const gen = chatStream(
+    [
+      { role: "system", content: system },
+      { role: "user", content: text },
+    ],
+    MODELS.translate,
+    { temperature: 0.1, maxTokens: 300 },
+  );
+  // Wait for the first token before answering, so a total failure can still return 503.
+  let first: IteratorResult<{ model: string } | string>;
   try {
-    const out = await chat([{ role: "system", content: system }, { role: "user", content: text }], { effort: "low", temperature: 0.1 });
-    return Response.json({ text: out.replace(/^["“„]|["”“]$/g, "").trim() });
+    first = await gen.next();
   } catch {
     return Response.json({ error: "unavailable" }, { status: 503 });
   }
+  if (first.done) return Response.json({ error: "unavailable" }, { status: 503 });
+  const model = typeof first.value === "string" ? "?" : first.value.model;
+  const ttft = Date.now() - t0;
+  const enc = new TextEncoder();
+  const stream = new ReadableStream<Uint8Array>({
+    async start(controller) {
+      if (typeof first.value === "string") controller.enqueue(enc.encode(first.value));
+      try {
+        for await (const chunk of gen) if (typeof chunk === "string") controller.enqueue(enc.encode(chunk));
+      } catch {
+        controller.enqueue(enc.encode(" …"));
+      }
+      console.info(`[translate] mode=${b.mode} model=${model} first_token_ms=${ttft} total_ms=${Date.now() - t0}`);
+      controller.close();
+    },
+  });
+  return new Response(stream, {
+    headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-store", "X-Model": model, "X-First-Token-Ms": String(ttft) },
+  });
 }

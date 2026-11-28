@@ -1,0 +1,8 @@
+[
+  { "id": "de-pharmacy-short", "question": "Is there a pharmacy here?", "reply": "direkt und genau dort", "lang": "de", "to": "en" },
+  { "id": "de-gate-diacritics", "question": "Where is my gate?", "reply": "Gate C 34, gehen Sie geradeaus und dann nach links, ungefähr zehn Minuten.", "lang": "de", "to": "en" },
+  { "id": "de-bag-no-diacritics", "question": "Where can I collect my suitcase?", "reply": "Ihr Gepack konnen Sie am Schalter 3 abholen, gleich neben dem Ausgang", "lang": "de", "to": "uk" },
+  { "id": "sk-pharmacy-diacritics", "question": "Is there a pharmacy here?", "reply": "Lekáreň tu nie je, najbližšia je v meste, autobus číslo 23.", "lang": "sk", "to": "en" },
+  { "id": "sk-cancel-no-diacritics", "question": "My flight was cancelled. Where should I go?", "reply": "chodte k prepazke 2 tam vam daju novy let alebo vratia peniaze", "lang": "sk", "to": "en" },
+  { "id": "sk-wheelchair-fragment", "question": "I use a wheelchair. I need assistance, please.", "reply": "hned, pockajte tu, kolega pride o 5 minut", "lang": "sk", "to": "uk" }
+]
