@@ -2,6 +2,8 @@ import { isAirportCode, AIRPORT_PROFILES } from "@/lib/airports";
 import { chatJSON, llmConfigured } from "@/lib/llm";
 import { retrieve, retrieveKeyword, type Hit } from "@/lib/retrieval";
 import type { Fact, Locale } from "@/lib/types";
+import type { FlightContext } from "@/lib/plan";
+import { buildFlightFacts, type AnswerFact } from "@/lib/flight-facts";
 
 export const runtime = "nodejs";
 
@@ -16,12 +18,17 @@ const isAnswer = (x: unknown): x is Answer => {
   return !!o && typeof o.answerable === "boolean" && typeof o.answer === "string" && Array.isArray(o.cited_ids);
 };
 
-const publicFact = (f: Fact) => ({
-  id: f.id, text: f.text, source_url: f.source_url, source_name: f.source_name, retrieved_at: f.retrieved_at, lang: f.lang, original: f.original,
+const publicFact = (f: Fact): AnswerFact => ({
+  id: f.id, text: f.text, source_url: f.source_url, source_name: f.source_name, retrieved_at: f.retrieved_at, lang: f.lang, original: f.original, kind: "airport",
 });
 
+function isFlightContext(x: unknown): x is FlightContext {
+  const f = x as FlightContext;
+  return !!f && typeof f.flightNumber === "string" && typeof f.scheduled === "string" && Array.isArray(f.steps);
+}
+
 export async function POST(req: Request) {
-  const body = (await req.json().catch(() => ({}))) as { airport?: string; question?: string; locale?: Locale };
+  const body = (await req.json().catch(() => ({}))) as { airport?: string; question?: string; locale?: Locale; flight?: unknown };
   const question = (body.question ?? "").trim().slice(0, 500);
   const locale: Locale = body.locale && body.locale in LANG ? body.locale : "en";
   if (!isAirportCode(body.airport) || !question) return Response.json({ error: "bad_request" }, { status: 400 });
@@ -38,13 +45,22 @@ export async function POST(req: Request) {
     hits = await retrieveKeyword(airport, question);
   }
 
-  if (!hits.length) return Response.json({ status: "no_info", answer: null, citations: [] });
-  if (mode === "keyword") return Response.json({ status: "offline", answer: null, citations: hits.map((h) => publicFact(h.fact)) });
+  // Facts about the passenger's own flight (current status, gate, the app's timeline estimates, EU rights).
+  // They are always offered to the model when a flight is loaded; airport facts stay retrieval-only.
+  const flightFacts = isFlightContext(body.flight) ? buildFlightFacts(body.flight) : [];
 
-  // 2. Answer only from the retrieved facts and cite their ids.
-  const factsBlock = hits.map((h) => `[${h.fact.id}] ${h.fact.text}`).join("\n");
+  if (!hits.length && !flightFacts.length) return Response.json({ status: "no_info", answer: null, citations: [] });
+  if (mode === "keyword") {
+    if (!hits.length) return Response.json({ status: "no_info", answer: null, citations: [] });
+    return Response.json({ status: "offline", answer: null, citations: hits.map((h) => publicFact(h.fact)) });
+  }
+
+  // 2. Answer only from the given facts and cite their ids.
+  const all: AnswerFact[] = [...flightFacts, ...hits.map((h) => publicFact(h.fact))];
+  const factsBlock = all.map((f) => `[${f.id}] ${f.text}`).join("\n");
   const system = `You answer questions from a first-time air passenger about ${AIRPORT_PROFILES[airport].name}.
 Use ONLY the facts below. Never use general knowledge, never guess, never add details that the facts do not state.
+Facts whose id starts with "flight-" describe the passenger's own flight right now; "law-" facts summarise EU passenger rights. Say "may be entitled" for rights. If you use a fact marked ESTIMATE, the answer itself must say the time is an estimate (e.g. "about 17:50, this is an estimate"). Mention a gate change if the facts state one.
 If the facts do not answer the question, set "answerable" to false.
 Write the answer in ${LANG[locale]}, in plain simple words, at most 3 short sentences, no jargon.
 Return ONLY JSON: {"answerable": boolean, "answer": string, "cited_ids": [fact ids you used]}
@@ -53,12 +69,13 @@ FACTS:
 ${factsBlock}`;
   try {
     const r = await chatJSON([{ role: "system", content: system }, { role: "user", content: question }], isAnswer, { effort: "low" });
-    const valid = new Set(hits.map((h) => h.fact.id));
+    const valid = new Set(all.map((f) => f.id));
     const cited = r.cited_ids.filter((id) => valid.has(id));
     if (!r.answerable || !cited.length || !r.answer.trim()) return Response.json({ status: "no_info", answer: null, citations: [] });
-    const citations = hits.filter((h) => cited.includes(h.fact.id)).map((h) => publicFact(h.fact));
+    const citations = all.filter((f) => cited.includes(f.id));
     return Response.json({ status: "answer", answer: r.answer.trim(), citations });
   } catch {
+    if (!hits.length) return Response.json({ status: "error", answer: null, citations: [] });
     return Response.json({ status: "offline", answer: null, citations: hits.slice(0, 3).map((h) => publicFact(h.fact)) });
   }
 }

@@ -226,7 +226,12 @@
     "s3": "Where can I leave my luggage?",
     "s4": "How do I get to the city centre?",
     "you": "You",
-    "airportSays": "Airport information"
+    "airportSays": "Airport information",
+    "f1": "What is my flight status?",
+    "f2": "When does boarding start?",
+    "f3": "Which gate do I go to?",
+    "f4": "What if my flight is delayed?",
+    "yourTicket": "Your ticket"
   },
   "staff": {
     "title": "Talk to staff",

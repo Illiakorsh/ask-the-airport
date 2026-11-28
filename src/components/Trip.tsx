@@ -10,7 +10,8 @@ import { Timeline } from "./Timeline";
 import { Disruption } from "./Disruption";
 import { Icon } from "./Icon";
 import { TravelPicker } from "./TravelPicker";
-import { chosenMinutes, type TravelState } from "@/lib/travel";
+import type { TravelState } from "@/lib/travel";
+import { computePlan } from "@/lib/plan";
 
 type Banner = { tone: "warn" | "bad" | "info"; text: string } | null;
 
@@ -70,25 +71,11 @@ export function Trip({
     if (b) setBanner(b);
   }, [status, t, tz]);
 
-  const scheduled = useMemo(() => zonedToDate(ticket.date, ticket.scheduledDeparture, tz), [ticket, tz]);
-  const departure = status?.estimatedDeparture ? new Date(status.estimatedDeparture) : scheduled;
-  const schengen = leavesSchengen(ticket.origin, ticket.destination);
-  const km = distanceKm(ticket.origin, ticket.destination);
-  const travelMinutes = chosenMinutes(travel, airport.code);
-
-  const steps = useMemo(
-    () =>
-      buildTimeline({
-        departure,
-        airport,
-        leavesSchengen: schengen,
-        checkedBaggage: ticket.checkedBaggage,
-        needsAssistance,
-        travelMinutes,
-      }),
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    [departure.getTime(), airport, schengen, ticket.checkedBaggage, needsAssistance, travelMinutes],
+  const plan = useMemo(
+    () => computePlan(ticket, airport, status, needsAssistance, travel),
+    [ticket, airport, status, needsAssistance, travel],
   );
+  const { departure, steps, km } = plan;
 
   const byStep: Partial<Record<string, Fact[]>> = {};
   for (const [k, ids] of Object.entries(airport.factHints)) {

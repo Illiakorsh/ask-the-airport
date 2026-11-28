@@ -1,5 +1,6 @@
 "use client";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { computePlan, flightContext } from "@/lib/plan";
 import type { AirportCode, Locale, Ticket } from "@/lib/types";
 import { AIRPORT_PROFILES, isAirportCode } from "@/lib/airports";
 import { useFlightStatus, useNow, useStored } from "@/lib/hooks";
@@ -121,6 +122,10 @@ function Shell({ locale, setLocale, ready }: { locale: Locale; setLocale: (l: Lo
   const now = useNow(demo ? clockOffset : 0);
   const flight = useFlightStatus(ticket, profile.code, demo ? step : null);
   const st = flight.status;
+  const askFlight = useMemo(
+    () => (ticket ? flightContext(ticket, profile, st, computePlan(ticket, profile, st, prm, travel), prm) : null),
+    [ticket, profile, st, prm, travel],
+  );
 
   function toggleTheme() {
     const next = !dark;
@@ -294,6 +299,7 @@ function Shell({ locale, setLocale, ready }: { locale: Locale; setLocale: (l: Lo
         ) : tab === "ask" ? (
           <Ask
             airport={profile}
+            flight={askFlight}
             onAskStaff={(q) => {
               setStaffText(q);
               goTab("staff");

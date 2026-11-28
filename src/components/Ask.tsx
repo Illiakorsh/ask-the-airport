@@ -2,6 +2,10 @@
 import { useEffect, useRef, useState } from "react";
 import type { AirportProfile } from "@/lib/airports";
 import type { Fact } from "@/lib/types";
+import type { FlightContext } from "@/lib/plan";
+
+/** Citation as returned by /api/ask: airport facts, the passenger's flight, app estimates or EU law. */
+type Cited = Fact & { kind?: "airport" | "flight" | "estimate" | "law"; updated_at?: string | null };
 import { useI18n } from "@/i18n";
 import { Icon } from "./Icon";
 import { SourceChip } from "./SourceChip";
@@ -10,10 +14,19 @@ type Item = {
   q: string;
   status: "pending" | "answer" | "no_info" | "offline" | "error";
   answer?: string | null;
-  citations?: Fact[];
+  citations?: Cited[];
 };
 
-export function Ask({ airport, onAskStaff }: { airport: AirportProfile; onAskStaff: (question: string) => void }) {
+export function Ask({
+  airport,
+  onAskStaff,
+  flight,
+}: {
+  airport: AirportProfile;
+  onAskStaff: (question: string) => void;
+  /** Current flight state, so questions about "my flight" are answered from it. */
+  flight: FlightContext | null;
+}) {
   const { t, locale } = useI18n();
   const [items, setItems] = useState<Item[]>([]);
   const [q, setQ] = useState("");
@@ -35,7 +48,7 @@ export function Ask({ airport, onAskStaff }: { airport: AirportProfile; onAskSta
       const res = await fetch("/api/ask", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ airport: airport.code, question: text, locale }),
+        body: JSON.stringify({ airport: airport.code, question: text, locale, flight }),
       });
       const d = await res.json();
       if (!res.ok) throw new Error();
@@ -56,7 +69,7 @@ export function Ask({ airport, onAskStaff }: { airport: AirportProfile; onAskSta
         <div>
           <p className="text-[14px] font-bold uppercase tracking-wider text-muted">{t("ask.suggestions")}</p>
           <div className="mt-2 flex flex-wrap gap-2">
-            {["s1", "s2", "s3", "s4"].map((k) => (
+            {(flight ? ["f1", "f2", "f3", "f4", "s1", "s3"] : ["s1", "s2", "s3", "s4"]).map((k) => (
               <button key={k} type="button" onClick={() => ask(t(`ask.${k}`))} className="min-h-11 rounded-full border-2 border-line bg-card px-4 text-[16px] font-semibold">
                 {t(`ask.${k}`)}
               </button>
@@ -136,7 +149,7 @@ export function Ask({ airport, onAskStaff }: { airport: AirportProfile; onAskSta
   );
 }
 
-function Citations({ facts }: { facts: Fact[] }) {
+function Citations({ facts }: { facts: Cited[] }) {
   const { t } = useI18n();
   const [open, setOpen] = useState<string | null>(null);
   if (!facts.length) return null;
@@ -145,7 +158,22 @@ function Citations({ facts }: { facts: Fact[] }) {
       <p className="text-[12px] font-extrabold uppercase tracking-wider text-muted">{t("ask.sources")}</p>
       <div className="mt-1.5 flex flex-wrap gap-2">
         {facts.map((f) => (
-          <SourceChip key={f.id} label={f.source_name} date={t("ask.retrieved", { date: f.retrieved_at })} url={f.source_url} title={f.text} />
+          <SourceChip
+            key={f.id}
+            label={f.kind === "estimate" ? t("timeline.sourceEstimate") : f.kind === "flight" && !f.source_url && f.source_name === "Your ticket" ? t("ask.yourTicket") : f.source_name}
+            date={
+              f.kind === "flight"
+                ? f.updated_at
+                  ? t("status.updated", { time: f.updated_at })
+                  : null
+                : f.retrieved_at
+                  ? t("ask.retrieved", { date: f.retrieved_at })
+                  : null
+            }
+            url={f.source_url}
+            kind={f.kind === "law" ? "law" : f.kind === "flight" ? "live" : f.kind === "estimate" ? "estimate" : "airport"}
+            title={f.text}
+          />
         ))}
       </div>
       {facts.some((f) => f.original) ? (
