@@ -307,7 +307,8 @@
     "close": "Schließen",
     "back": "Zurück",
     "loading": "Wird geladen…",
-    "minutes": "Min."
+    "minutes": "Min.",
+    "timeInvalid": "Bitte geben Sie eine Uhrzeit im 24-Stunden-Format von 00:00 bis 23:59 ein."
   },
   "travel": {
     "title": "Wie kommen Sie zum Flughafen?",

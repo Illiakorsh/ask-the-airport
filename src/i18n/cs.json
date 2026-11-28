@@ -307,7 +307,8 @@
     "close": "Zavřít",
     "back": "Zpět",
     "loading": "Načítání…",
-    "minutes": "min"
+    "minutes": "min",
+    "timeInvalid": "Zadejte čas ve 24hodinovém formátu od 00:00 do 23:59."
   },
   "travel": {
     "title": "Jak se dostanete na letiště?",

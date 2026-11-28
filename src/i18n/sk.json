@@ -307,7 +307,8 @@
     "close": "Zavrieť",
     "back": "Späť",
     "loading": "Načítava sa…",
-    "minutes": "min"
+    "minutes": "min",
+    "timeInvalid": "Zadajte čas v 24-hodinovom formáte od 00:00 do 23:59."
   },
   "travel": {
     "title": "Ako sa dostanete na letisko?",

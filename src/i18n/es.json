@@ -307,7 +307,8 @@
     "close": "Cerrar",
     "back": "Atrás",
     "loading": "Cargando…",
-    "minutes": "min"
+    "minutes": "min",
+    "timeInvalid": "Escribe una hora en formato de 24 horas, de 00:00 a 23:59."
   },
   "travel": {
     "title": "¿Cómo va a llegar al aeropuerto?",

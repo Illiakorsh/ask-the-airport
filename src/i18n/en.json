@@ -307,7 +307,8 @@
     "close": "Close",
     "back": "Back",
     "loading": "Loading…",
-    "minutes": "min"
+    "minutes": "min",
+    "timeInvalid": "Enter a 24-hour time from 00:00 to 23:59."
   },
   "travel": {
     "title": "How will you get to the airport?",

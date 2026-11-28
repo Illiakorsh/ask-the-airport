@@ -5,6 +5,7 @@ import { airportName, type AirportRef } from "@/lib/airports";
 import { loadAirportList } from "@/lib/airport-search";
 import { AirportPicker, tierOf } from "./AirportPicker";
 import { useI18n } from "@/i18n";
+import { TimeInput } from "./TimeInput";
 import { Icon } from "./Icon";
 
 type Draft = {
@@ -282,19 +283,20 @@ export function Home({
               />
               <span className="mt-1 block text-[13px] font-normal tracking-normal normal-case text-muted">{t("home.flightNumberHint")}</span>
             </label>
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid gap-3">
               <label className={label}>
                 {t("home.date")}
                 <input type="date" className={`${input} tabular`} value={draft.date} onChange={(e) => setDraft({ ...draft, date: e.target.value })} required />
               </label>
               <label className={label}>
                 {t("home.departureTime")}
-                <input
-                  type="time"
-                  className={`${input} tabular`}
+                <TimeInput
+                  className={input}
                   value={draft.scheduledDeparture}
-                  onChange={(e) => setDraft({ ...draft, scheduledDeparture: e.target.value })}
+                  onChange={(v) => setDraft({ ...draft, scheduledDeparture: v })}
+                  invalidLabel={t("common.timeInvalid")}
                   required
+                  data-departure-time
                 />
               </label>
             </div>

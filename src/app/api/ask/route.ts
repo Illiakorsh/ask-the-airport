@@ -117,7 +117,7 @@ Facts whose id starts with "flight-" describe the passenger's own flight right n
       : ""
   }
 If the facts do not answer the question, set "answerable" to false.
-Write the answer in ${LANG[locale]}, in plain simple words, at most 3 short sentences, no jargon.
+Write the answer in ${LANG[locale]}, in plain simple words, at most 3 short sentences, no jargon. Write clock times in 24-hour form (17:50), never AM/PM.
 Return ONLY JSON: {"answerable": boolean, "answer": string, "cited_ids": [fact ids you used]}
 
 FACTS:

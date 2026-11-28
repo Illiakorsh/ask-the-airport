@@ -307,7 +307,8 @@
     "close": "Chiudi",
     "back": "Indietro",
     "loading": "Caricamento…",
-    "minutes": "min"
+    "minutes": "min",
+    "timeInvalid": "Inserisci un orario nel formato 24 ore, da 00:00 a 23:59."
   },
   "travel": {
     "title": "Come arriverà in aeroporto?",

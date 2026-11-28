@@ -6,6 +6,7 @@ import { parseBoard, type BoardRead, type BoardStatus } from "@/lib/board-parse"
 import type { OcrJob, OcrStage } from "@/lib/board-ocr";
 import { formatClock } from "@/lib/time";
 import { useI18n } from "@/i18n";
+import { TimeInput } from "./TimeInput";
 import { Icon } from "./Icon";
 
 type Mode =
@@ -211,7 +212,7 @@ export function BoardCheck({
           {st === "delayed" ? (
             <label className="kicker block !text-[13px] !text-ink">
               {t("board.newTime")}
-              <input type="time" className="field mt-1.5 tabular" value={time} onChange={(e) => setTime(e.target.value)} data-board-time />
+              <TimeInput className="field mt-1.5" value={time} onChange={setTime} invalidLabel={t("common.timeInvalid")} data-board-time />
             </label>
           ) : null}
           <div className="grid grid-cols-2 gap-2">

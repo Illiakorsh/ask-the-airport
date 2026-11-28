@@ -10,7 +10,7 @@ const LANG: Record<Locale, string> = {
 const isLocale = (x: unknown): x is Locale => typeof x === "string" && x in LANG;
 
 function toStaffPrompt(to: Locale) {
-  return `Rewrite the passenger's message as ONE short, polite sentence (two at most) that an airport staff member can read quickly, in ${LANG[to]}. Start politely (e.g. "Excuse me"). Keep every concrete detail (flight number, gate, wheelchair, etc.). Do not add facts. Use the standard spelling of ${LANG[to]} with all diacritics. Output only the sentence.`;
+  return `Rewrite the passenger's message as ONE short, polite sentence (two at most) that an airport staff member can read quickly, in ${LANG[to]}. Start politely (e.g. "Excuse me"). Keep every concrete detail (flight number, gate, wheelchair, etc.). Do not add facts. Use the standard spelling of ${LANG[to]} with all diacritics. Write clock times in 24-hour form (15:00), never AM/PM. Output only the sentence.`;
 }
 
 function fromStaffPrompt(to: Locale, from: Locale | null, question: string) {
@@ -21,6 +21,7 @@ The user message is the staff member's SPOKEN reply${from ? ` in ${LANG[from]}` 
 Write what the staff member MEANS, as a natural answer to the passenger's question, in ${LANG[to]}: one or two short, simple sentences. Translate the meaning, not word for word. Do not add advice or facts that were not said.
 Keep every direction, place, time, gate, desk/counter number, bus number or other number exactly as said, and wrap each of them in **double asterisks** (e.g. **gate C34**, **counter 3**, **10 minutes**, **turn left**).
 If the reply cannot be understood with confidence on its own (for example it only says "there" or "over there" without saying where, or is garbled), start your output with [UNCLEAR] and then say in one short sentence what was said and what is missing. Never guess a place.
+Write any clock time in 24-hour form (e.g. "3 pm" becomes **15:00**), never AM/PM.
 Write in the standard script and spelling of ${LANG[to]} (Cyrillic for Ukrainian, Chinese characters for Chinese). Output only the text, no quotes.`;
 }
 

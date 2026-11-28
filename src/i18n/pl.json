@@ -307,7 +307,8 @@
     "close": "Zamknij",
     "back": "Wstecz",
     "loading": "Ładowanie…",
-    "minutes": "min"
+    "minutes": "min",
+    "timeInvalid": "Wpisz godzinę w formacie 24-godzinnym od 00:00 do 23:59."
   },
   "travel": {
     "title": "Jak dotrą Państwo na lotnisko?",

@@ -307,7 +307,8 @@
     "close": "关闭",
     "back": "返回",
     "loading": "正在加载…",
-    "minutes": "分钟"
+    "minutes": "分钟",
+    "timeInvalid": "请输入 24 小时制时间，00:00 至 23:59。"
   },
   "travel": {
     "title": "您将如何前往机场？",

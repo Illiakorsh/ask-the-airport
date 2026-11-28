@@ -307,7 +307,8 @@
     "close": "Kapat",
     "back": "Geri",
     "loading": "Yükleniyor…",
-    "minutes": "dk"
+    "minutes": "dk",
+    "timeInvalid": "00:00 ile 23:59 arasında 24 saatlik bir saat girin."
   },
   "travel": {
     "title": "Havalimanına nasıl gideceksiniz?",
