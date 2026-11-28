@@ -187,8 +187,20 @@ function Shell({ locale, setLocale, ready }: { locale: Locale; setLocale: (l: Lo
     vv?.addEventListener("resize", set);
     vv?.addEventListener("scroll", set);
     const coarse = matchMedia("(pointer: coarse)");
-    const onIn = (e: FocusEvent) => coarse.matches && isText(e.target) && setTyping(true);
-    const onOut = () => setTyping(false);
+    let back: ReturnType<typeof setTimeout> | undefined;
+    const onIn = (e: FocusEvent) => {
+      if (!coarse.matches || !isText(e.target)) return;
+      clearTimeout(back);
+      setTyping(true);
+    };
+    // Bring the tab strip back only after the tap that ended typing has landed (otherwise the strip
+    // reappears under the finger and takes the tap), and not at all when focus moves to another field.
+    const onOut = () => {
+      clearTimeout(back);
+      back = setTimeout(() => {
+        if (!isText(document.activeElement)) setTyping(false);
+      }, 350);
+    };
     document.addEventListener("focusin", onIn);
     document.addEventListener("focusout", onOut);
     return () => {
@@ -196,6 +208,7 @@ function Shell({ locale, setLocale, ready }: { locale: Locale; setLocale: (l: Lo
       vv?.removeEventListener("scroll", set);
       document.removeEventListener("focusin", onIn);
       document.removeEventListener("focusout", onOut);
+      clearTimeout(back);
     };
   }, []);
 
