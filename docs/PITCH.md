@@ -40,7 +40,7 @@ Three questions a first-time flyer keeps asking:
 - **Answers only with a source:** on our labelled question set, Vienna 12 of 12 covered questions answered with a valid citation and 8 of 8 uncovered questions refused; Košice 4 of 4 and 6 of 6. *(README → Evidence; `scripts/retrieval-check.mjs`)*
 - **Flight questions only where we have no airport facts:** Prague test, 3 of 3 flight questions answered, 4 of 4 airport questions refused. *(`scripts/basic-ask-check.mjs`)*
 - **Fast enough to use at a counter:** staff replies translate in about 0.15–0.4 seconds to first text.
-- **Real, cited data:** 140 Vienna facts from the airport's own pages, Košice bus and fares from the city transport operator, EU law from EUR-Lex.
+- **Real, cited data:** 140 Vienna facts from the airport's own pages, Košice facts read from the airport's own website plus bus and fares from the city transport operator, EU law from EUR-Lex.
 - *(If the user test has run, one line: "In our test, N people found X in Y seconds with the app versus Z with the airport website." Otherwise skip; don't claim it.)*
 
 ## 2:40–3:00 · Close

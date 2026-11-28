@@ -15,6 +15,8 @@ export interface TransitLink {
   last?: string | null;
   price?: string | null;
   primary?: boolean;
+  /** Where the ride time comes from, when it is not the timetable's own source. */
+  ride_source?: { name: string; url: string; retrieved_at: string } | null;
   /** Links leaving the airport are kept for Q&A but never used to plan the trip there. */
   direction?: "to_airport" | "from_airport";
 }

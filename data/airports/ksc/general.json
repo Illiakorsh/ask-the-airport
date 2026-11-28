@@ -1,1 +1,43 @@
-{"airport":"KSC","topic":"general","facts":[]}
+{
+  "airport": "KSC",
+  "topic": "general",
+  "facts": [
+    {
+      "id": "ksc-general-lost-found",
+      "text": "Lost and found at Košice Airport: lostandfound@airportkosice.sk, phone +421 55 6832 360 or +421 918 111 750.",
+      "source_url": "https://www.airportkosice.sk/en",
+      "source_name": "Košice Airport – Contacts",
+      "retrieved_at": "2026-11-28",
+      "lang": "en",
+      "todo": "Hand-collected by a team member from the Košice Airport website on 2026-11-28; replace source_url with the deep link to this page when available."
+    },
+    {
+      "id": "ksc-general-ticket-sales",
+      "text": "The airport's ticket sales point: salespoint@airportkosice.sk, phone +421 55 6832 398.",
+      "source_url": "https://www.airportkosice.sk/en",
+      "source_name": "Košice Airport – Contacts",
+      "retrieved_at": "2026-11-28",
+      "lang": "en",
+      "todo": "Hand-collected by a team member from the Košice Airport website on 2026-11-28; replace source_url with the deep link to this page when available."
+    },
+    {
+      "id": "ksc-general-parking-complaints",
+      "text": "Questions about parking go to parking@airportkosice.sk; complaints go to staznosti@airportkosice.sk.",
+      "source_url": "https://www.airportkosice.sk/en",
+      "source_name": "Košice Airport – Contacts",
+      "retrieved_at": "2026-11-28",
+      "lang": "en",
+      "todo": "Hand-collected by a team member from the Košice Airport website on 2026-11-28; replace source_url with the deep link to this page when available."
+    },
+    {
+      "id": "ksc-general-address",
+      "text": "The airport's postal address is Letisko Košice - Airport Košice, a.s., Letisko Košice, 041 75 Košice.",
+      "source_url": "https://www.airportkosice.sk/en",
+      "source_name": "Košice Airport – Contacts",
+      "retrieved_at": "2026-11-28",
+      "lang": "en",
+      "todo": "Hand-collected by a team member from the Košice Airport website on 2026-11-28; replace source_url with the deep link to this page when available."
+    }
+  ],
+  "note": "Hand-collected by a team member from the Košice Airport website on 2026-11-28; replace source_url with the deep link to this page when available."
+}

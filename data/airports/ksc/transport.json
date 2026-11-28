@@ -1,1 +1,52 @@
-{"airport":"KSC","topic":"transport","facts":[]}
+{
+  "airport": "KSC",
+  "topic": "transport",
+  "facts": [
+    {
+      "id": "ksc-transport-road",
+      "text": "Košice Airport is in the Košice-Barca area; by car you reach it on the E571 and E58 roads and leave at the exit signed for the airport.",
+      "source_url": "https://www.airportkosice.sk/en",
+      "source_name": "Košice Airport – Transportation",
+      "retrieved_at": "2026-11-28",
+      "lang": "en",
+      "todo": "Hand-collected by a team member from the Košice Airport website on 2026-11-28; replace source_url with the deep link to this page when available."
+    },
+    {
+      "id": "ksc-transport-parking",
+      "text": "Short-term parking is in car parks P1 and P2; long-term parking is in P3.",
+      "source_url": "https://www.airportkosice.sk/en",
+      "source_name": "Košice Airport – Transportation",
+      "retrieved_at": "2026-11-28",
+      "lang": "en",
+      "todo": "Hand-collected by a team member from the Košice Airport website on 2026-11-28; replace source_url with the deep link to this page when available."
+    },
+    {
+      "id": "ksc-transport-bus-23",
+      "text": "City bus 23 connects the airport with the city centre, the main railway station and the bus station; the ride takes about 20 minutes, and the stop at the airport is called \"Letisko\".",
+      "source_url": "https://www.airportkosice.sk/en",
+      "source_name": "Košice Airport – Transportation",
+      "retrieved_at": "2026-11-28",
+      "lang": "en",
+      "todo": "Hand-collected by a team member from the Košice Airport website on 2026-11-28; replace source_url with the deep link to this page when available."
+    },
+    {
+      "id": "ksc-transport-bolt",
+      "text": "Bolt is an official partner of the airport: you order a car in the Bolt app, and Bolt cars wait in car park P1 in front of the terminal.",
+      "source_url": "https://www.airportkosice.sk/en",
+      "source_name": "Košice Airport – Transportation",
+      "retrieved_at": "2026-11-28",
+      "lang": "en",
+      "todo": "Hand-collected by a team member from the Košice Airport website on 2026-11-28; replace source_url with the deep link to this page when available."
+    },
+    {
+      "id": "ksc-transport-benze",
+      "text": "BENZE Transfer is an official transfer partner: a car from the airport to the city centre costs 25 EUR and a larger van (6+1 or 8+1 seats) costs 50 EUR; contact transfer@benze.sk or +421 940 645 645.",
+      "source_url": "https://www.airportkosice.sk/en",
+      "source_name": "Košice Airport – Transportation",
+      "retrieved_at": "2026-11-28",
+      "lang": "en",
+      "todo": "Hand-collected by a team member from the Košice Airport website on 2026-11-28; replace source_url with the deep link to this page when available."
+    }
+  ],
+  "note": "Hand-collected by a team member from the Košice Airport website on 2026-11-28; replace source_url with the deep link to this page when available."
+}

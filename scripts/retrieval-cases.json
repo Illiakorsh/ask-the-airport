@@ -30,15 +30,25 @@
       "How do I get to the airport by bus?",
       "Can I buy a bus ticket from the driver?",
       "How much is a bus ticket?",
-      "Which apps sell city transport tickets?"
+      "Which apps sell city transport tickets?",
+      "What is the phone number for wheelchair assistance?",
+      "How do I book wheelchair assistance?",
+      "Where can I park?",
+      "Can I get a Bolt at the airport?",
+      "How much is a transfer to the city centre?",
+      "How do I contact lost and found?",
+      "What happens if I refuse the security check?",
+      "How long is the bus ride to the city?",
+      "Can I take crutches on the plane?"
     ],
     "refuse": [
       "Is there a pharmacy?",
       "Is there free Wi-Fi?",
       "Where can I leave my luggage?",
       "Is there a casino?",
-      "What is the phone number for wheelchair assistance?",
-      "How much does parking cost?"
+      "How much does parking cost?",
+      "Where can I smoke?",
+      "Is there a lounge?"
     ]
   }
 }

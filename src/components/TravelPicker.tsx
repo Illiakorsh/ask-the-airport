@@ -231,7 +231,12 @@ export function TravelPicker({
                   total: transitEstimate(transit.fact.link, toStop),
                 })}
               </p>
-              <SourceChip label={transit.fact.source_name} date={transit.fact.retrieved_at} url={transit.fact.source_url} />
+              <div className="flex flex-wrap gap-1.5">
+                <SourceChip label={transit.fact.source_name} date={transit.fact.retrieved_at} url={transit.fact.source_url} />
+                {transit.fact.link.ride_source ? (
+                  <SourceChip label={transit.fact.link.ride_source.name} date={transit.fact.link.ride_source.retrieved_at} url={transit.fact.link.ride_source.url} />
+                ) : null}
+              </div>
             </>
           ) : transit.kind === "info" ? (
             <>

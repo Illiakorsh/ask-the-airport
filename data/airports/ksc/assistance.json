@@ -1,1 +1,61 @@
-{"airport":"KSC","topic":"assistance","facts":[]}
+{
+  "airport": "KSC",
+  "topic": "assistance",
+  "facts": [
+    {
+      "id": "ksc-assistance-right",
+      "text": "Passengers with reduced mobility, passengers who cannot move on their own, and passengers with a visual or hearing impairment have the right to free assistance at Košice Airport under EU Regulation 1107/2006.",
+      "source_url": "https://www.airportkosice.sk/en",
+      "source_name": "Košice Airport – Assistance services",
+      "retrieved_at": "2026-11-28",
+      "lang": "en",
+      "todo": "Hand-collected by a team member from the Košice Airport website on 2026-11-28; replace source_url with the deep link to this page when available."
+    },
+    {
+      "id": "ksc-assistance-how-to-request",
+      "text": "To get assistance, tell your airline at least 48 hours before departure: when you book, through the airline's call centre, or through your travel agency.",
+      "source_url": "https://www.airportkosice.sk/en",
+      "source_name": "Košice Airport – Assistance services",
+      "retrieved_at": "2026-11-28",
+      "lang": "en",
+      "todo": "Hand-collected by a team member from the Košice Airport website on 2026-11-28; replace source_url with the deep link to this page when available."
+    },
+    {
+      "id": "ksc-assistance-at-airport",
+      "text": "When you arrive at Košice Airport, go to the check-in staff: they help you with all formalities until boarding and, if you ask, give you a free wheelchair after check-in and take you to the aircraft.",
+      "source_url": "https://www.airportkosice.sk/en",
+      "source_name": "Košice Airport – Assistance services",
+      "retrieved_at": "2026-11-28",
+      "lang": "en",
+      "todo": "Hand-collected by a team member from the Košice Airport website on 2026-11-28; replace source_url with the deep link to this page when available."
+    },
+    {
+      "id": "ksc-assistance-contact-point",
+      "text": "Košice Airport does not list a separate assistance phone number; the contact point for assistance is the check-in staff.",
+      "source_url": "https://www.airportkosice.sk/en",
+      "source_name": "Košice Airport – Assistance services",
+      "retrieved_at": "2026-11-28",
+      "lang": "en",
+      "todo": "Hand-collected by a team member from the Košice Airport website on 2026-11-28; replace source_url with the deep link to this page when available."
+    },
+    {
+      "id": "ksc-assistance-barrier-free",
+      "text": "The airport is barrier-free from the car park to the aircraft exit; there are three parking spaces for disabled people next to the building in car park P2, adapted toilets are marked, and staff lend wheelchairs on request.",
+      "source_url": "https://www.airportkosice.sk/en",
+      "source_name": "Košice Airport – Assistance services",
+      "retrieved_at": "2026-11-28",
+      "lang": "en",
+      "todo": "Hand-collected by a team member from the Košice Airport website on 2026-11-28; replace source_url with the deep link to this page when available."
+    },
+    {
+      "id": "ksc-assistance-medical-aids",
+      "text": "Medical aids such as crutches can be taken on board and do not have to be declared.",
+      "source_url": "https://www.airportkosice.sk/en",
+      "source_name": "Košice Airport – Assistance services",
+      "retrieved_at": "2026-11-28",
+      "lang": "en",
+      "todo": "Hand-collected by a team member from the Košice Airport website on 2026-11-28; replace source_url with the deep link to this page when available."
+    }
+  ],
+  "note": "Hand-collected by a team member from the Košice Airport website on 2026-11-28; replace source_url with the deep link to this page when available."
+}

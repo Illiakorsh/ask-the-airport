@@ -120,7 +120,11 @@ export const AIRPORT_PROFILES: Record<FullAirportCode, AirportProfile> = {
       gateClosesBefore: 20,
       assistanceExtra: 30,
     },
-    factHints: {},
+    // Hand-collected from the airport website (see data/airports/ksc/*.json "todo" for deep links).
+    factHints: {
+      security: ["ksc-security-mandatory"],
+      assistance: ["ksc-assistance-at-airport", "ksc-assistance-contact-point", "ksc-assistance-how-to-request"],
+    },
   },
 };
 

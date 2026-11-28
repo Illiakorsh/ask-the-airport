@@ -1,1 +1,16 @@
-{"airport":"KSC","topic":"security","facts":[]}
+{
+  "airport": "KSC",
+  "topic": "security",
+  "facts": [
+    {
+      "id": "ksc-security-mandatory",
+      "text": "Every passenger has to go through the security check before boarding; a passenger who refuses it is not allowed on the flight and gets no refund (Slovak Aviation Act 143/1998, section 36).",
+      "source_url": "https://www.airportkosice.sk/en",
+      "source_name": "Košice Airport – Security control",
+      "retrieved_at": "2026-11-28",
+      "lang": "en",
+      "todo": "Hand-collected by a team member from the Košice Airport website on 2026-11-28; replace source_url with the deep link to this page when available."
+    }
+  ],
+  "note": "Hand-collected by a team member from the Košice Airport website on 2026-11-28; replace source_url with the deep link to this page when available."
+}

@@ -76,7 +76,8 @@ export function Trip({
 
   const byStep: Partial<Record<string, Fact[]>> = {};
   for (const [k, ids] of Object.entries(airport.factHints)) {
-    byStep[k] = facts.filter((f) => ids?.includes(f.id));
+    // In the order the profile lists them (most useful first).
+    byStep[k] = (ids ?? []).map((id) => facts.find((f) => f.id === id)).filter((f): f is Fact => !!f);
   }
   for (const f of facts) for (const h of f.hints ?? []) if (!byStep[h]?.some((x) => x.id === f.id)) byStep[h] = [...(byStep[h] ?? []), f];
   const pick = (k: "info" | "assistance") => byStep[k] ?? [];

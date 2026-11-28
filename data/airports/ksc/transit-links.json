@@ -1,7 +1,7 @@
 {
   "airport": "KSC",
   "topic": "transport",
-  "note": "City-to-airport links from DPMK timetables (valid from 1.11.2026; new timetables from 1.12.2026 may change times). DPMK does not publish a ride time, so the app cannot estimate public transport for Košice. Stop coordinates are from OpenStreetMap (Nominatim, retrieved 2026-11-28).",
+  "note": "City-to-airport links from DPMK timetables (valid from 1.11.2026; new timetables from 1.12.2026 may change times). DPMK does not publish a ride time; the ride time of bus 23 (about 20 minutes) is from the Košice Airport website (Transportation page, hand-collected 2026-11-28). Stop coordinates are from OpenStreetMap (Nominatim, retrieved 2026-11-28).",
   "city_centre": {
     "name": "Hlavná (city centre)",
     "lat": 48.71842,
@@ -21,7 +21,7 @@
         "mode": "bus",
         "name": "Bus 23",
         "from_name": "Staničné námestie",
-        "ride_min": null,
+        "ride_min": 20,
         "every_min": 30,
         "first": "03:58",
         "last": "21:28",
@@ -30,7 +30,12 @@
         "direction": "to_airport",
         "from_lat": 48.72202,
         "from_lon": 21.26921,
-        "every_note": "departures at :03 and :33 past the hour, 09:03–16:33 on working days"
+        "every_note": "departures at :03 and :33 past the hour, 09:03–16:33 on working days",
+        "ride_source": {
+          "name": "Košice Airport – Transportation",
+          "url": "https://www.airportkosice.sk/en",
+          "retrieved_at": "2026-11-28"
+        }
       }
     },
     {
@@ -45,7 +50,7 @@
         "mode": "bus",
         "name": "Bus 23",
         "from_name": "Nám. osloboditeľov",
-        "ride_min": null,
+        "ride_min": 20,
         "every_min": 30,
         "first": "04:01",
         "last": "21:31",
@@ -54,7 +59,12 @@
         "direction": "to_airport",
         "every_note": "departures at :06 and :36 past the hour, 09:06–16:36 on working days",
         "from_lat": 48.71663,
-        "from_lon": 21.26152
+        "from_lon": 21.26152,
+        "ride_source": {
+          "name": "Košice Airport – Transportation",
+          "url": "https://www.airportkosice.sk/en",
+          "retrieved_at": "2026-11-28"
+        }
       }
     },
     {
