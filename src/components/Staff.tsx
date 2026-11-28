@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { AirportProfile } from "@/lib/airports";
 import { useI18n, tIn } from "@/i18n";
 import { Icon } from "./Icon";
@@ -25,6 +25,27 @@ function getRecognition(): RecognitionCtor | null {
 
 const PHRASES = ["help", "cancelled", "wheelchair", "gate", "bag"] as const;
 
+/** Letters staff may need that are awkward on a foreign keyboard. */
+const SPECIAL_CHARS: Record<string, string[]> = {
+  sk: ["á", "ä", "č", "ď", "é", "í", "ĺ", "ľ", "ň", "ó", "ô", "ŕ", "š", "ť", "ú", "ý", "ž"],
+  de: ["ä", "ö", "ü", "ß"],
+};
+
+/**
+ * Best installed voice for a language: exact locale match first, then a name that suggests
+ * a high-quality voice, and local-service voices ahead of network ones as the last tie-breaker.
+ */
+function pickVoice(voices: SpeechSynthesisVoice[], speechTag: string): SpeechSynthesisVoice | null {
+  const lang = speechTag.toLowerCase();
+  const base = lang.split("-")[0];
+  const norm = (v: SpeechSynthesisVoice) => v.lang.toLowerCase().replace("_", "-");
+  const candidates = voices.filter((v) => norm(v) === lang || norm(v).split("-")[0] === base);
+  if (!candidates.length) return null;
+  const score = (v: SpeechSynthesisVoice) =>
+    (norm(v) === lang ? 100 : 0) + (/google|natural|enhanced|premium/i.test(v.name) ? 20 : 0) + (v.localService ? 1 : 0);
+  return [...candidates].sort((a, b) => score(b) - score(a))[0];
+}
+
 export function Staff({ airport, initialText }: { airport: AirportProfile; initialText: string }) {
   const { t, locale } = useI18n();
   const target = airport.localLanguage;
@@ -32,7 +53,8 @@ export function Staff({ airport, initialText }: { airport: AirportProfile; initi
   const [sentence, setSentence] = useState<{ text: string; meaning: string } | null>(null);
   const [busy, setBusy] = useState<"to" | "from" | null>(null);
   const [error, setError] = useState(false);
-  const [canSpeak, setCanSpeak] = useState(false);
+  const [voice, setVoice] = useState<SpeechSynthesisVoice | null>(null);
+  const replyRef = useRef<HTMLTextAreaElement>(null);
   const [canListen, setCanListen] = useState(false);
   const [listening, setListening] = useState(false);
   const [reply, setReply] = useState("");
@@ -41,11 +63,18 @@ export function Staff({ airport, initialText }: { airport: AirportProfile; initi
 
   // Detect support once on the client; hide controls instead of failing.
   useEffect(() => {
-    /* eslint-disable react-hooks/set-state-in-effect -- feature detection after mount */
-    setCanSpeak(typeof window !== "undefined" && "speechSynthesis" in window);
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- feature detection after mount
     setCanListen(getRecognition() !== null);
-    /* eslint-enable react-hooks/set-state-in-effect */
   }, []);
+
+  // Voices load asynchronously: choose once they are available and again when the list changes.
+  useEffect(() => {
+    if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
+    const choose = () => setVoice(pickVoice(speechSynthesis.getVoices(), target.speechTag));
+    choose();
+    speechSynthesis.addEventListener("voiceschanged", choose);
+    return () => speechSynthesis.removeEventListener("voiceschanged", choose);
+  }, [target.speechTag]);
 
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect -- follow a new question passed from Ask
@@ -77,11 +106,10 @@ export function Staff({ airport, initialText }: { airport: AirportProfile; initi
   }
 
   function speak(s: string) {
-    if (!canSpeak) return;
+    if (!voice) return;
     const u = new SpeechSynthesisUtterance(s);
-    u.lang = target.speechTag;
-    const voice = speechSynthesis.getVoices().find((v) => v.lang.toLowerCase().startsWith(target.code));
-    if (voice) u.voice = voice;
+    u.voice = voice;
+    u.lang = voice.lang;
     u.rate = 0.9;
     speechSynthesis.cancel();
     speechSynthesis.speak(u);
@@ -113,6 +141,26 @@ export function Staff({ airport, initialText }: { airport: AirportProfile; initi
     } catch {
       setListening(false);
     }
+  }
+
+  // Cursor position to restore after React re-renders the controlled textarea.
+  const pendingCursor = useRef<number | null>(null);
+  useLayoutEffect(() => {
+    const el = replyRef.current;
+    if (el && pendingCursor.current !== null) {
+      el.focus();
+      el.setSelectionRange(pendingCursor.current, pendingCursor.current);
+      pendingCursor.current = null;
+    }
+  }, [reply]);
+
+  function insertChar(ch: string) {
+    const el = replyRef.current;
+    const start = el?.selectionStart ?? reply.length;
+    const end = el?.selectionEnd ?? reply.length;
+    pendingCursor.current = start + ch.length;
+    setReply(reply.slice(0, start) + ch + reply.slice(end));
+    setReplyMeaning(null);
   }
 
   async function translateReply() {
@@ -170,7 +218,7 @@ export function Staff({ airport, initialText }: { airport: AirportProfile; initi
             {sentence.text}
           </p>
           <p className="mt-3 border-t border-white/15 pt-2 text-[15px] text-white/70">{sentence.meaning}</p>
-          {canSpeak ? (
+          {voice ? (
             <button
               type="button"
               onClick={() => speak(sentence.text)}
@@ -203,15 +251,36 @@ export function Staff({ airport, initialText }: { airport: AirportProfile; initi
         <label htmlFor="staff-reply" className="block text-[15px] font-bold">
           {canListen ? t("staff.typeReply") : t("staff.theySaid")}
         </label>
+        {SPECIAL_CHARS[target.code] ? (
+          <div className="-mx-1 flex gap-1 overflow-x-auto px-1 pb-1" role="toolbar" aria-label={t("staff.specialChars")}>
+            {SPECIAL_CHARS[target.code].map((ch) => (
+              <button
+                key={ch}
+                type="button"
+                // Keep the textarea's cursor and keyboard: don't steal focus on press.
+                onMouseDown={(e) => e.preventDefault()}
+                onClick={() => insertChar(ch)}
+                lang={target.code}
+                className="min-h-11 min-w-11 shrink-0 rounded-lg border-2 border-line bg-surface text-[20px] font-bold"
+              >
+                {ch}
+              </button>
+            ))}
+          </div>
+        ) : null}
         <textarea
+          ref={replyRef}
           id="staff-reply"
           lang={target.code}
+          spellCheck
+          autoCapitalize="sentences"
+          autoCorrect="on"
           value={reply}
           onChange={(e) => {
             setReply(e.target.value);
             setReplyMeaning(null);
           }}
-          placeholder={t("staff.replyPlaceholder", { lang: t(`lang.${target.code}`) })}
+          placeholder={tIn(target.code, "staffSide.typeHere")}
           rows={3}
           className="block w-full rounded-xl border-2 border-line bg-surface p-3 text-[18px] outline-none focus:border-link"
         />

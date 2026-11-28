@@ -10,6 +10,10 @@ Uses the `scenario` provider, so nothing depends on a real flight or on venue Wi
 4. Language: **English**. Airport: **Košice**. Accessibility toggle: off.
 5. Mirror the phone to the projector. On desktop, the app is a centred phone-width column.
 
+### Device for the staff conversation
+
+Run the Talk to staff part in **Chrome on Android or desktop Chrome**. Firefox has no speech recognition (the microphone button is hidden there, staff can only type), and the system voices on Linux are low quality. The app picks the best installed voice for Slovak or German; if the device has none, the Play button is hidden and the large on-screen sentence is the way to communicate.
+
 ## Script
 
 | Time | Say | Do |
