@@ -49,3 +49,4 @@ next-env.d.ts
 /eval/results/questions.json
 /eval-pilot/
 /eval/run.log
+/eval/run-reduced.log
