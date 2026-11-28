@@ -46,6 +46,11 @@ export function useI18n() {
   return useContext(Ctx);
 }
 
+/** A string in a specific locale (e.g. a ready-made phrase in the airport's language). */
+export function tIn(locale: Locale, key: string): string {
+  return lookup(DICTS[locale], key) ?? lookup(DICTS.en, key) ?? key;
+}
+
 /** True if a key exists (in any locale), for optional variant strings. */
 export function hasKey(key: string) {
   return lookup(DICTS.en, key) !== undefined;

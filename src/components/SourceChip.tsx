@@ -27,8 +27,8 @@ export function SourceChip({
   const body = (
     <>
       <Icon name={KIND_ICON[kind] ?? "info"} size={14} />
-      <span className="truncate max-w-[14rem]">{label}</span>
-      {date ? <span className="tabular opacity-75">· {date}</span> : null}
+      <span className="truncate max-w-[12rem]">{label}</span>
+      {date ? <span className="tabular whitespace-nowrap opacity-75">· {date}</span> : null}
       {url ? <Icon name="link" size={12} className="shrink-0 opacity-70" /> : null}
     </>
   );

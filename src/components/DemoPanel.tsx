@@ -20,7 +20,7 @@ export function DemoPanel({
   const [open, setOpen] = useState(false);
   const steps = scenario.steps;
   return (
-    <div className="fixed bottom-4 right-3 z-50">
+    <div className="fixed bottom-20 right-3 z-50">
       {open ? (
         <div className="w-72 rounded-2xl border-2 border-sign bg-[#0e1116] p-3 text-white shadow-2xl">
           <div className="mb-2 flex items-center justify-between">

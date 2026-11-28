@@ -197,7 +197,13 @@
     "original": "Original",
     "error": "Something went wrong. Please try again or ask staff.",
     "offline": "The answer service is not available right now. These are the matching facts from the airport's website:",
-    "suggestions": "Try asking"
+    "suggestions": "Try asking",
+    "s1": "Is there a pharmacy?",
+    "s2": "Can I take liquids through security?",
+    "s3": "Where can I leave my luggage?",
+    "s4": "How do I get to the city centre?",
+    "you": "You",
+    "airportSays": "Airport information"
   },
   "staff": {
     "title": "Talk to staff",

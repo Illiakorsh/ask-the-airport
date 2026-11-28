@@ -10,7 +10,9 @@ import { Trip } from "./Trip";
 import { DemoPanel } from "./DemoPanel";
 import { StatusPill } from "./StatusPill";
 import { SourceChip, UpdatedStamp } from "./SourceChip";
-import { Icon } from "./Icon";
+import { Icon, type IconName } from "./Icon";
+import { Ask } from "./Ask";
+import { Staff } from "./Staff";
 
 export type Tab = "trip" | "ask" | "staff";
 
@@ -36,6 +38,7 @@ function Shell({ locale, setLocale, ready }: { locale: Locale; setLocale: (l: Lo
   const [step, setStep] = useStored<number>("ata.step", 0);
   const [clockOffset, setClockOffset] = useStored<number>("ata.clock", 0);
   const [tab, setTab] = useState<Tab>("trip");
+  const [staffText, setStaffText] = useState("");
   const [dark, setDark] = useState(false);
 
   // Hidden demo control: ?demo=1 turns it on, ?demo=0 turns it off.
@@ -194,8 +197,49 @@ function Shell({ locale, setLocale, ready }: { locale: Locale; setLocale: (l: Lo
           ) : (
             <Home airport={airport} setAirport={setAirport} onTicket={(tk) => { setStep(0); setTicket(tk); }} demo={demo} />
           )
-        ) : null}
+        ) : tab === "ask" ? (
+          <Ask
+            airport={profile}
+            onAskStaff={(q) => {
+              setStaffText(q);
+              setTab("staff");
+              window.scrollTo({ top: 0 });
+            }}
+          />
+        ) : (
+          <Staff airport={profile} initialText={staffText} />
+        )}
       </main>
+
+      <nav
+        aria-label="Main"
+        className="fixed inset-x-0 bottom-0 z-40 mx-auto w-full max-w-[440px] border-t border-line bg-card/95 pb-[env(safe-area-inset-bottom)] backdrop-blur md:bottom-6 md:rounded-b-[28px]"
+      >
+        <ul className="grid grid-cols-3">
+          {([
+            ["trip", "plane"],
+            ["ask", "chat"],
+            ["staff", "people"],
+          ] as [Tab, IconName][]).map(([id, icon]) => (
+            <li key={id}>
+              <button
+                type="button"
+                onClick={() => {
+                  setTab(id);
+                  window.scrollTo({ top: 0 });
+                }}
+                aria-current={tab === id ? "page" : undefined}
+                className={`flex min-h-16 w-full flex-col items-center justify-center gap-0.5 text-[13px] font-extrabold ${tab === id ? "text-ink" : "text-muted"}`}
+              >
+                <span className={`flex h-8 w-14 items-center justify-center rounded-full ${tab === id ? "bg-sign text-sign-ink" : ""}`}>
+                  <Icon name={icon} size={22} />
+                </span>
+                {t(`nav.${id}`)}
+              </button>
+            </li>
+          ))}
+        </ul>
+      </nav>
 
       {demo ? (
         <DemoPanel
