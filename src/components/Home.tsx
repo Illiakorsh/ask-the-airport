@@ -1,5 +1,5 @@
 "use client";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { AirportCode, Ticket } from "@/lib/types";
 import { isAirportCode } from "@/lib/airports";
 import { useI18n } from "@/i18n";
@@ -23,12 +23,17 @@ export function Home({
   airport,
   setAirport,
   onTicket,
-  demo,
+  draftOpen,
+  onOpenDraft,
+  onCloseDraft,
 }: {
   airport: AirportCode;
   setAirport: (a: AirportCode) => void;
   onTicket: (t: Ticket) => void;
-  demo: boolean;
+  /** Controlled by the app so the browser Back button can close the form. */
+  draftOpen: boolean;
+  onOpenDraft: () => void;
+  onCloseDraft: () => void;
 }) {
   const { t } = useI18n();
   const fileRef = useRef<HTMLInputElement>(null);
@@ -36,6 +41,28 @@ export function Home({
   const [error, setError] = useState<string | null>(null);
   const [draft, setDraft] = useState<Draft | null>(null);
   const [foundBy, setFoundBy] = useState<"llm" | "pattern" | "typed" | "sample" | null>(null);
+  const abortRef = useRef<AbortController | null>(null);
+
+  // Closing via Back (in-app or browser) discards the form.
+  useEffect(() => {
+    if (!draftOpen && draft) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- follow the app's navigation state
+      setDraft(null);
+      setError(null);
+    }
+  }, [draftOpen, draft]);
+
+  function showDraft(d: Draft) {
+    setDraft(d);
+    onOpenDraft();
+  }
+
+  function cancelReading() {
+    abortRef.current?.abort();
+    abortRef.current = null;
+    setBusy(false);
+    setError(null);
+  }
 
   async function readTicket(file: Blob, name: string, sample = false) {
     setBusy(true);
@@ -43,7 +70,9 @@ export function Home({
     try {
       const fd = new FormData();
       fd.append("file", file, name);
-      const res = await fetch("/api/ticket", { method: "POST", body: fd });
+      const ctrl = new AbortController();
+      abortRef.current = ctrl;
+      const res = await fetch("/api/ticket", { method: "POST", body: fd, signal: ctrl.signal });
       const data = await res.json();
       if (!res.ok || !data.ticket) throw new Error("read");
       const tk = data.ticket as Partial<Ticket>;
@@ -64,13 +93,15 @@ export function Home({
       if (sample && d.flightNumber && d.scheduledDeparture) {
         submit(d, "sample");
       } else {
-        setDraft(d);
+        showDraft(d);
       }
-    } catch {
+    } catch (e) {
+      if (e instanceof DOMException && e.name === "AbortError") return; // passenger cancelled
       setError(t("home.readFailed"));
-      setDraft(emptyDraft());
+      showDraft(emptyDraft());
       setFoundBy("typed");
     } finally {
+      abortRef.current = null;
       setBusy(false);
       if (fileRef.current) fileRef.current.value = "";
     }
@@ -164,6 +195,11 @@ export function Home({
               <span className="block text-[15px] font-semibold opacity-80">{t("home.uploadHint")}</span>
             </span>
           </label>
+          {busy ? (
+            <button type="button" onClick={cancelReading} className="min-h-11 w-full rounded-xl border-2 border-line text-[16px] font-bold">
+              {t("home.cancelReading")}
+            </button>
+          ) : null}
           <p className="flex items-start gap-2 text-[14px] font-semibold text-muted">
             <Icon name="lock" size={18} className="mt-0.5 shrink-0" />
             {t("home.privacy")}
@@ -172,7 +208,7 @@ export function Home({
           <button
             type="button"
             onClick={() => {
-              setDraft(emptyDraft());
+              showDraft(emptyDraft());
               setFoundBy("typed");
             }}
             className="flex min-h-14 w-full items-center justify-center gap-2 rounded-xl border-2 border-ink px-4 text-[18px] font-bold"
@@ -272,7 +308,7 @@ export function Home({
             {t("home.continue")}
             <Icon name="chevron" size={22} />
           </button>
-          <button type="button" onClick={() => { setDraft(null); setError(null); }} className="w-full min-h-12 text-[16px] font-bold text-muted">
+          <button type="button" onClick={onCloseDraft} className="w-full min-h-12 text-[16px] font-bold text-muted">
             {t("common.back")}
           </button>
         </form>

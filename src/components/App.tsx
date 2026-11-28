@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import type { AirportCode, Locale, Ticket } from "@/lib/types";
 import { AIRPORT_PROFILES, isAirportCode } from "@/lib/airports";
 import { useFlightStatus, useNow, useStored } from "@/lib/hooks";
@@ -14,6 +14,7 @@ import { SourceChip, UpdatedStamp } from "./SourceChip";
 import { Icon, type IconName } from "./Icon";
 import { Ask } from "./Ask";
 import { Staff } from "./Staff";
+import { ConfirmDialog } from "./ConfirmDialog";
 
 export type Tab = "trip" | "ask" | "staff";
 
@@ -42,6 +43,70 @@ function Shell({ locale, setLocale, ready }: { locale: Locale; setLocale: (l: Lo
   const [tab, setTab] = useState<Tab>("trip");
   const [staffText, setStaffText] = useState("");
   const [dark, setDark] = useState(false);
+  const [draftOpen, setDraftOpen] = useState(false);
+  const [confirmReset, setConfirmReset] = useState(false);
+
+  /*
+   * Browser history mirrors the app's own navigation, so the browser Back button behaves like the
+   * in-app back actions: draft form -> start screen, tabs -> previous tab, trip -> start (with confirmation).
+   */
+  type Nav = { ata: 1; ticket: boolean; tab: Tab; draft: boolean };
+  const nav = useRef<Nav>({ ata: 1, ticket: false, tab: "trip", draft: false });
+  const ticketRef = useRef(ticket);
+  ticketRef.current = ticket;
+  const navTo = useCallback((patch: Partial<Nav>, mode: "push" | "replace" = "push") => {
+    const next = { ...nav.current, ...patch };
+    nav.current = next;
+    if (mode === "push") history.pushState(next, "");
+    else history.replaceState(next, "");
+  }, []);
+
+  // Seed history once storage has loaded: a restored trip gets a start-screen entry behind it.
+  const seeded = useRef(false);
+  useEffect(() => {
+    if (!ready || seeded.current) return;
+    seeded.current = true;
+    navTo({ ticket: false, tab: "trip", draft: false }, "replace");
+    if (ticket) navTo({ ticket: true });
+  }, [ready, ticket, navTo]);
+
+  useEffect(() => {
+    const onPop = (e: PopStateEvent) => {
+      const s = (e.state && e.state.ata ? e.state : { ata: 1, ticket: false, tab: "trip", draft: false }) as Nav;
+      if (ticketRef.current && !s.ticket) {
+        // Leaving the trip needs confirmation: restore the entry and ask.
+        history.pushState(nav.current, "");
+        setConfirmReset(true);
+        return;
+      }
+      const fixed = { ...s, ticket: !!ticketRef.current };
+      if (fixed.ticket !== s.ticket) history.replaceState(fixed, "");
+      nav.current = fixed;
+      setTab(fixed.tab);
+      setDraftOpen(fixed.draft && !ticketRef.current);
+    };
+    window.addEventListener("popstate", onPop);
+    return () => window.removeEventListener("popstate", onPop);
+  }, []);
+
+  const goTab = (id: Tab) => {
+    if (id === nav.current.tab) return;
+    setTab(id);
+    navTo({ tab: id });
+    window.scrollTo({ top: 0 });
+  };
+
+  /** Start over: clear ticket, flight scenario and route state; keep the airport choice and preferences. */
+  function resetTrip() {
+    setConfirmReset(false);
+    setTicket(null);
+    setStep(0);
+    setTravel(DEFAULT_TRAVEL);
+    setTab("trip");
+    setDraftOpen(false);
+    navTo({ ticket: false, tab: "trip", draft: false });
+    window.scrollTo({ top: 0 });
+  }
 
   // Hidden demo control: ?demo=1 turns it on, ?demo=0 turns it off.
   useEffect(() => {
@@ -108,12 +173,25 @@ function Shell({ locale, setLocale, ready }: { locale: Locale; setLocale: (l: Lo
         {ticket ? (
           <div className="border-t border-white/10 px-4 pb-3 pt-2">
             <div className="flex items-center justify-between gap-2">
-              <div className="min-w-0">
+              <button
+                type="button"
+                onClick={() => setConfirmReset(true)}
+                aria-label={t("trip.back")}
+                className="-ml-1 flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-white/10"
+              >
+                <Icon name="back" size={22} />
+              </button>
+              <div className="min-w-0 flex-1">
                 <div className="text-[12px] font-bold uppercase tracking-widest text-white/60">
                   {ticket.origin}
                   {ticket.destination ? ` → ${ticket.destination}` : ""}
                 </div>
-                <div className="text-[28px] font-extrabold leading-none tracking-tight tabular">{ticket.flightNumber}</div>
+                <div className="flex items-baseline gap-2">
+                  <span className="text-[28px] font-extrabold leading-none tracking-tight tabular">{ticket.flightNumber}</span>
+                  <button type="button" onClick={() => setConfirmReset(true)} className="min-h-8 text-[13px] font-bold text-sign underline underline-offset-2">
+                    {t("trip.change")}
+                  </button>
+                </div>
               </div>
               <StatusPill status={st?.status ?? "unknown"} extra={st?.status === "delayed" ? ` ${t("status.delayedBy", { min: st.delayMinutes })}` : undefined} />
             </div>
@@ -190,22 +268,35 @@ function Shell({ locale, setLocale, ready }: { locale: Locale; setLocale: (l: Lo
                 setNeedsAssistance={setPrm}
                 travel={travel}
                 setTravel={setTravel}
-                onForget={() => {
-                  setTicket(null);
-                  setStep(0);
-                }}
+                onForget={() => setConfirmReset(true)}
               />
             </>
           ) : (
-            <Home airport={airport} setAirport={setAirport} onTicket={(tk) => { setStep(0); setTicket(tk); }} demo={demo} />
+            <Home
+              airport={airport}
+              setAirport={setAirport}
+              draftOpen={draftOpen}
+              onOpenDraft={() => {
+                if (!nav.current.draft) navTo({ draft: true });
+                setDraftOpen(true);
+              }}
+              onCloseDraft={() => history.back()}
+              onTicket={(tk) => {
+                setStep(0);
+                setTravel(DEFAULT_TRAVEL);
+                setTicket(tk);
+                setDraftOpen(false);
+                // The filled-in form is replaced by the trip, so Back from the trip goes to the start screen.
+                navTo({ ticket: true, draft: false, tab: "trip" }, nav.current.draft ? "replace" : "push");
+              }}
+            />
           )
         ) : tab === "ask" ? (
           <Ask
             airport={profile}
             onAskStaff={(q) => {
               setStaffText(q);
-              setTab("staff");
-              window.scrollTo({ top: 0 });
+              goTab("staff");
             }}
           />
         ) : (
@@ -226,10 +317,7 @@ function Shell({ locale, setLocale, ready }: { locale: Locale; setLocale: (l: Lo
             <li key={id}>
               <button
                 type="button"
-                onClick={() => {
-                  setTab(id);
-                  window.scrollTo({ top: 0 });
-                }}
+                onClick={() => goTab(id)}
                 aria-current={tab === id ? "page" : undefined}
                 className={`flex min-h-16 w-full flex-col items-center justify-center gap-0.5 text-[13px] font-extrabold ${tab === id ? "text-ink" : "text-muted"}`}
               >
@@ -242,6 +330,17 @@ function Shell({ locale, setLocale, ready }: { locale: Locale; setLocale: (l: Lo
           ))}
         </ul>
       </nav>
+
+      {confirmReset ? (
+        <ConfirmDialog
+          title={t("trip.confirmTitle")}
+          body={t("trip.confirmBody")}
+          confirmLabel={t("trip.confirmYes")}
+          cancelLabel={t("trip.confirmNo")}
+          onConfirm={resetTrip}
+          onCancel={() => setConfirmReset(false)}
+        />
+      ) : null}
 
       {demo ? (
         <DemoPanel

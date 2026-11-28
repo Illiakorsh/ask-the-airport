@@ -45,7 +45,8 @@
     "foundBy_llm": "Read from your ticket by AI. Please check it.",
     "foundBy_pattern": "Read from your ticket. Please check it.",
     "notSupported": "This app currently covers departures from Vienna (VIE) and Košice (KSC).",
-    "required": "Please fill in this field"
+    "required": "Please fill in this field",
+    "cancelReading": "Cancel"
   },
   "status": {
     "on_time": "On time",
@@ -330,5 +331,13 @@
   },
   "staffSide": {
     "typeHere": "Please type your reply here"
+  },
+  "trip": {
+    "back": "Back to start",
+    "change": "Change flight",
+    "confirmTitle": "Start over with another flight?",
+    "confirmBody": "This removes your flight and travel plan from this device. Your airport choice stays.",
+    "confirmYes": "Yes, start over",
+    "confirmNo": "Keep my flight"
   }
 }
