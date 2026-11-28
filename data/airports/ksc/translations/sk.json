@@ -1,0 +1,123 @@
+{
+ "lang": "sk",
+ "from": "en",
+ "method": "machine translation, verified by back-translation (gpt-oss-120b) and a meaning check (glm-5.3-flash); numbers, times, prices and codes must match exactly",
+ "generated_at": "2026-11-28",
+ "facts": {
+  "ksc-assistance-right": {
+   "text": "Cestujúci so zníženou pohyblivosťou, cestujúci, ktorí sa nemôžu pohybovať sami, a cestujúci so zrakovým alebo sluchovým postihnutím majú právo na bezplatnú pomoc na letisku Košice podľa nariadenia EÚ 1107/2006.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "ksc-assistance-how-to-request": {
+   "text": "Aby ste dostali pomoc, oznámte to svojej leteckej spoločnosti aspoň 48 hodín pred odletom: pri rezervácii, cez call centrum leteckej spoločnosti alebo cez svoju cestovnú kanceláriu.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "ksc-assistance-at-airport": {
+   "text": "Keď prídete na letisko Košice, obráťte sa na personál na check-in: pomôže vám so všetkými formalitami až do nástupu do lietadla a ak požiadate, dá vám po check-in bezplatný invalidný vozík a odvezie vás k lietadlu.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "ksc-assistance-contact-point": {
+   "text": "Letisko Košice neuvádza samostatné telefónne číslo pre pomoc; kontaktným miestom pre pomoc je personál na check-in.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "ksc-assistance-barrier-free": {
+   "text": "Letisko je bezbariérové od parkoviska po východ z lietadla; pri budove na parkovisku P2 sú tri parkovacie miesta pre osoby so zdravotným postihnutím, upravené toalety sú označené a personál na požiadanie požičiava invalidné vozíky.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "ksc-assistance-medical-aids": {
+   "text": "Zdravotnícke pomôcky, ako sú barle, môžete vziať na palubu a nemusíte ich hlásiť.",
+   "translator": "glm-5.3-flash",
+   "checked": "back-translation + number check"
+  },
+  "ksc-general-lost-found": {
+   "text": "Straty a nálezy na letisku Košice: lostandfound@airportkosice.sk, telefón +421 55 6832 360 alebo +421 918 111 750.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "ksc-general-ticket-sales": {
+   "text": "Predajné miesto leteniek letiska: salespoint@airportkosice.sk, telefón +421 55 6832 398.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "ksc-general-parking-complaints": {
+   "text": "Otázky o parkovaní posielajte na parking@airportkosice.sk; sťažnosti posielajte na staznosti@airportkosice.sk.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "ksc-general-address": {
+   "text": "Poštová adresa letiska je Letisko Košice - Airport Košice, a.s., Letisko Košice, 041 75 Košice.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "ksc-security-mandatory": {
+   "text": "Každý cestujúci musí pred nástupom na palubu prejsť bezpečnostnou kontrolou; cestujúci, ktorý ju odmietne, nesmie nastúpiť na let a nedostane žiadnu náhradu (zákon o letectve č. 143/1998, § 36).",
+   "translator": "glm-5.3-flash",
+   "checked": "back-translation + number check"
+  },
+  "ksc-transit-bus-23": {
+   "text": "Mestská autobusová linka 23 premáva zo Staničného námestia (námestie pri košickej hlavnej železničnej stanici) cez Nám. osloboditeľov v centre mesta na letiskovú zastávku Letisko; v pracovných dňoch prvý autobus odchádza zo Staničného námestia o 03:58 a posledný o 21:28, s odchodmi v :03 a :33 po celej hodine medzi 09:03 a 16:33.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "ksc-transit-bus-23-centre": {
+   "text": "Z centrálnej zastávky Nám. osloboditeľov odchádza autobusová linka 23 smerom na Letisko (letisko) v pracovných dňoch od 04:01 do 21:31, v :06 a :36 po celej hodine medzi 09:06 a 16:36.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "ksc-transit-bus-23-return": {
+   "text": "Autobusová linka 23 z letiskovej zastávky Letisko späť na Staničné námestie (železničná stanica) odchádza v pracovných dňoch od 05:07 do 22:07.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "ksc-transit-night-n3": {
+   "text": "Nočný autobus N3 zastavuje na Letisku (letisko) len v smere do mesta (Staničné námestie), odchádza z Letiska o 23:23 a 23:53 každý deň; v smere z mesta na Letisku nezastavuje.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "ksc-transit-fare-where-to-buy": {
+   "text": "Lístky si nemožno kúpiť od vodiča; automat na lístky je na letisku a automaty na lístky sú pred budovou železničnej stanice, 60-minútový SMS lístok (1.50 EUR) si možno kúpiť poslaním prázdnej správy na číslo 1166 zo slovenského mobilného čísla a počkaním na potvrdenie pred nastúpením.",
+   "translator": "glm-5.3-flash",
+   "checked": "back-translation + number check"
+  },
+  "ksc-transit-fare-apps": {
+   "text": "Virtuálne (mobilné) lístky DPMK sa dajú kúpiť v aplikáciách ANTIK SmartWay, HOPIN a UBIAN.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "ksc-transit-fare-discount-ends": {
+   "text": "Dočasná ponuka polovičnej ceny na základné 30-minútové, 60-minútové, 24-hodinové, 3-dňové a 30-dňové lístky v košickej mestskej doprave končí 30. novembra 2026, po tomto dátume opäť platia pôvodné ceny; ceny SMS lístkov sa nemenia.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "ksc-transport-road": {
+   "text": "Letisko Košice sa nachádza v oblasti Košice-Barca; autom sa k nemu dostanete po cestách E571 a E58 a zídete na výjazde označenom pre letisko.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "ksc-transport-parking": {
+   "text": "Krátkodobé parkovanie je v parkoviskách P1 a P2; dlhodobé parkovanie je v P3.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "ksc-transport-bus-23": {
+   "text": "Mestský autobus 23 spája letisko s centrom mesta, hlavnou železničnou stanicou a autobusovou stanicou; jazda trvá približne 20 minút a zastávka na letisku sa volá \"Letisko\".",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "ksc-transport-bolt": {
+   "text": "Bolt je oficiálny partner letiska: auto si objednáte v aplikácii Bolt a autá Bolt čakajú na parkovisku P1 pred terminálom.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "ksc-transport-benze": {
+   "text": "BENZE Transfer je oficiálny partner pre transfery: auto z letiska do centra mesta stojí 25 EUR a väčšia dodávka (6+1 alebo 8+1 miest) stojí 50 EUR; kontaktujte transfer@benze.sk alebo +421 940 645 645.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  }
+ }
+}

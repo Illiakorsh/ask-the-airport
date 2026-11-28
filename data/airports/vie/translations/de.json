@@ -1,0 +1,633 @@
+{
+ "lang": "de",
+ "from": "en",
+ "method": "machine translation, verified by back-translation (gpt-oss-120b) and a meaning check (glm-5.3-flash); numbers, times, prices and codes must match exactly",
+ "generated_at": "2026-11-28",
+ "facts": {
+  "vie-assistance-prm-services": {
+   "text": "Der Flughafen Wien bietet Passagieren mit eingeschränkter Mobilität (PRM) eine persönliche Begleitung, barrierefreie Halte- und Parkplätze, Parkrabatte und einen Vorfeldtransfer zwischen Terminal und Flugzeug.",
+   "translator": "glm-5.3-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-assistance-prm-free-24h": {
+   "text": "Alle PRM-Betreuungsdienste am Flughafen Wien sind kostenlos und rund um die Uhr verfügbar.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-assistance-how-to-book": {
+   "text": "Um PRM-Betreuung am Flughafen Wien zu buchen, informieren Sie Ihr Reiseunternehmen oder Ihre Fluglinie mindestens 48 Stunden vor Abflug und geben Sie bei der Buchung Ihre Mobilitätskategorie an (z. B. WCHR, WCHS, WCHC).",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-assistance-no-booking": {
+   "text": "Wenn Sie die Betreuung am Flughafen Wien nicht im Voraus angemeldet haben, gehen Sie zum Check-in-Schalter Ihrer Fluglinie; Sie erhalten trotzdem Hilfe, es kann aber länger dauern.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-assistance-airline-forwarding": {
+   "text": "Für die PRM-Betreuung am Flughafen Wien leitet die Fluglinie Ihre Anfrage mindestens 36 Stunden vor Abflug weiter; fehlende oder falsche Angaben können zu erheblichen Verzögerungen führen.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-assistance-mobility-desks": {
+   "text": "Der Flughafen Wien hat zwei Mobility Services Desks in Terminal 3: einen auf Ebene 0 (Ankünfte) und einen auf Ebene 1 (Abflüge).",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-assistance-call-point": {
+   "text": "Jeder Mobility Services Desk am Flughafen Wien hat einen abgesenkten Schalter mit einem Telefonhörer und einer Sprechanlagen-Ruftaste; heben Sie den Hörer ab oder drücken Sie die Taste, um Betreuung anzufordern, auch kurzfristig, 24/7.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-assistance-tactile-guidance": {
+   "text": "Ein taktiles Leitsystem führt von den Eingängen von Terminal 3 zu den Mobilitätsschaltern des Flughafens Wien, die eine Induktionshöranlage und Bildschirme in österreichischer und internationaler Gebärdensprache haben.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-assistance-tactile-routes": {
+   "text": "Der Flughafen Wien veröffentlicht Schritt-für-Schritt-Tastführungen vom Taxistand, von den Absetzpunkten sowie von den Bahnsteigen der ÖBB und des CAT zu den Mobilitätsschaltern; zu Bushaltestellen gibt es keine Routen.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-assistance-arrival-by-car": {
+   "text": "Wenn Sie am Flughafen Wien abgesetzt werden, nutzen Sie die markierten kostenlosen Stellplätze nahe dem Terminal und der Ankunftshalle und melden Sie sich dann beim Mobilitätsservice in der Ankunftshalle oder im Terminal 3 oder am Check-in-Schalter Ihrer Fluglinie.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-assistance-parking-intercom": {
+   "text": "Wenn Sie Hilfe beim Ein- oder Ausfahren in einen Parkplatz des Flughafens Wien benötigen, drücken Sie die Sprechanlage an den Ein- oder Ausfahrtsschranken, um das Personal zu erreichen.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-assistance-accessible-parking": {
+   "text": "Barrierefreie Parkplätze am Flughafen Wien: 18 Stellplätze im Parkhaus 3 (Deck 2), 18 im Parkhaus 4 (Deck 0), 31 auf Parkplatz C und 6 im Kurzzeitparkplatz K3, außerdem je 3 Absetzplätze am Terminal 1/1A/2 und am Terminal 3.",
+   "translator": "glm-5.3-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-assistance-parking-discount": {
+   "text": "Fahrer mit Behinderung erhalten am Flughafen Wien 50 % Rabatt auf den Standardtarif in P3, P4 und Parking C (nicht für Online-Buchungen) und 50 % Rabatt auf die ersten 2 Stunden in K3 und bei den Abflügen; zeigen Sie einen Behindertenparkausweis am P Service Point oder an den Information Desks vor.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-assistance-parking-questions": {
+   "text": "Bei Fragen zu barrierefreien Parkplätzen am Flughafen Wien rufen Sie +43-1-7007-0 an oder nutzen Sie das Kontaktformular.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-assistance-apron-transfer": {
+   "text": "Der Vorfeld-Transferdienst des Flughafens Wien bringt Passagiere mit eingeschränkter Mobilität in speziell ausgestatteten Kleinbussen zwischen Terminals oder zwischen Terminal und Flugzeug.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-assistance-short-waits": {
+   "text": "Der Flughafen Wien garantiert Passagieren mit eingeschränkter Mobilität kürzere Wartezeiten beim Check-in, bei der Sicherheitskontrolle und am Gate.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-assistance-wait-standards": {
+   "text": "Für vorab angemeldete PRM-Fluggäste, die vom Flughafen Wien abfliegen, warten 80% höchstens 10 Minuten und alle werden innerhalb von 30 Minuten abgeholt; bei nicht angemeldeten Fluggästen werden alle innerhalb von 45 Minuten abgeholt.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-assistance-provider": {
+   "text": "Die Flughafen Wien AG hat VIAS beauftragt, die PRM-Betreuung am Flughafen Wien gemäß der EU-Verordnung (EG) 1107/2006 bereitzustellen, die die Flughäfen für diese Betreuung verantwortlich macht.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-assistance-mobility-aids": {
+   "text": "Am Flughafen Wien werden Mobilitätshilfen wie elektrische Rollstühle am Boden abgefertigt, wenn sie 48 Stunden im Voraus angemeldet werden und wenn Platz- und Gefahrgutvorschriften es zulassen; beschädigte oder verlorene Hilfsmittel werden vorübergehend ersetzt.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-assistance-sign-language": {
+   "text": "Gehörlose Fluggäste werden am Flughafen Wien auf Anfrage begleitet, und das Personal am Mobilitätsschalter ist in Gebärdensprache geschult.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-assistance-aira-app": {
+   "text": "Blinde und sehbehinderte Fluggäste können die Aira-App am Flughafen Wien kostenlos nutzen, um über ihre Handykamera einen geschulten Bilddolmetscher zu erreichen (Englisch, Französisch und Spanisch; iOS und Android).",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-assistance-sunflower": {
+   "text": "Produkte der Hidden Disabilities Sunflower sind an den Serviceschaltern des Flughafens Wien in Terminal 1, Terminal 3 Ebene 0 und Terminal 3 Ebene 1 von 05:30 bis 22:15 erhältlich; die Sunflower gewährt keinen Fast Track, keinen Lounge-Zugang und keine PRM-Priorität.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-assistance-prm-family-security": {
+   "text": "Der Flughafen Wien hat einen separaten PRM- und Familieneingang zur Sicherheitskontrolle in Terminal 1 und einen breiten barrierefreien PRM- und Familieneingang bei der Bordkartenkontrolle in Terminal 3.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-assistance-accessible-kiosks": {
+   "text": "Jeder 10. Selbstbedienungs-Check-in-Kiosk am Flughafen Wien ist niedriger und kann von Rollstuhlnutzern von der Seite angefahren werden.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-assistance-accessible-transport": {
+   "text": "CAT (City Airport Train)-Züge haben ebenerdige Einstiege, breite Gänge und eigene PRM-Bereiche, und die Busse von Vienna Airport Lines und Postbus haben Rampen oder Rollstuhllifte und Rollstuhlplätze.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-baggage-storage-duration": {
+   "text": "Gepäck kann in der Gepäckaufbewahrung des Flughafens Wien bis zu 12 Monate lang aufbewahrt werden; Anfragen gehen an services@viennaairport.com.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-baggage-storage-counters-guide": {
+   "text": "Laut dem Leitfaden des Flughafens Wien ist die Gepäckaufbewahrung am Schalter in Terminal 1 und 3 verfügbar.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-baggage-large-luggage-storage": {
+   "text": "Großes Gepäck kann am Flughafen Wien im Baggage Service Center in Terminal 1 oder am Schalter für Sperrgepäck in Terminal 3 aufbewahrt werden.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-baggage-bulky-baggage": {
+   "text": "Sperrige Gegenstände wie Surfboards, Golfschläger, Fahrräder oder Musikinstrumente werden an den Schaltern für Großgepäck in Terminal 1 und Terminal 3 am Flughafen Wien aufgegeben, nachdem man beim Check-in ein Etikett erhalten und eine etwaige Fluggesellschaftsgebühr bezahlt hat.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-baggage-wrapping": {
+   "text": "Das Verpacken von Gepäck am Flughafen Wien ist an beiden Gepäckecken im Terminal 1 und am Airport Services-Schalter im Terminal 3 (Abflug) verfügbar: €15 pro Handgepäckstück, €20 pro aufgegebenes Gepäckstück, €30 für XL-Gegenstände.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-baggage-porter": {
+   "text": "Der Porterservice am Flughafen Wien kostet €69 online (3 Gepäckstücke inklusive) oder €89 am Airport Services-Schalter, plus €6 pro zusätzlichem Gepäckstück; E-Mail-Anfragen müssen mindestens 72 Stunden vor Abflug an services@viennaairport.com gesendet werden.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-baggage-trolleys": {
+   "text": "Selbstbedienungs-Gepäckwagen am Flughafen Wien erfordern eine Münzpfand (€1, €0.50, CZK 5, HUF 100, CHF 1 oder US 25 Cent), das bei Rückgabe erstattet wird.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-baggage-not-arrived": {
+   "text": "Wenn Ihr aufgegebenes Gepäck am Flughafen Wien nicht angekommen ist, wenden Sie sich an die Organisation, die das Gepäck für Ihre Fluggesellschaft abwickelt; auf der Seite „Gepäck nicht angekommen“ ist aufgeführt, welche für jede Fluggesellschaft gilt.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-baggage-austrian-arrival-services": {
+   "text": "Die Ankunftsservices von Austrian Airlines am Flughafen Wien bearbeiten fehlendes Gepäck für Austrian-Flüge: E-Mail arrival.services.vie@austrian.com, angegebene Zeiten 05:00 bis 00:00 (Mitternacht), plus austrian.com/gepaeck.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-baggage-lost-in-flight-airline": {
+   "text": "Wenn Ihr aufgegebenes Gepäck auf dem Flug nach Wien verloren geht, wenden Sie sich an Ihre Fluggesellschaft; das Fundbüro des Flughafens Wien bearbeitet Gegenstände, die in den Terminals, auf dem Gelände, in der CAT und in den Kabinen ankommender Flugzeuge verloren gehen.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-baggage-checked-not-allowed": {
+   "text": "Explosive, entzündliche, ätzende oder magnetische Stoffe sind im aufgegebenen Gepäck am Flughafen Wien nicht erlaubt.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-baggage-packing-tips": {
+   "text": "Der Flughafen Wien empfiehlt, Koffer mit Name und Adresse zu beschriften, Wertsachen, wichtige Dokumente und Medikamente im Handgepäck zu behalten, Koffer abzuschließen und alte Anhänger von früheren Reisen zu entfernen.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-baggage-allowance-airline": {
+   "text": "Ihre Gepäckfreigrenze am Flughafen Wien wird von Ihrer Fluggesellschaft und Ihrem Tickettarif festgelegt und ist in Ihrem Ticket oder Ihrer Buchungsbestätigung angegeben; jede Fluggesellschaft legt ein Höchstgewicht und eine Höchstgröße fest.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-general-terminals": {
+   "text": "Der Flughafen Wien (VIE) hat drei Terminals: Terminal 1, Terminal 1A und Terminal 3. Ihre Fluggesellschaft bestimmt, an welchem Terminal Sie einchecken.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-general-terminal-gates": {
+   "text": "Am Flughafen Wien führt Terminal 1 zu den Gates B, C und D, und Terminal 3 führt zu den Gates F und G.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-general-arrival-time-standard": {
+   "text": "Der Flughafen Wien bittet Passagiere, 2 Stunden vor Abflug für Inlandsflüge und für internationale Flüge mit bis zu 6 Stunden Flugzeit anzukommen.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-general-arrival-time-long-haul": {
+   "text": "Der Flughafen Wien bittet Passagiere, 3 Stunden vor Abflug für internationale Flüge mit 6 Stunden oder mehr und für Flüge nach Tel Aviv, New York und Toronto anzukommen.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-general-holiday-checkin-delays": {
+   "text": "Am Flughafen Wien kann das Einchecken während geschäftiger Reisezeiten um Feiertage und Schulferien länger als üblich dauern, daher sollten Reisende genügend Zeit für das Einchecken, die Gepäckabgabe und andere Formalitäten einplanen.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-general-online-checkin": {
+   "text": "Für Flüge ab dem Flughafen Wien können Sie online auf der Website Ihrer Fluglinie einchecken, je nach Fluglinie bis zu 48 Stunden vor dem Abflug.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-general-boarding-pass-qr": {
+   "text": "Nach dem Online-Check-in für einen Abflug ab dem Flughafen Wien erhalten Sie eine Bordkarte als scanbaren QR-Code per E-Mail oder SMS (oder können sie ausdrucken); Sie scannen sie an der Sicherheitskontrolle und brauchen sie erneut am Gate.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-general-self-checkin-kiosks": {
+   "text": "Selbst-Check-in-Automaten in Terminal 1 und Terminal 3 am Flughafen Wien drucken Bordkarten und Gepäckanhänger; Sie können sich mit einer Kredit- oder Vielfliegerkarte, Ihrem Nachnamen, Ihrem Buchungscode oder durch Scannen Ihres Reisepasses identifizieren.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-general-checkin-counter": {
+   "text": "Am Flughafen Wien wird der Check-in-Schalter für Ihren Flug und Ihre Fluglinie bis zu 3 Stunden vor dem Abflug auf den Bildschirmen in der Abflughalle angezeigt. Halten Sie Ihren Reisepass bereit, eventuell Ihr Ticket mit Flugnummer und bei Bedarf ein gültiges Visum.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-general-checkin-counter-hours": {
+   "text": "Die Öffnungszeiten der Check-in-Schalter am Flughafen Wien variieren je nach Fluglinie und Ziel; wenden Sie sich für Details an Ihre Fluglinie.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-general-bag-drop-options": {
+   "text": "Am Flughafen Wien können Sie Ihr Aufgabegepäck an den Selbst-Check-in-Automaten oder am besetzten Check-in-Schalter der Fluglinie abgeben.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-general-late-night-checkin": {
+   "text": "Einige Fluglinien bieten am Flughafen Wien einen Late Night Check-in an, bei dem Sie am Tag vor Ihrem Flug einchecken und Gepäck abgeben können und am Reisetag direkt zur Sicherheitskontrolle gehen; fragen Sie Ihre Fluglinie nach Zeiten und Bedingungen.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-general-free-wifi": {
+   "text": "Der Flughafen Wien bietet kostenlosen WLAN-/Wi-Fi-Internetzugang für alle.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-general-wifi-restaurants": {
+   "text": "Das WLAN des Flughafens Wien kann in allen Flughafenrestaurants rund um die Uhr und kostenlos genutzt werden.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-general-service-counters": {
+   "text": "Der Flughafen Wien hat zwei Airport-Service-Schalter auf der Abflugebene (Terminal 1 und Terminal 3) und einen in der Ankunftshalle, wo Mitarbeiter Passagiere beraten und unterstützen und Flughafenservices gebucht werden können.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-general-service-counter-levels": {
+   "text": "Die Service-Schalter des Flughafens Wien befinden sich in Terminal 1 (Abflug, Ebene 1) und Terminal 3 (Ankunft, Ebene 0, und Abflug, Ebene 1).",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-general-service-email": {
+   "text": "Service-Anfragen an den Flughafen Wien können per E-Mail an services@viennaairport.com gesendet werden.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-general-emergency-numbers": {
+   "text": "Notrufnummern des Flughafens Wien: Feuerwehr +43-1-7007-122, Polizei +43-1-7007-133, Rettung +43-1-7007-144.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-general-gate-display": {
+   "text": "Am Flughafen Wien wird Ihr Abfluggate mindestens 70 Minuten vor Abflug auf den Fluginformationsmonitoren und auf der Website angezeigt.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-general-transit-area-access": {
+   "text": "Am Flughafen Wien ist für den Zugang zum Bereich nach der Bordkartenkontrolle eine gültige Bordkarte erforderlich; er ist nicht für Gate-Besuche gestattet, außer für Eltern zum Zweck der Begleitung (bei der Fluglinie registriert), Ladenlieferanten und Mitarbeiter mit gültigem Ausweis.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-security-liquids-2000ml": {
+   "text": "Bei der Sicherheitskontrolle am Flughafen Wien dürfen Flüssigkeiten in Behältern mit bis zu 2000 ml und elektrische/elektronische Geräte in Ihrem Handgepäck bleiben.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-security-personal-items": {
+   "text": "Bei der Sicherheitskontrolle am Flughafen Wien kommen persönliche Gegenstände, die Sie bei sich tragen (z. B. Schlüssel, Geldbörse), in Ihr Handgepäck, und Kleidung, die Sie überziehen, wie Jacken und Schals, wird im Behälter unter das Handgepäck gelegt.",
+   "translator": "glm-5.3-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-security-thermos": {
+   "text": "Thermosflaschen müssen bei der Sicherheitskontrolle am Flughafen Wien leer vorgezeigt werden; sie können danach wieder befüllt werden.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-security-fragile-items": {
+   "text": "Informieren Sie das Sicherheitspersonal am Flughafen Wien über zerbrechliche Gegenstände wie Musikinstrumente oder Analogfilme, damit sie entsprechend geprüft werden können.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-security-metal-detector": {
+   "text": "Alle Passagiere passieren bei der Sicherheitskontrolle am Flughafen Wien ein Metalldetektor-Gate und werden bei Bedarf weiter überprüft; Personen mit Herzschrittmachern sollten mit dem Personal am Kontrollpunkt sprechen.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-security-xray-explosives": {
+   "text": "Bei der Sicherheitskontrolle am Flughafen Wien werden Handgepäck, Flüssigkeiten, elektronische Geräte und Gegenstände wie Kinderwagen durchleuchtet, und Passagiere und Gepäck können jederzeit einem Sprengstofftest unterzogen werden.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-security-large-liquids": {
+   "text": "Alle Flüssigkeiten werden bei der Sicherheitskontrolle am Flughafen Wien überprüft; das Mitführen großer Mengen an Flüssigkeiten macht eine zusätzliche Überprüfung und damit Verzögerungen wahrscheinlicher.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-security-spreadable-food": {
+   "text": "Laut der Liste der verbotenen Gegenstände des Flughafens Wien ist harte Wurst im Handgepäck erlaubt, streichfähige Wurst jedoch nur in Behältern mit bis zu 100 ml in einem 1-Liter-Plastikbeutel.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-security-allowed-examples": {
+   "text": "Die Liste der verbotenen Gegenstände des Flughafens Wien erlaubt im Handgepäck: Einwegrasierer, Regenschirme, feste Lebensmittel, fester Lippenstift, Haartrockner, leere Flaschen, Gehhilfen, feste Medikamente und Sachertorte; Rasierklingen sind im Handgepäck verboten.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-security-batteries-matches": {
+   "text": "Laut dem Flughafen Wien sind herkömmliche und wiederaufladbare (Lithium-Ionen-)Batterien wie in Telefonen und Kameras erlaubt; Streichhölzer sind im Handgepäck erlaubt, aber Survival-Feuerzeuge sind im Gepäck verboten.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-security-national-ban": {
+   "text": "Nach dem österreichischen Luftsicherheitsgesetz sind Waffen, Munition, Kriegsmaterial sowie Schuss- und Sprengvorrichtungen aller Art am Flughafen Wien verboten; werden sie im Handgepäck oder im aufgegebenen Gepäck gefunden, muss unverzüglich die Polizei informiert werden.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-security-eu-lists": {
+   "text": "Die Gegenstände, die am Flughafen Wien nicht im Handgepäck oder im aufgegebenen Gepäck mitgeführt werden dürfen, sind in den Anhängen 4-C und 5-B der EU-Verordnung 2015/1998 aufgeführt, die als PDFs auf der Seite des Flughafens Wien zu verbotenen Gegenständen verfügbar sind.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-security-not-listed-items": {
+   "text": "Am Flughafen Wien können Gegenstände und Flüssigkeiten, die nicht auf der veröffentlichten Liste stehen oder innerhalb der angegebenen Grenzen liegen, aus Sicherheitsgründen dennoch als verboten eingestuft und an der Kontrollstelle zurückgewiesen werden.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-security-prohibited-item-options": {
+   "text": "Wird am Flughafen Wien bei der Sicherheitskontrolle ein verbotener Gegenstand gefunden, kann VIAS Ihnen helfen, ihn nachträglich einzuchecken, in einem Depot zu lagern oder (max. A4-Kuvert) an eine Adresse Ihrer Wahl zu schicken; es fallen zusätzliche Kosten an, und die Schalter des Sicherheitsdienstes befinden sich an den Kontrollstellen in Terminal 1 und Terminal 3.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-security-dangerous-goods": {
+   "text": "Gefahrgüter wie Mobilitätsgeräte mit eingebauten Lithiumbatterien, Lawinenrucksäcke, Trockeneis und Autobatterien unterliegen am Flughafen Wien airlinespezifischen Regeln; erkundigen Sie sich bei Ihrer Airline und melden Sie beim Check-in, wenn Sie Rettungswesten, Lawinenrucksäcke oder Lithiumbatterien mitführen.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-security-purchases-on-board": {
+   "text": "Einkäufe, Snacks und Getränke, die am Flughafen Wien nach der Bordkartenkontrolle und der Sicherheitskontrolle gekauft werden, dürfen zusätzlich zu Ihrem Handgepäck mit an Bord genommen werden; zollfreie Flüssigkeiten wie Parfüm und Spirituosen werden an der Kasse in gekennzeichnete Plastikbeutel verpackt.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-security-ombudsman": {
+   "text": "Der unabhängige Sicherheits-Ombudsmanndienst des Flughafens Wien behandelt Vorschläge, Beschwerden und Fragen zu Sicherheitskontrollen nur per E-Mail an ombudsstelle-sicherheit@viennaairport.com.",
+   "translator": "glm-5.3-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-security-id-required": {
+   "text": "Bei Flügen ab dem Flughafen Wien müssen Sie auch innerhalb des Schengen-Raums und der EU einen Reisepass oder einen gültigen Personalausweis mitführen; ein Führerschein ist kein gültiges Reisedokument.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-security-passport-control-transfer": {
+   "text": "Am Flughafen Wien ist eine Passkontrolle erforderlich, wenn Sie von einem Schengen-Flughafen zu einem Nicht-Schengen-Ziel oder umgekehrt umsteigen; sie ist normalerweise nicht erforderlich, wenn beide Flughäfen in Schengen liegen oder wenn beide außerhalb von Schengen liegen und Sie im Transitbereich bleiben.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-security-ees-what": {
+   "text": "Das EU-Einreise-/Ausreisesystem (EES) am Flughafen Wien erfasst Nicht-EU-Bürger an den Schengen-Außengrenzen digital, sammelt biometrische Daten wie Fingerabdrücke und Gesichtsbilder und ersetzt schrittweise den Passstempel; es betrifft Inhaber von Kurzaufenthaltsvisa (C) und visumfreie Drittstaatsangehörige.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-security-ees-tips": {
+   "text": "An der Grenzkontrolle des Flughafens Wien sollten für das EES erforderliche Reisende ab 12 Jahren die Selbstbedienungs-Vorregistrierungssysteme nutzen, wo verfügbar, und EU-Bürger ab 14 Jahren können die automatisierte Passkontrolle nutzen, wo verfügbar; für EU-Bürger bleibt der Ablauf unverändert.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-security-customs-office": {
+   "text": "Das Zollamt am Flughafen Wien befindet sich in der Ankunftshalle auf Ebene 0 und gibt Informationen zu Reise-, Einfuhr- und Ausfuhrbestimmungen.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-services-pharmacy": {
+   "text": "Die Apotheke am Flughafen Wien befindet sich in Terminal 1, Ebene 1, im Arkadengang; Telefon +43 1 7007-35305.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-services-medical-centre": {
+   "text": "Das Medical Centre in der Arkade von Terminal 1 am Flughafen Wien ist bei Bedarf für akute und Notfälle besetzt, und die Notfallversorgung wird vom Rettungsdienst Flughafen Wien übernommen.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-services-emergency-doctor": {
+   "text": "Am Flughafen Wien steht rund um die Uhr ein Notfallrettungswagen mit einem Notarzt und zwei Sanitätern zur Verfügung; kontaktieren Sie das medizinische Team unter +43 1 7007-22245 oder medical-center@viennaairport.com.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-services-defibrillators": {
+   "text": "Am Flughafen Wien sind viele Laiendefibrillatoren (AED-Geräte) für Notfälle verfügbar.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-services-health-center": {
+   "text": "Das Health Center Vienna Airport (Office Park 3, Gebäude 2, 4. Stock; +43 1 7007-24900) ist Montag und Dienstag 08:00-14:00, Mittwoch 08:00-18:30 und Donnerstag 08:00-19:00 geöffnet und Freitag bis Sonntag geschlossen; es bietet auch Impfungen an.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-services-dentist": {
+   "text": "Eine Zahnarztpraxis befindet sich im Health Center Vienna Airport, Office Park 3, Gebäude 2, 4. Stock; Telefon +43 1 700 73 45 10.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-services-atms-public": {
+   "text": "Öffentliche Geldautomaten am Flughafen Wien befinden sich im Ankunftsbereich, Terminal 1, Terminal 2, Terminal 3, Parkhaus 8 und am Haupteingang VIP/GAC; Passagiere mit Bordkarte finden Geldautomaten auch bei den Gates D, F und G.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-services-atm-cards": {
+   "text": "Die Geldautomaten am Flughafen Wien akzeptieren Karten, darunter Maestro, Visa, Mastercard, Cirrus, Diners Club, American Express, JCB, UnionPay und VPay.",
+   "translator": "glm-5.3-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-services-currency-exchange": {
+   "text": "Wechselstuben von Interchange am Flughafen Wien befinden sich im öffentlichen Bereich (Ankunft, Terminal 1 und Terminal 3) und nach der Sicherheitskontrolle bei den Gates D und G.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-services-food-overview": {
+   "text": "Der Flughafen Wien hat Restaurants und Cafés sowohl im öffentlichen Bereich als auch nach der Sicherheitskontrolle, von österreichischer Küche bis zu internationalen Klassikern, Fast Food und Gourmetküche.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-services-food-public-area": {
+   "text": "Im öffentlichen Ankunftsbereich des Flughafens Wien, der ohne Bordkarte zugänglich ist, finden Sie zum Beispiel Billa Corso (Selbstbedienung mit warmen Speisen und Salatbar), Burger King, Starbucks, Costa Coffee und einen Wiener Würstelstand.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-services-prayer-room": {
+   "text": "Der Gebetsraum im Terminal 3 des Flughafens Wien (Ebene 2) ist rund um die Uhr für die Öffentlichkeit und Angehörige aller Religionen zugänglich; weitere Gebetsräume, die nur mit Bordkarte zugänglich sind, befinden sich in Terminal 3 Ebene 3 (Nicht-Schengen) und in der Plaza.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-services-chaplaincy": {
+   "text": "Das Büro der Flughafenseelsorge im Terminal 3 des Flughafens Wien (Ebene 2) ist Montag bis Samstag 10:00-13:00 und Sonntag 07:30-09:30 geöffnet; die katholische Sonntagsmesse findet um 08:00 in Terminal 3, Ebene 2 statt.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-services-family-washrooms": {
+   "text": "Der Flughafen Wien hat 46 barrierefreie Toiletten für Passagiere mit eingeschränkter Mobilität und Familien in allen Terminals, ausgestattet mit Wickeltischen und Notrufknöpfen.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-services-free-strollers": {
+   "text": "Der Flughafen Wien verleiht Baby-Kinderwagen kostenlos vom Sicherheitsbereich bis zum Gate: an den Sperrgepäckschaltern in Terminal 1 und Terminal 3, direkt nach der Sicherheitskontrolle bei den Gates F, bei G04 und vor G16 und G32, nach der Passkontrolle bei den Gates D und neben Relay bei den Gates C.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-services-kids-zones": {
+   "text": "Der Flughafen Wien hat kostenlose Kids Zones im Entertainment Gate bei F03 (etwa 70 m², Alter 0-10), bei Gate C42 (Alter 2-10) und bei D31-36 (Alter 2-10).",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-services-smoking-areas": {
+   "text": "Raucherbereiche am Flughafen Wien nach der Sicherheitskontrolle: in der Vienna Lounge (Gates C/D), rechts auf dem Weg zu den Gates C, bei F34 und F35 sowie direkt nach G16 und G32.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-services-lost-property-report": {
+   "text": "Wenn Sie etwas in den Terminals des Flughafens Wien, auf dem Flughafengelände, im City Airport Train (CAT) oder in einem ankommenden Flugzeug verlieren, erstatten Sie eine Verlustmeldung mit dem Online-Formular; das Contact Center gibt keine Auskunft über verlorene Gegenstände per Telefon.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-services-lost-property-hours": {
+   "text": "Das Fundbüro des Flughafens Wien ist Montag bis Sonntag, 05:30-23:00 geöffnet; Fundgegenstände werden am Airport Service Counter in der Ankunftshalle, Terminal 3 / Level 0, mit der Verlustbestätigung und einem gültigen Lichtbildausweis abgeholt.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-services-lost-property-fees": {
+   "text": "Die Gebühren des Fundbüros am Flughafen Wien reichen von kostenlos (z. B. Bankkarten, Medikamente) bis €30 (Laptop, Tablet), plus €0.50 pro Tag ab dem 8. Tag (max. €15); Zahlung nur per Karte oder online.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-services-lost-property-retention": {
+   "text": "Der Flughafen Wien bewahrt nicht verderbliche Fundgegenstände im Wert von über €100 12 Monate lang auf und alle anderen Gegenstände 6 Monate lang.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-services-lost-on-departing-flight": {
+   "text": "Gegenstände, die in einem von Wien abgeflogenen Flugzeug liegen gelassen werden, werden nicht vom Fundbüro des Flughafens Wien bearbeitet; wenden Sie sich an den Zielflughafen oder Ihre Fluglinie.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-services-lounges": {
+   "text": "Der Flughafen Wien hat die SKY Lounge im Terminal 3 und die VIENNA Lounge im Terminal 1, die über den VIE-Shop gebucht werden können.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-transit-vab2": {
+   "text": "Flughafenbus VAB2 vom Morzinplatz/Schwedenplatz zum Flughafen Wien: etwa 20 Minuten, rund um die Uhr.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-transit-vab1": {
+   "text": "Flughafenbus VAB1 vom Westbahnhof über den Hauptbahnhof zum Flughafen Wien: etwa 40 Minuten, alle halbe Stunde.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-transport-cat-coaches": {
+   "text": "Der City Airport Train (CAT) zwischen dem Flughafen Wien und Wien Mitte wird vorübergehend mit Premium-Bussen statt mit Zügen betrieben.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-transport-cat-journey": {
+   "text": "Der CAT fährt ohne Halt zwischen dem Flughafen Wien und Wien Mitte (Landstraße, an den U-Bahn-Linien U3/U4) in 21 Minuten.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-transport-cat-frequency": {
+   "text": "Der CAT vom Flughafen Wien fährt zwischen 7 Uhr morgens und 7 Uhr abends alle 12 Minuten und sonst alle 15 Minuten.",
+   "translator": "glm-5.3-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-transport-cat-hours": {
+   "text": "Der CAT fährt täglich zwischen 05:30 und 23:37; im Fahrplan ist die erste Abfahrt vom Flughafen um 06:10 und die letzte um 23:37 sowie die erste von Wien Mitte um 05:30 und die letzte um 23:07 angeführt.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-transport-cat-children-validity": {
+   "text": "Kinder unter 15 Jahren fahren mit dem CAT kostenlos; online gekaufte CAT-Tickets sind 6 Monate gültig, Tickets vom Ticketschalter oder aus Automaten 30 Tage.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-transport-cat-tickets": {
+   "text": "CAT-Tickets können online, bei CAT-Verkaufspersonal oder Ticketautomaten und am eigenen CAT-Schalter in der Ankunftshalle des Flughafens Wien gekauft werden.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-transport-cat-wien-mitte": {
+   "text": "Die CAT-Haltestelle bei Wien Mitte ist etwa 10 Minuten zu Fuß vom Stephansdom entfernt und bietet Anschluss an Straßenbahn, U-Bahn, Bus und Taxi.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-transport-cat-wifi": {
+   "text": "Die CAT-Busse verfügen über kostenloses WLAN, E-Papers, Steckdosen und USB-Anschlüsse.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-transport-s7": {
+   "text": "Die Schnellbahn S7 fährt vom Flughafen Wien in 25 Minuten nach Wien Mitte, alle 30 Minuten, mit zusätzlichen Zügen in der Hauptverkehrszeit.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-transport-railjet-hbf": {
+   "text": "Der ÖBB Railjet fährt vom Flughafen Wien zum Wien Hauptbahnhof (Wiener Hauptbahnhof) in 15 Minuten, alle 30 Minuten, und fährt direkt weiter nach St. Pölten, Linz, Salzburg, Innsbruck, Bregenz und Graz.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-transport-rail-fare": {
+   "text": "Zugfahrkarten vom Flughafen Wien nach Wien Mitte oder Wien Hauptbahnhof beginnen bei €4.10, einschließlich der Fahrt im gesamten Wiener öffentlichen Verkehrsnetz.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-transport-obb-tickets": {
+   "text": "Der ÖBB-Ticketschalter befindet sich in der Ankunftshalle des Flughafens Wien, und Fahrkartenautomaten befinden sich in der Ankunftshalle, in den Gängen zu den Bahnsteigen und auf den Bahnsteigen.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-transport-platform-access": {
+   "text": "Die Bahnsteige am Flughafen Wien sind direkt von der Ankunftshalle über einen kurzen, barrierefreien und wettergeschützten Weg erreichbar; die Bahnsteige von ÖBB und CAT befinden sich auf Ebene U2, zwei Stockwerke unter Straßenniveau.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-transport-vab-lines": {
+   "text": "Flughafenbus Wien Linien: VAB1 zum Westbahnhof über Hauptbahnhof (40 min), VAB2 zum Morzinplatz/Schwedenplatz (20 min), VAB3 zum Donauzentrum über VIC (40 min), VAB4 zum Karlsplatz (25 min), VAB5 zum Praterstern (30 min).",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-transport-vab-city-24h": {
+   "text": "Der Flughafenbus Wien erreicht das Zentrum von Wien (Morzinplatz/Schwedenplatz) rund um die Uhr in etwa 20 Minuten, mit halbstündlichen Verbindungen vom Westbahnhof und Hauptbahnhof.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-transport-bus-stops": {
+   "text": "Bussteige für Flughafenbusse Wien und Regionalbusse sowie die Taxistände befinden sich auf Ebene 0 (Ankunftsebene, Straßenniveau).",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-transport-international-buses": {
+   "text": "Internationale Busse vom Flughafen Wien (FlixBus, RegioJet, Slovak Lines) fahren zu Städten wie Bratislava, Budapest, Prag, Brno, München und Zagreb.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-transport-taxi-rank": {
+   "text": "Für ein Taxi oder eine Limousine vom Flughafen Wien nutzen Sie nur den Taxistand direkt vor der Ankunftshalle oder die Schalter von „City Transfer“ in der Ankunftshalle.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-transport-taxi-touts": {
+   "text": "Der Flughafen Wien rät davon ab, Taxiangebote von Personen anzunehmen, die Sie in der Ankunftshalle ansprechen; dies ist unerlaubte Anwerbung, oft ohne Gewerbeberechtigung.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-transport-taxi-companies": {
+   "text": "Taxi- und Limousinenunternehmen am Flughafen Wien: Airport Driver +43-1-22822, ATS Airport Transfer Service +43-1-7007-35905, Flughafentaxi ttc +43-1-7007-33141 und 40100 +43-1-40100.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  }
+ }
+}

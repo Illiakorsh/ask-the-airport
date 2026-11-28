@@ -1,0 +1,628 @@
+{
+ "lang": "sk",
+ "from": "en",
+ "method": "machine translation, verified by back-translation (gpt-oss-120b) and a meaning check (glm-5.3-flash); numbers, times, prices and codes must match exactly",
+ "generated_at": "2026-11-28",
+ "facts": {
+  "vie-assistance-prm-free-24h": {
+   "text": "Všetky asistenčné služby pre PRM na letisku Viedeň sú bezplatné a dostupné nepretržite.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-assistance-how-to-book": {
+   "text": "Ak si chcete rezervovať asistenciu pre PRM na letisku Viedeň, informujte svoju cestovnú kanceláriu alebo leteckú spoločnosť aspoň 48 hodín pred odletom a pri rezervácii uveďte svoju kategóriu pohyblivosti (napr. WCHR, WCHS, WCHC).",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-assistance-no-booking": {
+   "text": "Ak ste sa vopred nezaregistrovali na asistenciu na letisku Viedeň, choďte k odbavovaciemu pultu svojej leteckej spoločnosti; pomoc dostanete aj tak, ale môže to trvať dlhšie.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-assistance-airline-forwarding": {
+   "text": "Pre asistenciu pre PRM na letisku Viedeň letecká spoločnosť postupuje vašu žiadosť aspoň 36 hodín pred odletom; chýbajúce alebo nesprávne údaje môžu spôsobiť značné meškania.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-assistance-mobility-desks": {
+   "text": "Letisko Viedeň má dva pulty mobility služieb v termináli 3: jeden na úrovni 0 (príchody) a jeden na úrovni 1 (odlety).",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-assistance-call-point": {
+   "text": "Každý pult mobility služieb na letisku Viedeň má znížený pult so slúchadlom telefónu a tlačidlom interkomu; zdvihnite slúchadlo alebo stlačte tlačidlo, aby ste požiadali o asistenciu, aj na poslednú chvíľu, 24/7.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-assistance-tactile-guidance": {
+   "text": "Hmatový navigačný systém vedie od vchodov do terminálu 3 k pultom mobility letiska Viedeň, ktoré majú indukčnú slučku pre načúvacie prístroje a obrazovky v rakúskom a medzinárodnom posunkovom jazyku.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-assistance-tactile-routes": {
+   "text": "Letisko Viedeň zverejňuje podrobné hmatové trasy od stanovíšť taxíkov, miest na vystúpenie a nástupíšť ÖBB a CAT k mobilným pultom; k autobusovým zastávkam trasy neexistujú.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-assistance-arrival-by-car": {
+   "text": "Ak vás na letisko Viedeň odvezú auto, použite vyznačené bezplatné miesta pri termináli a príletovej hale a potom sa nahláste na mobilite v príletovej hale alebo v Termináli 3, alebo na check-in pulte vašej leteckej spoločnosti.",
+   "translator": "glm-5.3-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-assistance-parking-intercom": {
+   "text": "Ak potrebujete pomoc pri vjazde do parkoviska letiska Viedeň alebo pri výjazde z neho, stlačte tlačidlo interkomu pri vjazdových alebo výjazdových závorách, aby ste sa spojili s personálom.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-assistance-accessible-parking": {
+   "text": "Bezbariérové parkovanie na letisku Viedeň: 18 miest v Parkovacom dome 3 (podlažie 2), 18 v Parkovacom dome 4 (podlažie 0), 31 v Parkovaní C a 6 v krátkodobom K3, plus 3 miesta na vystúpenie pri Termináli 1/1A/2 a Termináli 3.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-assistance-parking-discount": {
+   "text": "Vodiči so zdravotným postihnutím dostanú 50% zľavu zo štandardnej sadzby v P3, P4 a Parkovaní C na letisku Viedeň (nie pri online rezerváciách) a 50% zľavu z prvých 2 hodín v K3 a pri odletoch; preukážte sa parkovacím preukazom pre osoby so zdravotným postihnutím na P Service Point alebo na informačných pultoch.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-assistance-parking-questions": {
+   "text": "S otázkami o bezbariérovom parkovaní na letisku Viedeň volajte +43-1-7007-0 alebo použite kontaktný formulár.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-assistance-apron-transfer": {
+   "text": "Služba prepravy po ploche letiska Viedeň používa špeciálne vybavené minibusy na prepravu cestujúcich so zníženou pohyblivosťou medzi terminálmi alebo medzi terminálom a lietadlom.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-assistance-short-waits": {
+   "text": "Letisko Viedeň zaručuje cestujúcim so zníženou pohyblivosťou kratšie čakacie časy pri odbavení, bezpečnostnej kontrole a pri bráne.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-assistance-wait-standards": {
+   "text": "Pre vopred zaregistrovaných cestujúcich PRM odlietajúcich z letiska Viedeň čaká 80 % najviac 10 minút a všetci sú vyzdvihnutí do 30 minút; pre neregistrovaných cestujúcich sú všetci vyzdvihnutí do 45 minút.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-assistance-provider": {
+   "text": "Flughafen Wien AG poverila VIAS poskytovaním asistencie PRM na letisku Viedeň podľa nariadenia EÚ (ES) 1107/2006, ktoré robí letiská zodpovednými za túto asistenciu.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-assistance-mobility-aids": {
+   "text": "Na letisku Viedeň sa mobilné pomôcky, ako sú elektrické invalidné vozíky, vybavujú na zemi, ak sú nahlásené 48 hodín vopred a ak to priestor a pravidlá pre nebezpečný tovar umožňujú; poškodené alebo stratené pomôcky sú dočasne nahradené.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-assistance-sign-language": {
+   "text": "Nepočujúci cestujúci na letisku Viedeň sú na požiadanie sprevádzaní a personál na pulte mobility je vyškolený v posunkovej reči.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-assistance-aira-app": {
+   "text": "Nevidiaci cestujúci a cestujúci so slabým zrakom môžu na letisku Viedeň bezplatne používať aplikáciu Aira na spojenie s vyškoleným vizuálnym tlmočníkom cez kameru telefónu (angličtina, francúzština a španielčina; iOS a Android).",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-assistance-sunflower": {
+   "text": "Produkty Hidden Disabilities Sunflower sú k dispozícii na servisných pultoch Viedenského letiska v Termináli 1, Termináli 3 na úrovni 0 a Termináli 3 na úrovni 1 od 05:30 do 22:15; Sunflower neposkytuje rýchly priechod, vstup do salónika ani prednosť pre PRM.",
+   "translator": "glm-5.3-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-assistance-prm-family-security": {
+   "text": "Letisko Viedeň má samostatný vstup PRM a rodinný vstup na bezpečnostnú kontrolu v Termináli 1 a široký bezbariérový vstup PRM a rodinný vstup pri kontrole palubných lístkov v Termináli 3.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-assistance-accessible-kiosks": {
+   "text": "Každý 10. samoobslužný odbavovací kiosk na letisku Viedeň je nižší a je prístupný zboku pre používateľov invalidných vozíkov.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-assistance-accessible-transport": {
+   "text": "Vlaky CAT (City Airport Train) majú vstupy na úrovni terénu, široké uličky a vyhradené priestory PRM a autobusy Vienna Airport Lines a Postbus majú rampy alebo zdvíhacie plošiny pre invalidné vozíky a priestory pre invalidné vozíky.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-baggage-storage-prices": {
+   "text": "Úschovna batožiny na letisku Viedeň stojí za kalendárny deň: €5.00 za kus príručnej batožiny, €10.00 za kus odbavenej batožiny, €8.00 za trezor a €3.00 za kus oblečenia (napr. kabát, topánky, šatka, čiapka).",
+   "translator": "glm-5.3-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-baggage-storage-duration": {
+   "text": "Batožinu možno uschovať v úschove batožiny na letisku Viedeň až na 12 mesiacov; otázky smerujte na services@viennaairport.com.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-baggage-storage-counters-guide": {
+   "text": "Podľa sprievodcu letiska Viedeň je úschova batožiny k dispozícii na pulte v termináloch 1 a 3.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-baggage-large-luggage-storage": {
+   "text": "Veľkú batožinu možno uschovať na letisku Viedeň v Centre služieb pre batožinu v termináli 1 alebo na pulte pre nadrozmernú batožinu v termináli 3.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-baggage-bulky-baggage": {
+   "text": "Nadrozmerné predmety, ako sú surfové dosky, golfové palice, bicykle alebo hudobné nástroje, sa odovzdávajú na pultoch pre veľkú batožinu v termináli 1 a termináli 3 letiska Viedeň po získaní visačky pri odbavení a zaplatení prípadného poplatku leteckej spoločnosti.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-baggage-large-baggage-counter-hours": {
+   "text": "Prepážky pre veľkú batožinu v Termináli 1 a Termináli 3 letiska Viedeň sú otvorené 24 hodín denne, 7 dní v týždni; kartónové boxy na bicykel stoja €40.00 (alebo €49.00 za „carton plus“) a rezervácia nie je potrebná.",
+   "translator": "glm-5.3-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-baggage-wrapping": {
+   "text": "Balenie batožiny na letisku Viedeň je k dispozícii na oboch miestach na balenie batožiny v termináli 1 a na pulte Airport Services v termináli 3 (odlety): 15 € za príručnú batožinu, 20 € za odovzdanú batožinu, 30 € za predmety XL.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-baggage-porter": {
+   "text": "Služba nosiča na letisku Viedeň stojí 69 € online (3 tašky v cene) alebo 89 € na pulte Airport Services, plus 6 € za každú ďalšiu tašku; žiadosti e-mailom je potrebné zaslať na services@viennaairport.com najmenej 72 hodín pred odletom.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-baggage-not-arrived": {
+   "text": "Ak vaša odovzdaná batožina nedorazila na letisko Viedeň, kontaktujte organizáciu, ktorá spracúva batožinu pre vašu leteckú spoločnosť; stránka „Baggage not arrived“ uvádza, ktorá organizácia platí pre jednotlivé letecké spoločnosti.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-baggage-austrian-arrival-services": {
+   "text": "Služby pri prílete Austrian Airlines na letisku Viedeň spracúvajú chýbajúcu batožinu pre lety Austrian: e-mail arrival.services.vie@austrian.com, uvedené hodiny 05:00 až 00:00 (polnoc), plus austrian.com/gepaeck.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-baggage-lost-in-flight-airline": {
+   "text": "Ak sa vaša odovzdaná batožina stratí počas letu do Viedne, kontaktujte svoju leteckú spoločnosť; stratený batož na letisku Viedeň vybavuje veci stratené v termináloch, na pozemkoch, v CAT a v kabínach prilietajúcich lietadiel.",
+   "translator": "glm-5.3-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-baggage-checked-not-allowed": {
+   "text": "Výbušné, horľavé, žieravé alebo magnetické látky nie sú povolené v odbavenom batožine na letisku Viedeň.",
+   "translator": "glm-5.3-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-baggage-packing-tips": {
+   "text": "Letisko Viedeň odporúča označiť kufre menom a adresou, ponechať cennosti, dôležité dokumenty a lieky v príručnej batožine, zamknúť kufre a odstraniť staré visačky z predchádzajúcich ciest.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-baggage-allowance-airline": {
+   "text": "Váš limit batožiny na viedeňskom letisku určuje vaša letecká spoločnosť a tarifa letenky a je uvedený na vašej letenke alebo v potvrdení rezervácie; každá letecká spoločnosť určuje maximálnu hmotnosť a rozmery.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-general-terminals": {
+   "text": "Letisko Viedeň (VIE) má tri terminaly: Terminal 1, Terminal 1A a Terminal 3. Ktorý terminal použijete na odbávenie, určuje vaša letecká spoločnosť.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-general-terminal-gates": {
+   "text": "Na viedeňskom letisku vedie Terminal 1 k bránám B, C a D a Terminal 3 vedie k bránám F a G.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-general-arrival-time-standard": {
+   "text": "Letisko Viedeň žiada cestujúcich, aby prišli 2 hodiny pred odletom pri vnútroštátnych letoch a pri medzinárodných letoch s časom letu do 6 hodín.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-general-arrival-time-long-haul": {
+   "text": "Letisko Viedeň žiada cestujúcich, aby prišli 3 hodiny pred odletom pri medzinárodných letoch s časom letu 6 hodín alebo viac a pri letoch do Tel Avivu, New Yorku a Toronta.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-general-holiday-checkin-delays": {
+   "text": "Na viedeňskom letisku môže odbávenie trvať dlhšie ako zvyčajne v obdobiach veľkého cestovného ruchu počas štátnych sviatkov a školských prazdnin, preto by cestujúci mali rezervovať dostatok času na odbávenie, odovzdanie batožiny a ďalšie formálity.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-general-online-checkin": {
+   "text": "Pri letoch z letiska Viedeň sa môžete odbaviť online na webovej stránke svojej leteckej spoločnosti, až 48 hodín pred odletom v závislosti od leteckej spoločnosti.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-general-boarding-pass-qr": {
+   "text": "Po online odbavení pri odlete z letiska Viedeň dostanete palubný lístok ako skenovateľný QR kód e-mailom alebo SMS (alebo si ho môžete vytlačiť); naskenujete ho na bezpečnostnej kontrole a budete ho potrebovať znova pri bráne.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-general-self-checkin-kiosks": {
+   "text": "Automaty na samostatné odbavenie v Termináli 1 a Termináli 3 na letisku Viedeň tlačia palubné lístky a štítky na batožinu; môžete sa identifikovať kreditnou kartou alebo kartou častého cestujúceho, svojím priezviskom, rezervačným kódom alebo naskenovaním pasu.",
+   "translator": "glm-5.3-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-general-checkin-counter": {
+   "text": "Na letisku Viedeň je odbavovací pult pre váš let a leteckú spoločnosť zobrazený na obrazovkách v odletovej hale až 3 hodiny pred odletom. Pripravte si pas, prípadne letenku s číslom letu a v prípade potreby platné vízum.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-general-checkin-counter-hours": {
+   "text": "Otváracie hodiny odbavovacích pultov na letisku Viedeň sa líšia v závislosti od leteckej spoločnosti a destinácie; podrobnosti si overte u svojej leteckej spoločnosti.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-general-bag-drop-options": {
+   "text": "Na letisku Viedeň môžete odovzdať svoju podanú batožinu pomocou samoobslužných odbavovacích automatov alebo na odbavovacom pulte s personálom leteckej spoločnosti.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-general-late-night-checkin": {
+   "text": "Niektoré letecké spoločnosti ponúkajú na letisku Viedeň neskoré nočné odbavenie, ktoré vám umožní odbaviť sa a odovzdať batožinu deň pred letom a v deň cesty ísť priamo na bezpečnostnú kontrolu; o časoch a podmienkach sa informujte u svojej leteckej spoločnosti.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-general-free-wifi": {
+   "text": "Letisko Viedeň ponúka bezplatný prístup na internet cez WLAN / Wi-Fi pre všetkých.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-general-wifi-restaurants": {
+   "text": "Wi-Fi na letisku Viedeň je možné používať vo všetkých reštauráciách letiska, nepretržite a bezplatne.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-general-service-counters": {
+   "text": "Letisko Viedeň má dve letiskové servisné pulty na odletovej úrovni (Terminál 1 a Terminál 3) a jeden v príletovej hale, kde zamestnanci poskytujú cestujúcim rady a pomoc a kde je možné rezervovať letiskové služby.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-general-service-counter-levels": {
+   "text": "Servisné pulty letiska Viedeň sa nachádzajú v Termináli 1 (odlety, úroveň 1) a v Termináli 3 (prílety, úroveň 0, a odlety, úroveň 1).",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-general-service-email": {
+   "text": "Servisné otázky na letisko Viedeň je možné posielať e-mailom na services@viennaairport.com.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-general-emergency-numbers": {
+   "text": "Núdzové čísla letiska Viedeň: hasičský zbor +43-1-7007-122, polícia +43-1-7007-133, záchranná služba +43-1-7007-144.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-general-gate-display": {
+   "text": "Na letisku Viedeň sa váš odletový východ zobrazuje na monitoroch letových informácií a na webovej stránke najmenej 70 minút pred odletom.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-general-transit-area-access": {
+   "text": "Na letisku Viedeň vyžaduje vstup do priestoru po kontrole palubnej preukazu platný palubný preukaz; návštevy pri bránach nie sú povolené, s výnimkou rodičov na sprevádzanie (registrovaných u leteckej spoločnosti), dodávateľov obchodov a zamestnancov s platným preukazom totožnosti.",
+   "translator": "glm-5.3-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-security-liquids-2000ml": {
+   "text": "Na bezpečnostnej kontrole letiska Viedeň môžu tekutiny v nádobách do 2000 ml a elektrické/elektronické zariadenia zostať vo vašej príručnej batožine.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-security-personal-items": {
+   "text": "Na bezpečnostnej kontrole letiska Viedeň idú osobné predmety, ktoré nosíte (napr. kľúče, peňaženka), do vašej príručnej batožiny a vrchné oblečenie, ako bundy a šály, sa umiestni pod príručnú batožinu do vaničky.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-security-thermos": {
+   "text": "Termosky musia byť pri predložení na bezpečnostnej kontrole letiska Viedeň prázdne; po kontrole ich možno znova naplniť.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-security-fragile-items": {
+   "text": "Informujte personál bezpečnostnej kontroly letiska Viedeň o krehkých predmetoch, ako sú hudobné nástroje alebo analógové filmy, aby ich mohli vhodne skontrolovať.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-security-metal-detector": {
+   "text": "Všetci cestujúci na bezpečnostnej kontrole letiska Viedeň prechádzajú rámom detektora kovov a v prípade potreby sú ďalej kontrolovaní; ľudia s kardiostimulátorom by mali hovoriť s personálom kontrolného stanovišťa.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-security-xray-explosives": {
+   "text": "Na bezpečnostnej kontrole letiska Viedeň sa príručná batožina, tekutiny, elektronické zariadenia a predmety, ako sú kočíky, röntgenujú a cestujúci a batožina môžu byť kedykoľvek podrobení testu na výbušniny.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-security-large-liquids": {
+   "text": "Všetky tekutiny sa na bezpečnostnej kontrole letiska Viedeň skenujú; nosenie veľkého množstva tekutín zvyšuje pravdepodobnosť dodatočnej kontroly, a teda aj zdržania.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-security-spreadable-food": {
+   "text": "Podľa zoznamu zakázaných predmetov letiska Viedeň je tvrdá klobása povolená v príručnej batožine, ale roztierateľná klobása len v nádobách do 100 ml v 1-litrovom plastovom vrecku.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-security-allowed-examples": {
+   "text": "Zoznam zakázaných predmetov letiska Viedeň povoľuje v príručnej batožine: jednorazové žiletky, dáždniky, tuhé potraviny, tuhý rúž, fény, prázdne fľaše, pomôcky na chôdzu, tuhé lieky a Sachertorte; čepele žiletiek sú v príručnej batožine zakázané.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-security-batteries-matches": {
+   "text": "Podľa letiska Viedeň sú bežné a nabíjateľné (lítiovo-iónové) batérie ako v telefónoch a fotoaparátoch povolené; zápalky sú povolené v príručnej batožine, ale zapaľovače na prežitie sú v batožine zakázané.",
+   "translator": "glm-5.3-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-security-national-ban": {
+   "text": "Podľa rakúskeho zákona o leteckej bezpečnosti sú na letisku Viedeň zakázané zbrane, munícia, vojenský materiál a strelné a výbušné zariadenia všetkých druhov; ak sa nájdu v príručnej batožine alebo v podanej batožine, musí sa okamžite informovať polícia.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-security-eu-lists": {
+   "text": "Predmety, ktoré sa na letisku Viedeň nesmú prepravovať v kabínovej batožine ani v podanej batožine, sú uvedené v prílohách 4-C a 5-B nariadenia EÚ 2015/1998, ktoré sú k dispozícii ako PDF na stránke letiska Viedeň o zakázaných predmetoch.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-security-not-listed-items": {
+   "text": "Na letisku Viedeň môžu byť predmety a tekutiny, ktoré nie sú na zverejnenom zozname alebo sú v uvedených limitoch, stále klasifikované ako zakázané z bezpečnostných dôvodov a odmietnuté na kontrolnom stanovišti.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-security-prohibited-item-options": {
+   "text": "Ak sa na bezpečnostnej kontrole letiska Viedeň nájde zakázaný predmet, VIAS vám môže pomôcť odbaviť ho dodatočne, uskladniť ho v sklade alebo ho poslať poštou (max. obálka A4) na vami zvolenú adresu; platia dodatočné náklady a pulty bezpečnostnej služby sú na kontrolných stanovištiach v termináli 1 a termináli 3.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-security-dangerous-goods": {
+   "text": "Nebezpečný tovar, ako sú mobility s vstavanými lítiovými batériami, lavínové batohy, suchý ľad a autobatérie, podlieha na letisku Viedeň pravidlám konkrétnej leteckej spoločnosti; overte si to u svojej leteckej spoločnosti a informujte ju pri odbavení, ak prevážate záchranné vesty, lavínové batohy alebo lítiové batérie.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-security-purchases-on-board": {
+   "text": "Nákupy, občerstvenie a nápoje zakúpené na letisku Viedeň po kontrole palubnej vstupenky a bezpečnostnej kontrole si môžete vziať na palubu okrem príručnej batožiny; tekutiny z bezcolného predaja, ako parfumy a liehoviny, sú pri pokladni zabalené v označených plastových vreckách.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-security-ombudsman": {
+   "text": "Nezávislá služba ombudsmana pre bezpečnosť letiska Viedeň vybavuje podnety, sťažnosti a otázky týkajúce sa výlučne bezpečnostných kontrol iba e-mailom na ombudsstelle-sicherheit@viennaairport.com.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-security-id-required": {
+   "text": "Pri lete z letiska Viedeň, dokonca aj v rámci schengenského priestoru a EÚ, musíte mať so sebou pas alebo platný občiansky preukaz; vodičský preukaz nie je platný cestovný doklad.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-security-passport-control-transfer": {
+   "text": "Na letisku Viedeň je pasová kontrola potrebná pri prestupe zo schengenského letiska do ne schengenskej destinácie alebo naopak; zvyčajne nie je potrebná, ak sú obe letiská v Schengene, alebo ak sú obe mimo Schengenu a zostanete v tranzitnom priestore.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-security-ees-what": {
+   "text": "Systém EÚ pre vstup a výstup (EES) na letisku Viedeň digitálne zaznamenáva občanov tretích krajín na vonkajších hraniciach Schengenu, zhromažďuje biometrické údaje, ako odtlačky prstov a snímky tváre, a postupne nahrádza pečiatkovanie pasov; týka sa držiteľov víz na krátky pobyt (C) a štátnych príslušníkov tretích krajín oslobodených od vízovej povinnosti.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-security-ees-tips": {
+   "text": "Na hraničnej kontrole letiska Viedeň by cestujúci podliehajúci EES vo veku 12 rokov a viac mali používať samoobslužné systémy predregistrácie, ak sú k dispozícii, a občania EÚ vo veku 14 rokov a viac môžu používať automatizovanú pasovú kontrolu, ak je k dispozícii; pre občanov EÚ sa postup nemení.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-security-customs-office": {
+   "text": "Colný úrad na letisku Viedeň sa nachádza v príletovej hale na úrovni 0 a poskytuje informácie o cestovných, dovozných a vývozných predpisoch.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-services-pharmacy": {
+   "text": "Lekáreň na letisku Viedeň sa nachádza v termináli 1, úroveň 1, v arkádovom koridore; telefón +43 1 7007-35305.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-services-medical-centre": {
+   "text": "Zdravotné stredisko v arkádovom koridore terminálu 1 letiska Viedeň je personálne obsadené podľa potreby pre akútne a urgentné prípady a núdzovú starostlivosť poskytuje záchranná služba letiska Viedeň.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-services-emergency-doctor": {
+   "text": "Na letisku Viedeň je nepretržite k dispozícii sanitka s pohotovostným lekárom a dvoma záchranármi; kontaktujte zdravotnícky tím na +43 1 7007-22245 alebo medical-center@viennaairport.com.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-services-defibrillators": {
+   "text": "Na letisku Viedeň je pre núdzové situácie k dispozícii mnoho laických defibrilátorov (zariadení AED).",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-services-health-center": {
+   "text": "Health Center Vienna Airport (Office Park 3, budova 2, 4. poschodie; +43 1 7007-24900) je otvorené v pondelok a utorok 08:00-14:00, v stredu 08:00-18:30 a vo štvrtok 08:00-19:00 a od piatka do nedele je zatvorené; ponúka aj očkovania.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-services-dentist": {
+   "text": "Zubná ambulancia sa nachádza v Health Center Vienna Airport, Office Park 3, budova 2, 4. poschodie; telefón +43 1 700 73 45 10.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-services-atms-public": {
+   "text": "Verejné bankomaty (výdajné automaty na hotovosť) na letisku Viedeň sú v príletovej hale, v termináli 1, termináli 2, termináli 3, v parkovacom dome 8 a pri hlavnom vchode VIP/GAC; cestujúci s palubnými lístkami nájdu bankomaty aj pri bránach D, F a G.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-services-atm-cards": {
+   "text": "Bankomaty na letisku Viedeň prijímajú karty vrátane Maestro, Visa, Mastercard, Cirrus, Diners Club, American Express, JCB, UnionPay a VPay.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-services-currency-exchange": {
+   "text": "Zmenárenské pulty Interchange na letisku Viedeň sú vo verejnej časti (príchody, terminál 1 a terminál 3) a za bezpečnostnou kontrolou pri bránach D a bránach G.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-services-vat-refund": {
+   "text": "Osoby s trvalým pobytom mimo EÚ na letisku Viedeň si môžu vyžiadať vrátenie DPH (minimálne €75.01 na faktúru): overte vývoz tovaru cez DEV Wi-Fi v telefóne alebo na samoobslužnom kiosku DEV, potom si prevzaté vrátenie vyberte v hotovosti na Interchange alebo na svoju kreditnú kartu.",
+   "translator": "glm-5.3-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-services-food-overview": {
+   "text": "Letisko Viedeň má reštaurácie a kaviarne vo verejnej časti aj za bezpečnostnou kontrolou, od rakúskej kuchyne po medzinárodné klasiky, rýchle občerstvenie a gurmánske stravovanie.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-services-food-public-area": {
+   "text": "Vo verejnej príchodovej časti letiska Viedeň, otvorenej bez palubného lístka, nájdete napríklad Billa Corso (samoobslužné teplé jedlá a šalátový bar), Burger King, Starbucks, Costa Coffee a Wiener Würstelstand.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-services-prayer-room": {
+   "text": "Modlitebňa na letisku Viedeň v termináli 3 (úroveň 2) je otvorená pre verejnosť nepretržite a pre príslušníkov všetkých náboženstiev; ďalšie modlitebne prístupné len s palubným lístkom sú v termináli 3 na úrovni 3 (non-Schengen) a v Plaze.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-services-chaplaincy": {
+   "text": "Kancelária letiskovej duchovnej služby na letisku Viedeň v termináli 3 (úroveň 2) je otvorená od pondelka do soboty 10:00-13:00 a v nedeľu 07:30-09:30; katolícka nedeľná omša sa koná o 08:00 v termináli 3, úroveň 2.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-services-baby-changing": {
+   "text": "Prebaľovacie pulty na letisku Viedeň sú takmer vo všetkých bezbariérových a rodinných toaletách a vo veľkých toaletách, napríklad v hale na výdaj batožiny, v príchodovej hale a v oblasti obchodov a reštaurácií pri vstupe k bránam F a G.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-services-family-washrooms": {
+   "text": "Letisko Viedeň má 46 bezbariérových toaliet pre cestujúcich so zníženou pohyblivosťou a rodiny vo všetkých termináloch, vybavených prebaľovacími pultmi a núdzovými tlačidlami.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-services-free-strollers": {
+   "text": "Letisko Viedeň požičiava detské kočíky bezplatne od bezpečnostnej kontroly po bránu: pri pultoch pre nadrozmernú batožinu v termináli 1 a termináli 3, hneď za bezpečnostnou kontrolou pri bránach F, pri G04 a pred G16 a G32, po pasovej kontrole pri bránach D a vedľa Relay pri bránach C.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-services-kids-zones": {
+   "text": "Letisko Viedeň má bezplatné detské zóny v Entertainment Gate pri F03 (asi 70 m², vek 0-10), pri bráne C42 (vek 2-10) a pri D31-36 (vek 2-10).",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-services-smoking-areas": {
+   "text": "Fajčiarske zóny na letisku Viedeň za bezpečnostnou kontrolou: vo Vienna Lounge (brány C/D), vpravo na ceste k bránam C, pri F34 a F35 a hneď za G16 a G32.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-services-lost-property-report": {
+   "text": "Ak stratíte niečo v termináloch letiska Viedeň, v areáli letiska, vo vlaku City Airport Train (CAT) alebo v prilietajúcom lietadle, podajte hlásenie o strate prostredníctvom online formulára; Contact Center neposkytuje informácie o stratených predmetoch telefonicky.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-services-lost-property-hours": {
+   "text": "Úrad pre stratené a nájdené predmety letiska Viedeň je otvorený od pondelka do nedele, 05:30-23:00; nájdené predmety sa vydávajú na Airport Service Counter v príletovej hale, terminál 3 / úroveň 0, s potvrdením o strate a platným dokladom totožnosti s fotografiou.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-services-lost-property-retention": {
+   "text": "Letisko Viedeň uchováva trvanlivé stratené predmety v hodnote nad 100 € 12 mesiacov a všetky ostatné predmety 6 mesiacov.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-services-lost-on-departing-flight": {
+   "text": "Predmety zabudnuté v lietadle, ktoré odletelo z Viedne, nespracúva úrad pre stratené a nájdené predmety letiska Viedeň; kontaktujte cieľové letisko alebo svoju leteckú spoločnosť.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-services-lounges": {
+   "text": "Letisko Viedeň má SKY Lounge v termináli 3 a VIENNA Lounge v termináli 1, ktoré je možné rezervovať cez VIE-Shop.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-transit-s7": {
+   "text": "S7 prímestský vlak z Wien Mitte na letisko Viedeň: 25 minút, každých 30 minút s extra vlakmi vo špičke; ceny od €4.10 vrátane celej viedenskej verejnej dopravy.",
+   "translator": "glm-5.3-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-transit-railjet": {
+   "text": "ÖBB Railjet z Wien Hauptbahnhof (Viedeň hlavná stanica) na letisko Viedeň: 15 minút, každých 30 minút; ceny od €4.10.",
+   "translator": "glm-5.3-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-transit-vab1": {
+   "text": "Letiskový autobus VAB1 z Westbahnhof cez Hauptbahnhof na letisko Viedeň: približne 40 minút, každú polhodinu.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-transport-cat-coaches": {
+   "text": "City Airport Train (CAT) medzi letiskom Viedeň a Wien Mitte dočasne premáva s prémiovými autobusmi namiesto vlakov.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-transport-cat-journey": {
+   "text": "CAT premáva bez zastávky medzi letiskom Viedeň a Wien Mitte (Landstraße, na linkách metra U3/U4) za 21 minút.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-transport-cat-hours": {
+   "text": "CAT premáva denne medzi 05:30 a 23:37; cestovný poriadok uvádza prvý odchod z letiska o 06:10 a posledný o 23:37 a prvý z Wien Mitte o 05:30 a posledný o 23:07.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-transport-cat-tickets": {
+   "text": "Lístky CAT sa dajú kúpiť online, u predajcov CAT alebo v automatoch na lístky a na špecializovanom pulte CAT v príletovej hale letiska Viedeň.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-transport-cat-wien-mitte": {
+   "text": "Zastávka CAT vo Wien Mitte je asi 10 minút chôdze od Dómu svätého Štefana a nadväzuje na električku, metro, autobus a taxík.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-transport-cat-wifi": {
+   "text": "Autobusy CAT majú bezplatné Wi-Fi, elektronické noviny, zásuvky a USB porty.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-transport-s7": {
+   "text": "Prímestský vlak S7 (Schnellbahn) premáva z letiska Viedeň do Wien Mitte za 25 minút, každých 30 minút, s posilovými vlakmi v dopravnej špičke.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-transport-railjet-hbf": {
+   "text": "ÖBB Railjet premáva z letiska Viedeň na Wien Hauptbahnhof (viedenská hlavná stanica) za 15 minút, každých 30 minút, a pokračuje priamo do St. Pölten, Linz, Salzburg, Innsbruck, Bregenz a Graz.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-transport-rail-fare": {
+   "text": "Cestovné vlakom z letiska Viedeň do Wien Mitte alebo Wien Hauptbahnhof stojí od €4.10, vrátane cestovania v celej viedenskej verejnej doprave.",
+   "translator": "glm-5.3-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-transport-obb-tickets": {
+   "text": "Predajné okienko ÖBB je v príletovej hale letiska Viedeň a predajné automaty na lístky sú v príletovej hale, v priechodoch na nástupištia a na nástupištiach.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-transport-platform-access": {
+   "text": "Na vlakové nástupištia na letisku Viedeň sa dostanete priamo z príletovej haly po krátkej, bezbariérovej a pred poveternostnými vplyvmi chránenej trase; nástupištia ÖBB a CAT sú na úrovni U2, dve podlažia pod úrovňou ulice.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-transport-vab-lines": {
+   "text": "Autobusové linky letiska Viedeň: VAB1 na Westbahnhof cez Hauptbahnhof (40 min), VAB2 na Morzinplatz/Schwedenplatz (20 min), VAB3 na Donauzentrum cez VIC (40 min), VAB4 na Karlsplatz (25 min), VAB5 na Praterstern (30 min).",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-transport-bus-stops": {
+   "text": "Autobusové nástupištia pre autobusy letiska Viedeň a regionálne autobusy, ako aj stanoviská taxíkov, sú na úrovni 0 (príletová úroveň, úroveň ulice).",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-transport-international-buses": {
+   "text": "Medzinárodné autobusy z letiska Viedeň (FlixBus, RegioJet, Slovak Lines) jazdia do miest vrátane Bratislava, Budapest, Prague, Brno, Munich a Zagreb.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-transport-taxi-rank": {
+   "text": "Pre taxík alebo limuzínu z letiska Viedeň použite iba stanovište taxíkov priamo pred príletovou halou alebo pulty „City Transfer“ v príletovej hale.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-transport-taxi-touts": {
+   "text": "Letisko Viedeň odporúča neprijímať ponuky taxíkov od ľudí, ktorí vás oslovia v príletovej hale; ide o neoprávnené lákanie, často bez živnostenského oprávnenia.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-transport-taxi-companies": {
+   "text": "Taxíkové a limuzínové spoločnosti na letisku Viedeň: Airport Driver +43-1-22822, ATS Airport Transfer Service +43-1-7007-35905, Flughafentaxi ttc +43-1-7007-33141 a 40100 +43-1-40100.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  }
+ }
+}

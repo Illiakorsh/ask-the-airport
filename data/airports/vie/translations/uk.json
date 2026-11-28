@@ -1,0 +1,673 @@
+{
+ "lang": "uk",
+ "from": "en",
+ "method": "machine translation, verified by back-translation (gpt-oss-120b) and a meaning check (glm-5.3-flash); numbers, times, prices and codes must match exactly",
+ "generated_at": "2026-11-28",
+ "facts": {
+  "vie-assistance-prm-services": {
+   "text": "Аеропорт Відень пропонує пасажирам з обмеженою мобільністю (PRM) персонального супровідника, безбар'єрні місця зупинки та паркування, знижки на паркування та трансфер по перрону між терміналом і літаком.",
+   "translator": "glm-5.3-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-assistance-prm-free-24h": {
+   "text": "Усі послуги допомоги PRM в Аеропорту Відня безкоштовні та доступні цілодобово.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-assistance-how-to-book": {
+   "text": "Щоб забронювати допомогу PRM в Аеропорту Відня, повідомте свою туристичну компанію або авіакомпанію щонайменше за 48 годин до вильоту та вкажіть свою категорію мобільності (наприклад, WCHR, WCHS, WCHC) під час бронювання.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-assistance-no-booking": {
+   "text": "Якщо ви не зареєструвалися заздалегідь для отримання допомоги в Аеропорту Відня, зверніться до стійки реєстрації вашої авіакомпанії; допомогу ви все одно отримаєте, але це може зайняти більше часу.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-assistance-airline-forwarding": {
+   "text": "Для допомоги PRM в Аеропорту Відня авіакомпанія передає ваш запит щонайменше за 36 годин до вильоту; відсутні або неправильні дані можуть спричинити значні затримки.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-assistance-mobility-desks": {
+   "text": "В Аеропорту Відня є дві стійки Mobility Services у Терміналі 3: одна на рівні 0 (прибуття) і одна на рівні 1 (виліт).",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-assistance-tactile-guidance": {
+   "text": "Тактильна система орієнтування веде від входів Терміналу 3 до стійок мобільності Аеропорту Відня, які мають індукційну петлю для слухових апаратів і екрани австрійською та міжнародною жестовою мовою.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-assistance-tactile-routes": {
+   "text": "Аеропорт Відня публікує покрокові тактильні маршрути від стоянки таксі, місць висадки пасажирів та платформ ÖBB і CAT до стійок мобільності; маршрутів до автобусних зупинок немає.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-assistance-arrival-by-car": {
+   "text": "Якщо вас висаджують в Аеропорту Відня, скористайтеся позначеними безкоштовними місцями біля терміналу та зали прибуття, потім зверніться до служби мобільності в залі прибуття або Терміналі 3, або до стійки реєстрації вашої авіакомпанії.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-assistance-parking-intercom": {
+   "text": "Якщо вам потрібна допомога з в'їздом або виїздом з паркування Аеропорту Відня, натисніть кнопку домофону на в'їзних або виїзних шлагбаумах, щоб зв'язатися з персоналом.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-assistance-accessible-parking": {
+   "text": "Доступне паркування в Аеропорту Відня: 18 місць у Паркуванні 3 (рівень 2), 18 у Паркуванні 4 (рівень 0), 31 у Паркуванні C і 6 у короткостроковому K3, а також по 3 місця для висадки пасажирів біля Терміналу 1/1A/2 і Терміналу 3.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-assistance-parking-discount": {
+   "text": "Водії з інвалідністю отримують знижку 50% від стандартного тарифу на паркуванні P3, P4 та Parking C в аеропорту Відня (не для онлайн-бронювань), а також знижку 50% за перші 2 години на K3 та біля зони вильотів; пред'явіть посвідчення на паркування для осіб з інвалідністю на P Service Point або на стійках інформації.",
+   "translator": "glm-5.3-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-assistance-parking-questions": {
+   "text": "Щодо питань про доступне паркування в Аеропорту Відня телефонуйте +43-1-7007-0 або скористайтеся контактною формою.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-assistance-apron-transfer": {
+   "text": "Служба перевезення пероном Аеропорту Відня використовує спеціально обладнані мікроавтобуси, щоб перевозити пасажирів з обмеженою мобільністю між терміналами або між терміналом і літаком.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-assistance-short-waits": {
+   "text": "Аеропорт Відня гарантує пасажирам з обмеженою мобільністю коротший час очікування на реєстрації, огляді безпеки та біля виходу на посадку.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-assistance-wait-standards": {
+   "text": "Для попередньо зареєстрованих пасажирів PRM, які вилітають з аеропорту Відня, 80% чекають щонайбільше 10 хвилин, і всіх забирають протягом 30 хвилин; для незареєстрованих пасажирів усіх забирають протягом 45 хвилин.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-assistance-provider": {
+   "text": "Flughafen Wien AG доручила VIAS надавати допомогу PRM в аеропорту Відня згідно з Регламентом ЄС (EC) 1107/2006, який покладає на аеропорти відповідальність за цю допомогу.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-assistance-mobility-aids": {
+   "text": "В аеропорту Відня засоби пересування, як-от електричні інвалідні візки, обслуговують на землі, якщо про це повідомлено за 48 годин заздалегідь і якщо це дозволяють правила щодо простору та небезпечних вантажів; пошкоджені або втрачені засоби тимчасово замінюють.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-assistance-sign-language": {
+   "text": "Глухих пасажирів в аеропорту Відня супроводжують на прохання, і персонал на стійці мобільності навчений жестової мови.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-assistance-aira-app": {
+   "text": "Сліпі пасажири та пасажири зі слабким зором можуть безкоштовно користуватися застосунком Aira в аеропорту Відня, щоб зв’язатися з навченим візуальним перекладачем через камеру свого телефону (англійська, французька та іспанська; iOS і Android).",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-assistance-sunflower": {
+   "text": "Продукти Hidden Disabilities Sunflower доступні на сервісних стійках аеропорту Відня в Терміналі 1, Терміналі 3, рівень 0, і Терміналі 3, рівень 1, з 05:30 до 22:15; Sunflower не дає швидкого проходу, доступу до лаунжу або пріоритету PRM.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-assistance-prm-family-security": {
+   "text": "В аеропорту Відня є окремий вхід для PRM і сімей до контролю безпеки в Терміналі 1, а також широкий доступний вхід для PRM і сімей на контролі посадкових талонів у Терміналі 3.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-assistance-accessible-kiosks": {
+   "text": "Кожен 10-й кіоск самообслуговування для реєстрації в аеропорту Відня нижчий і до нього можна під’їхати збоку користувачам інвалідних візків.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-assistance-accessible-transport": {
+   "text": "Поїзди CAT (City Airport Train) мають входи на рівні землі, широкі проходи та спеціальні зони для PRM, а автобуси Vienna Airport Lines і Postbus мають пандуси або підйомники для інвалідних візків та місця для інвалідних візків.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-baggage-storage-location-hours": {
+   "text": "Послуга камери зберігання багажу, Safe & Cloakroom аеропорту Відня знаходиться в терміналі 3 і працює щодня з 5:30 ранку до 11:30 вечора.",
+   "translator": "glm-5.3-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-baggage-storage-prices": {
+   "text": "Зберігання багажу у Віденському аеропорту коштує за календарний день: €5.00 за одиницю ручної поклажі, €10.00 за одиницю зареєстрованого багажу, €8.00 за сейф і €3.00 за одиницю одягу (наприклад, пальто, взуття, шарф, капелюх).",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-baggage-storage-duration": {
+   "text": "Багаж можна зберігати у службі зберігання багажу Віденського аеропорту до 12 місяців; запити надсилайте на services@viennaairport.com.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-baggage-storage-counters-guide": {
+   "text": "Згідно з путівником Віденського аеропорту, зберігання багажу доступне на стійці в Терміналах 1 і 3.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-baggage-large-luggage-storage": {
+   "text": "Великий багаж можна зберігати у Віденському аеропорту в Центрі обслуговування багажу в Терміналі 1 або на стійці негабаритного багажу в Терміналі 3.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-baggage-bulky-baggage": {
+   "text": "Негабаритні предмети, такі як дошки для серфінгу, гольф-клуби, велосипеди або музичні інструменти, здаються на стійках великого багажу в Терміналі 1 і Терміналі 3 Віденського аеропорту після отримання бирки на реєстрації та сплати будь-якого збору авіакомпанії.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-baggage-large-baggage-counter-hours": {
+   "text": "Стійки великого багажу в Терміналі 1 і Терміналі 3 Віденського аеропорту відкриті 24 години на добу, 7 днів на тиждень; велосипедні коробки коштують €40.00 (або €49.00 за 'carton plus'), резервування не потрібне.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-baggage-wrapping": {
+   "text": "Пакування багажу в аеропорту Відня доступне в обох багажних куточках у Терміналі 1 та на стійці Airport Services у Терміналі 3 (Виліт): €15 за ручну поклажу, €20 за зареєстрований багаж, €30 за предмети XL.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-baggage-porter": {
+   "text": "Послуга носія в аеропорту Відня коштує €69 онлайн (3 сумки включено) або €89 на стійці Airport Services, плюс €6 за кожну додаткову сумку; запити електронною поштою необхідно надсилати на services@viennaairport.com щонайменше за 72 години до вильоту.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-baggage-trolleys": {
+   "text": "Самообслуговувані візки для багажу в аеропорту Відня потребують застави монетою (€1, €0.50, CZK 5, HUF 100, CHF 1 або US 25 центів), яка повертається при поверненні візка.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-baggage-not-arrived": {
+   "text": "Якщо ваш зареєстрований багаж не прибув до аеропорту Відня, зверніться до організації, яка обробляє багаж для вашої авіакомпанії; на сторінці 'Baggage not arrived' перелічено, яка з них стосується кожної авіакомпанії.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-baggage-austrian-arrival-services": {
+   "text": "Служби прибуття Austrian Airlines в аеропорту Відня обробляють відсутній багаж для рейсів Austrian: електронна пошта arrival.services.vie@austrian.com, зазначені години з 05:00 до 00:00 (опівночі), а також austrian.com/gepaeck.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-baggage-lost-in-flight-airline": {
+   "text": "Якщо ваш зареєстрований багаж втрачено на рейсі до Відня, зверніться до вашої авіакомпанії; бюро знахідок аеропорту Відня обробляє предмети, загублені в терміналах, на території, в CAT та в салонах літаків, що прибувають.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-baggage-checked-not-allowed": {
+   "text": "Вибухові, легкозаймисті, корозійні або магнітні речовини не дозволяється перевозити в зареєстрованому багажі в аеропорту Відня.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-baggage-packing-tips": {
+   "text": "Аеропорт Відня радить підписувати валізи ім'ям та адресою, тримати цінні речі, важливі документи та ліки в ручній поклажі, замикати валізи та знімати старі бирки з попередніх поїздок.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-baggage-allowance-airline": {
+   "text": "Норму багажу в аеропорту Відня встановлює ваша авіакомпанія та тариф квитка, і вона зазначена у вашому квитку або підтвердженні бронювання; кожна авіакомпанія встановлює максимальну вагу та розмір.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-general-terminals": {
+   "text": "Аеропорт Відня (VIE) має три термінали: Термінал 1, Термінал 1A і Термінал 3. Ваша авіакомпанія визначає, в якому терміналі ви реєструєтеся.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-general-terminal-gates": {
+   "text": "В аеропорту Відня Термінал 1 веде до виходів B, C і D, а Термінал 3 веде до виходів F і G.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-general-arrival-time-standard": {
+   "text": "Аеропорт Відня просить пасажирів прибувати за 2 години до вильоту для внутрішніх рейсів і для міжнародних рейсів із часом польоту до 6 годин.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-general-arrival-time-long-haul": {
+   "text": "Аеропорт Відня просить пасажирів прибувати за 3 години до вильоту для міжнародних рейсів тривалістю 6 годин або більше, а також для рейсів до Тель-Авіва, Нью-Йорка і Торонто.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-general-holiday-checkin-delays": {
+   "text": "В аеропорту Відня реєстрація може тривати довше, ніж зазвичай, у завантажені періоди подорожей навколо державних свят і шкільних канікул, тому мандрівникам слід залишати достатньо часу на реєстрацію, здавання багажу та інші формальності.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-general-online-checkin": {
+   "text": "Для рейсів з аеропорту Відня ви можете зареєструватися онлайн на вебсайті вашої авіакомпанії, залежно від авіакомпанії — до 48 годин до вильоту.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-general-boarding-pass-qr": {
+   "text": "Після онлайн-реєстрації на рейс з аеропорту Відня ви отримуєте посадковий талон у вигляді QR-коду, який можна сканувати, електронною поштою або SMS (або можете його роздрукувати); ви скануєте його на пункті контролю безпеки, і він знову знадобиться вам біля виходу на посадку.",
+   "translator": "glm-5.3-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-general-self-checkin-kiosks": {
+   "text": "Автомати самостійної реєстрації в Терміналі 1 і Терміналі 3 аеропорту Відня друкують посадкові талони та багажні бирки; ви можете ідентифікувати себе за допомогою кредитної картки або картки часто літаючого пасажира, вашого прізвища, вашого коду бронювання або сканування вашого паспорта.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-general-checkin-counter": {
+   "text": "В аеропорту Відня стійка реєстрації для вашого рейсу та авіакомпанії показана на екранах у залі вильоту до 3 годин до вильоту. Майте напоготові паспорт, можливо, ваш квиток із номером рейсу та чинну візу, якщо потрібно.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-general-checkin-counter-hours": {
+   "text": "Години роботи стійок реєстрації в аеропорту Відня різняться залежно від авіакомпанії та пункту призначення; за подробицями звертайтеся до вашої авіакомпанії.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-general-bag-drop-options": {
+   "text": "В аеропорту Відня ви можете здати зареєстрований багаж за допомогою автоматів самостійної реєстрації або на стійці реєстрації авіакомпанії з персоналом.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-general-late-night-checkin": {
+   "text": "Деякі авіакомпанії пропонують у аеропорту Відня пізню нічну реєстрацію, що дозволяє вам зареєструватися та здати багаж напередодні вашого рейсу і прямого дня подорожі пройти до контролю безпеки; запитайте у вашої авіакомпанії про час і умови.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-general-free-wifi": {
+   "text": "Аеропорт Відня пропонує безкоштовний доступ до інтернету через WLAN / Wi-Fi для всіх.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-general-wifi-restaurants": {
+   "text": "Wi-Fi аеропорту Відня можна користуватися в усіх ресторанах аеропорту, цілодобово та безкоштовно.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-general-service-counters": {
+   "text": "В аеропорту Відня є дві стійки Airport Service на рівні вильотів (Термінал 1 і Термінал 3) та одна в залі прибуття, де працівники надають пасажирам поради й допомогу та можна забронювати послуги аеропорту.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-general-service-counter-levels": {
+   "text": "Стійки обслуговування аеропорту Відня розташовані в Терміналі 1 (вильоти, рівень 1) і Терміналі 3 (прибуття, рівень 0, і вильоти, рівень 1).",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-general-service-email": {
+   "text": "Запити щодо обслуговування до аеропорту Відня можна надсилати електронною поштою на services@viennaairport.com.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-general-contact-center": {
+   "text": "Контактний центр аеропорту Відень та лінія інформації про рейси: +43-1-7007-0, доступні з 6 ранку до 10 вечора; там відповідають на запитання про ваш рейс.",
+   "translator": "glm-5.3-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-general-emergency-numbers": {
+   "text": "Номери екстрених служб аеропорту Відня: пожежна служба +43-1-7007-122, поліція +43-1-7007-133, швидка допомога +43-1-7007-144.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-general-gate-display": {
+   "text": "В аеропорту Відня ваш вихід на посадку відображається на моніторах інформації про рейси та на вебсайті щонайменше за 70 хвилин до вильоту.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-general-transit-area-access": {
+   "text": "В аеропорту Відень доступ до зони після перевірки посадкового талона вимагає дійсного посадкового талона; відвідування гейтів не дозволяється, за винятком батьків для супроводу (зареєстрованих в авіакомпанії), постачальників магазинів і персоналу з дійсним посвідченням особи.",
+   "translator": "glm-5.3-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-general-transfer-shuttle": {
+   "text": "Безкоштовний автобус-шатл для пересадки у аеропорту Відня курсує між пірсами C/D та пірсами F/G щодня з 5:30 ранку до 11:30 вечора приблизно кожні 10 хвилин, час у дорозі — близько 4 хвилин.",
+   "translator": "glm-5.3-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-security-liquids-2000ml": {
+   "text": "На огляді безпеки в аеропорту Відня рідини в контейнерах об'ємом до 2000 мл та електричні/електронні пристрої можуть залишатися у вашій ручній поклажі.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-security-personal-items": {
+   "text": "На огляді безпеки в аеропорту Відня особисті речі, які ви носите з собою (наприклад, ключі, гаманець), кладуть у вашу ручну поклажу, а верхній одяг, як-от куртки та шарфи, кладуть під ручну поклажу в лоток.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-security-thermos": {
+   "text": "Термоси повинні бути порожніми під час пред'явлення на огляді безпеки в аеропорту Відня; після цього їх можна знову наповнити.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-security-fragile-items": {
+   "text": "Повідомте співробітників служби безпеки аеропорту Відня про крихкі предмети, як-от музичні інструменти або аналогові плівки, щоб їх могли перевірити належним чином.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-security-metal-detector": {
+   "text": "Усі пасажири на огляді безпеки в аеропорту Відня проходять через рамку металошукача, і за потреби їх перевіряють додатково; люди з кардіостимуляторами повинні звернутися до персоналу пункту огляду.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-security-xray-explosives": {
+   "text": "На огляді безпеки в аеропорту Відня ручну поклажу, рідини, електронні пристрої та такі предмети, як дитячі візки, просвічують рентгеном, а пасажирів і багаж у будь-який момент можуть перевірити на вибухові речовини.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-security-large-liquids": {
+   "text": "Усі рідини перевіряють на огляді безпеки в аеропорту Відня; перевезення великої кількості рідин підвищує ймовірність додаткової перевірки, а отже, й затримок.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-security-spreadable-food": {
+   "text": "Згідно з переліком заборонених предметів Віденського аеропорту, тверду ковбасу дозволено в ручній поклажі, але ковбасу, що намазується, лише в контейнерах об'ємом до 100 мл у пластиковому пакеті об'ємом 1 літр.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-security-allowed-examples": {
+   "text": "Список заборонених предметів аеропорту Відень дозволяє брати в ручну поклажу: одноразові бритви, парасолі, тверду їжу, тверду помаду, фени, порожні пляшки, засоби для ходьби, тверді ліки та торт «Захер»; леза для бритв заборонені в ручній поклажі.",
+   "translator": "glm-5.3-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-security-batteries-matches": {
+   "text": "Згідно з Віденським аеропортом, звичайні та акумуляторні (літій-іонні) батареї, як у телефонах і камерах, дозволені; сірники дозволені в ручній поклажі, але аварійні запальнички заборонені в поклажі.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-security-national-ban": {
+   "text": "Відповідно до Закону про авіаційну безпеку Австрії, зброя, боєприпаси, військові матеріали, а також стрілецькі та вибухові пристрої всіх видів заборонені у Віденському аеропорту; якщо їх виявлено в ручній поклажі або зареєстрованій поклажі, необхідно негайно повідомити поліцію.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-security-eu-lists": {
+   "text": "Предмети, які не можна перевозити в ручній поклажі або зареєстрованій поклажі у Віденському аеропорту, перелічені в Додатках 4-C і 5-B Регламенту ЄС 2015/1998, доступних як PDF-файли на сторінці заборонених предметів Віденського аеропорту.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-security-not-listed-items": {
+   "text": "У Віденському аеропорту предмети та рідини, яких немає в опублікованому переліку або які перевищують зазначені обмеження, все одно можуть бути класифіковані як заборонені з міркувань безпеки та відхилені на контрольно-пропускному пункті.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-security-prohibited-item-options": {
+   "text": "Якщо на контролі безпеки Віденського аеропорту виявлено заборонений предмет, VIAS може допомогти вам здати його в багаж пізніше, зберегти його на складі або відправити поштою (макс. конверт A4) на адресу за вашим вибором; стягуються додаткові витрати, а стійки служби безпеки розташовані на контрольно-пропускних пунктах у Терміналі 1 і Терміналі 3.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-security-purchases-on-board": {
+   "text": "Покупки, закуски та напої, придбані в аеропорту Відня після перевірки посадкового талона та безпеки, можна взяти на борт додатково до ручної поклажі; рідини безмитної торгівлі, як-от парфуми та алкогольні напої, пакують у марковані пластикові пакети на касі.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-security-ombudsman": {
+   "text": "Незалежна служба омбудсмена з питань безпеки аеропорту Відня розглядає пропозиції, скарги та запитання лише щодо перевірок безпеки електронною поштою на ombudsstelle-sicherheit@viennaairport.com.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-security-id-required": {
+   "text": "Вилітаючи з аеропорту Відня, навіть у межах Шенгенської зони та ЄС, ви повинні мати паспорт або дійсне посвідчення особи; посвідчення водія не є дійсним проїзним документом.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-security-passport-control-transfer": {
+   "text": "В аеропорту Відня паспортний контроль потрібен під час пересадки з шенгенського аеропорту до нешенгенського пункту призначення або навпаки; зазвичай він не потрібен, якщо обидва аеропорти розташовані в Шенгені, або якщо обидва розташовані поза Шенгеном і ви залишаєтеся в транзитній зоні.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-security-ees-what": {
+   "text": "Система в'їзду/виїзду ЄС (EES) в аеропорту Відня цифрово реєструє громадян країн, що не входять до ЄС, на зовнішніх кордонах Шенгену, збираючи біометричні дані, як-от відбитки пальців і зображення обличчя, і поступово замінюючи проставлення штампів у паспорті; вона стосується власників віз для короткострокового перебування (C) і громадян третіх країн, звільнених від візового режиму.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-security-ees-tips": {
+   "text": "На прикордонному контролі в аеропорту Відня мандрівникам, яким потрібна EES, віком від 12 років, слід користуватися системами самостійної попередньої реєстрації там, де вони доступні, а громадяни ЄС віком від 14 років можуть користуватися автоматизованим паспортним контролем там, де він доступний; для громадян ЄС процес не змінився.",
+   "translator": "glm-5.3-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-security-cash-declaration": {
+   "text": "В'їжджаючи до ЄС або виїжджаючи з нього через аеропорт Відня з сумою понад €10,000 готівкою або еквівалентом (наприклад, дорожні чеки, золото), ви повинні задекларувати це на митниці; бланки доступні на митних стійках або в митному офісі.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-security-customs-office": {
+   "text": "Митний офіс в аеропорту Відня розташований у залі прибуття на рівні 0 і надає інформацію про правила подорожей, імпорту та експорту.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-services-pharmacy": {
+   "text": "Аптека в аеропорту Відня розташована в Терміналі 1, рівень 1, у коридорі аркади; телефон +43 1 7007-35305.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-services-medical-centre": {
+   "text": "Медичний центр в аркаді Терміналу 1 аеропорту Відня укомплектований персоналом за потреби для гострих і невідкладних випадків, а невідкладну допомогу надає Рятувальна служба аеропорту Відня.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-services-emergency-doctor": {
+   "text": "В аеропорту Відня цілодобово доступна швидка допомога з лікарем невідкладної допомоги та двома парамедиками; зв’яжіться з медичною командою за номером +43 1 7007-22245 або medical-center@viennaairport.com.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-services-defibrillators": {
+   "text": "В аеропорту Відня для надзвичайних ситуацій доступно багато автоматичних зовнішніх дефібриляторів (пристроїв AED).",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-services-health-center": {
+   "text": "Центр здоров’я аеропорту Відня (Office Park 3, будівля 2, 4-й поверх; +43 1 7007-24900) працює в понеділок і вівторок 08:00-14:00, у середу 08:00-18:30 і в четвер 08:00-19:00, а з п’ятниці по неділю зачинений; він також пропонує вакцинацію.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-services-dentist": {
+   "text": "Стоматологічна практика розташована в Центрі здоров’я аеропорту Відня, Office Park 3, будівля 2, 4-й поверх; телефон +43 1 700 73 45 10.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-services-atm-cards": {
+   "text": "Банкомати аеропорту Відня приймають картки, зокрема Maestro, Visa, Mastercard, Cirrus, Diners Club, American Express, JCB, UnionPay і VPay.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-services-currency-exchange": {
+   "text": "Стійки обміну валют Interchange у аеропорту Відня знаходяться в публічній зоні (зона прибуття, Термінал 1 і Термінал 3), а також після контролю безпеки біля виходів D і G.",
+   "translator": "glm-5.3-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-services-vat-refund": {
+   "text": "Нерезиденти ЄС у Віденському аеропорту можуть отримати відшкодування ПДВ (мінімум €75.01 за рахунком): підтвердьте експорт товарів через DEV Wi-Fi на телефоні або в самообслуговуваному кіоску DEV, потім отримайте відшкодування готівкою в Interchange або на кредитну картку.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-services-food-overview": {
+   "text": "У Віденському аеропорту є ресторани та кафе як у громадській зоні, так і після контролю безпеки — від австрійської кухні до міжнародної класики, фастфуду та вишуканих страв.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-services-food-public-area": {
+   "text": "У громадській зоні прибуття Віденського аеропорту, відкритій без посадкового талона, ви можете знайти, наприклад, Billa Corso (самообслуговування гарячих страв і салат-бар), Burger King, Starbucks, Costa Coffee та Wiener Würstelstand.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-services-prayer-room": {
+   "text": "Молитовна кімната в Терміналі 3 Віденського аеропорту (рівень 2) відкрита для публіки цілодобово та для представників усіх релігій; інші молитовні кімнати, доступні лише з посадковим талоном, розташовані в Терміналі 3 на рівні 3 (нешенгенська зона) та в Plaza.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-services-chaplaincy": {
+   "text": "Офіс аеропортового капеланства в Терміналі 3 Віденського аеропорту (рівень 2) відкритий з понеділка по суботу 10:00-13:00 та в неділю 07:30-09:30; католицька недільна меса проводиться о 08:00 в Терміналі 3, рівень 2.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-services-baby-changing": {
+   "text": "Пеленальні столики в аеропорту Відня є майже в усіх туалетах для людей з обмеженою мобільністю та сімейних туалетах, а також у великих туалетах, наприклад у залі видачі багажу, залі прибуття та зоні магазинів і ресторанів біля входу до виходів F і G.",
+   "translator": "glm-5.3-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-services-family-washrooms": {
+   "text": "У Віденському аеропорту є 46 безбар'єрних вбиралень для пасажирів з обмеженою рухливістю та сімей у всіх терміналах, обладнаних столиками для сповивання та кнопками екстреного виклику.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-services-free-strollers": {
+   "text": "Віденський аеропорт безкоштовно позичає дитячі візочки від контролю безпеки до виходу на посадку: на стійках для негабаритного багажу в Терміналі 1 і Терміналі 3, одразу після контролю безпеки біля виходів F, на G04 та перед G16 і G32, після паспортного контролю біля виходів D, і поруч із Relay біля виходів C.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-services-kids-zones": {
+   "text": "У Віденському аеропорту є безкоштовні дитячі зони в Entertainment Gate на F03 (близько 70 м², вік 0-10), біля виходу C42 (вік 2-10) і на D31-36 (вік 2-10).",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-services-smoking-areas": {
+   "text": "Місця для куріння у Віденському аеропорту після контролю безпеки: у Vienna Lounge (виходи C/D), праворуч на шляху до виходів C, на F34 і F35, і одразу після G16 і G32.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-services-lost-property-report": {
+   "text": "Якщо ви щось загубили в терміналах Віденського аеропорту, на території аеропорту, в City Airport Train (CAT) або в літаку, що прибуває, подайте заяву про загублене майно через онлайн-форму; Contact Center не надає інформації про загублені речі телефоном.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-services-lost-property-hours": {
+   "text": "Бюро знахідок Віденського аеропорту працює з понеділка по неділю, 05:30-23:00; знайдені речі видають на Airport Service Counter у залі прибуття, Термінал 3 / Рівень 0, за підтвердженням про загублене майно та дійсним посвідченням особи з фотографією.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-services-lost-property-fees": {
+   "text": "Плата за загублене майно у Віденському аеропорту становить від безкоштовно (напр., банківські картки, ліки) до €30 (ноутбук, планшет), плюс €0.50 за день з 8-го дня (макс. €15); оплата лише карткою або онлайн.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-services-lost-property-retention": {
+   "text": "Віденський аеропорт зберігає загублені речі, що не псуються, вартістю понад €100 протягом 12 місяців, а всі інші речі — протягом 6 місяців.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-services-lost-on-departing-flight": {
+   "text": "Речі, залишені в літаку, що вилетів з Відня, не обробляє бюро знахідок Віденського аеропорту; звертайтеся до аеропорту призначення або вашої авіакомпанії.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-services-lounges": {
+   "text": "У Віденському аеропорту є SKY Lounge у Терміналі 3 та VIENNA Lounge у Терміналі 1, які можна забронювати через VIE-Shop.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-transit-s7": {
+   "text": "Приміський поїзд S7 від Wien Mitte до Віденського аеропорту: 25 хвилин, кожні 30 хвилин із додатковими поїздами в години пік; квитки від €4.10, включно з усією мережею громадського транспорту Відня.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-transit-railjet": {
+   "text": "ÖBB Railjet від Wien Hauptbahnhof (Центральний вокзал Відня) до Віденського аеропорту: 15 хвилин, кожні 30 хвилин; квитки від €4.10.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-transit-vab2": {
+   "text": "Автобус Віденського аеропорту VAB2 від Morzinplatz/Schwedenplatz до Віденського аеропорту: близько 20 хвилин, цілодобово.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-transit-vab1": {
+   "text": "Автобус Віденського аеропорту VAB1 від Westbahnhof через Hauptbahnhof до Віденського аеропорту: близько 40 хвилин, кожні пів години.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-transport-cat-coaches": {
+   "text": "City Airport Train (CAT) між Віденським аеропортом і Wien Mitte тимчасово працює з преміальними автобусами замість поїздів.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-transport-cat-journey": {
+   "text": "CAT курсує без зупинок між Віденським аеропортом і Wien Mitte (Landstraße, на лініях метро U3/U4) за 21 хвилину.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-transport-cat-frequency": {
+   "text": "CAT з аеропорту Відня курсує кожні 12 хвилин між 7 ранку та 7 вечора, а в інший час — кожні 15 хвилин.",
+   "translator": "glm-5.3-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-transport-cat-hours": {
+   "text": "CAT курсує щодня між 05:30 та 23:37; у розкладі вказано перший відправлення з аеропорту о 06:10 та останній о 23:37, а перший з Wien Mitte о 05:30 та останній о 23:07.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-transport-cat-fares": {
+   "text": "Вартість проїзду CAT між аеропортом Відня та Wien Mitte становить €14.90 в один бік і €24.90 туди й назад; «CAT by bus» наразі дає 20% знижки на квитки, куплені онлайн.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-transport-cat-tickets": {
+   "text": "Квитки CAT можна купити онлайн, у продавців CAT або в квиткових автоматах, а також на спеціальній стійці CAT у залі прибуття аеропорту Відня.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-transport-cat-wien-mitte": {
+   "text": "Зупинка CAT на Wien Mitte розташована приблизно за 10 хвилин пішки від собору Святого Стефана та сполучається з трамваєм, метро, автобусом і таксі.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-transport-cat-wifi": {
+   "text": "У вагонах CAT є безкоштовний Wi-Fi, е-газети, розетки та USB-порти.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-transport-s7": {
+   "text": "Приміський поїзд S7 (Schnellbahn) курсує від аеропорту Відня до Wien Mitte за 25 хвилин, кожні 30 хвилин, з додатковими поїздами в години пік.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-transport-railjet-hbf": {
+   "text": "ÖBB Railjet курсує з аеропорту Відня до Wien Hauptbahnhof (Центральний вокзал Відня) за 15 хвилин, кожні 30 хвилин, і прямує далі безпосередньо до St. Pölten, Linz, Salzburg, Innsbruck, Bregenz і Graz.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-transport-rail-fare": {
+   "text": "Вартість проїзду потягом з аеропорту Відня до Wien Mitte або Wien Hauptbahnhof починається від €4.10, включаючи проїзд усією мережею громадського транспорту Відня.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-transport-obb-tickets": {
+   "text": "Каса ÖBB розташована в залі прибуття аеропорту Відня, а квиткові автомати — у залі прибуття, у переходах до платформ і на платформах.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-transport-platform-access": {
+   "text": "До залізничних платформ в аеропорту Відня можна дістатися безпосередньо із залу прибуття коротким, безбар'єрним і захищеним від погоди маршрутом; платформи ÖBB і CAT розташовані на рівні U2, на два поверхи нижче рівня вулиці.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-transport-vab-lines": {
+   "text": "Лінії автобусів аеропорту Відня: VAB1 до Westbahnhof через Hauptbahnhof (40 хв), VAB2 до Morzinplatz/Schwedenplatz (20 хв), VAB3 до Donauzentrum через VIC (40 хв), VAB4 до Karlsplatz (25 хв), VAB5 до Praterstern (30 хв).",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-transport-vab-city-24h": {
+   "text": "Автобус аеропорту Відня дістається центру Відня (Morzinplatz/Schwedenplatz) цілодобово приблизно за 20 хвилин, із півгодинними сполученнями від Westbahnhof і Hauptbahnhof.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-transport-bus-stops": {
+   "text": "Автобусні платформи для автобусів аеропорту Відня та регіональних автобусів, а також стоянки таксі розташовані на рівні 0 (рівень прибуття, рівень вулиці).",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-transport-international-buses": {
+   "text": "Міжнародні автобуси з аеропорту Відня (FlixBus, RegioJet, Slovak Lines) прямують до таких міст, як Bratislava, Budapest, Prague, Brno, Munich і Zagreb.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-transport-taxi-rank": {
+   "text": "Для таксі або лімузина з аеропорту Відня користуйтеся лише стоянкою таксі безпосередньо перед залою прибуття або стійками «City Transfer» у залі прибуття.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-transport-taxi-touts": {
+   "text": "Аеропорт Відня радить не приймати пропозиції таксі від людей, які підходять до вас у залі прибуття; це несанкціоноване схиляння, часто без ліцензії на діяльність.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-transport-taxi-companies": {
+   "text": "Компанії таксі та лімузинів в аеропорту Відня: Airport Driver +43-1-22822, ATS Airport Transfer Service +43-1-7007-35905, Flughafentaxi ttc +43-1-7007-33141 і 40100 +43-1-40100.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "vie-transport-drop-off-ramp": {
+   "text": "На виїзному пандусі аеропорту Відня кожен транспортний засіб отримує 10 хвилин безкоштовної зупинки один раз на день; з другого в'їзду стягується €2.90 за 15 хвилин.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  }
+ }
+}

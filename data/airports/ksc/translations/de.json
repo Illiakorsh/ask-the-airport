@@ -1,0 +1,118 @@
+{
+ "lang": "de",
+ "from": "en",
+ "method": "machine translation, verified by back-translation (gpt-oss-120b) and a meaning check (glm-5.3-flash); numbers, times, prices and codes must match exactly",
+ "generated_at": "2026-11-28",
+ "facts": {
+  "ksc-assistance-right": {
+   "text": "Passagiere mit eingeschränkter Mobilität, Passagiere, die sich nicht selbst fortbewegen können, und Passagiere mit einer Seh- oder Hörbehinderung haben am Flughafen Košice nach der EU-Verordnung 1107/2006 Anspruch auf kostenlose Unterstützung.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "ksc-assistance-how-to-request": {
+   "text": "Um Unterstützung zu erhalten, informieren Sie Ihre Fluggesellschaft mindestens 48 Stunden vor dem Abflug: bei der Buchung, über das Callcenter der Fluggesellschaft oder über Ihr Reisebüro.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "ksc-assistance-at-airport": {
+   "text": "Wenn Sie am Flughafen Košice ankommen, wenden Sie sich an das Check-in-Personal: Es hilft Ihnen bei allen Formalitäten bis zum Boarding und stellt Ihnen auf Anfrage nach dem Check-in einen kostenlosen Rollstuhl zur Verfügung und bringt Sie zum Flugzeug.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "ksc-assistance-contact-point": {
+   "text": "Der Flughafen Košice nennt keine separate Telefonnummer für Unterstützung; die Kontaktstelle für Unterstützung ist das Check-in-Personal.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "ksc-assistance-barrier-free": {
+   "text": "Der Flughafen ist vom Parkplatz bis zum Flugzeugausgang barrierefrei; neben dem Gebäude im Parkplatz P2 gibt es drei Parkplätze für Menschen mit Behinderung, angepasste Toiletten sind gekennzeichnet, und das Personal verleiht auf Anfrage Rollstühle.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "ksc-assistance-medical-aids": {
+   "text": "Medizinische Hilfsmittel wie Krücken können an Bord mitgenommen werden und müssen nicht deklariert werden.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "ksc-general-lost-found": {
+   "text": "Fundbüro am Flughafen Košice: lostandfound@airportkosice.sk, Telefon +421 55 6832 360 oder +421 918 111 750.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "ksc-general-ticket-sales": {
+   "text": "Die Ticketverkaufsstelle des Flughafens: salespoint@airportkosice.sk, Telefon +421 55 6832 398.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "ksc-general-parking-complaints": {
+   "text": "Fragen zum Parken gehen an parking@airportkosice.sk; Beschwerden gehen an staznosti@airportkosice.sk.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "ksc-general-address": {
+   "text": "Die Postanschrift des Flughafens ist Letisko Košice - Airport Košice, a.s., Letisko Košice, 041 75 Košice.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "ksc-security-mandatory": {
+   "text": "Jeder Passagier muss vor dem Einsteigen die Sicherheitskontrolle durchlaufen; ein Passagier, der sie verweigert, wird nicht zum Flug zugelassen und erhält keine Rückerstattung (Slowakisches Luftfahrtgesetz 143/1998, Abschnitt 36).",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "ksc-transit-bus-23": {
+   "text": "Die Stadtbuslinie 23 fährt vom Staničné námestie (dem Platz am Hauptbahnhof Košice) über Nám. osloboditeľov im Stadtzentrum zur Flughafenhaltestelle Letisko; an Werktagen fährt der erste Bus vom Staničné námestie um 03:58 ab und der letzte um 21:28, mit Abfahrten um :03 und :33 nach der vollen Stunde zwischen 09:03 und 16:33.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "ksc-transit-bus-23-centre": {
+   "text": "Von der Haltestelle Nám. osloboditeľov im Stadtzentrum fährt die Buslinie 23 Richtung Letisko (Flughafen) an Werktagen von 04:01 bis 21:31 ab, um :06 und :36 nach der vollen Stunde zwischen 09:06 und 16:36.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "ksc-transit-bus-23-return": {
+   "text": "Die Buslinie 23 fährt von der Flughafenhaltestelle Letisko zurück zum Staničné námestie (Bahnhof) an Werktagen von 05:07 bis 22:07 ab.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "ksc-transit-night-n3": {
+   "text": "Der Nachtbus N3 hält an der Letisko (Flughafen) nur in Richtung Stadt (Staničné námestie) und fährt um 23:23 und 23:53 täglich von der Letisko ab; in Richtung von der Stadt hält er nicht an der Letisko.",
+   "translator": "glm-5.3-flash",
+   "checked": "back-translation + number check"
+  },
+  "ksc-transit-fare-apps": {
+   "text": "Virtuelle (mobile) DPMK-Fahrkarten können in den Apps ANTIK SmartWay, HOPIN und UBIAN gekauft werden.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "ksc-transit-fare-discount-ends": {
+   "text": "Ein zeitlich begrenztes Halbpreis-Angebot für Basis-Fahrkarten für 30 Minuten, 60 Minuten, 24 Stunden, 3 Tage und 30 Tage im Stadtverkehr von Košice endet am 30. November 2026, danach gelten wieder die ursprünglichen Preise; die Preise der SMS-Tickets ändern sich nicht.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "ksc-transport-road": {
+   "text": "Der Flughafen Košice liegt im Gebiet Košice-Barca; mit dem Auto erreicht man ihn über die Straßen E571 und E58 und verlässt sie an der Ausfahrt, die mit dem Flughafen ausgeschildert ist.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "ksc-transport-parking": {
+   "text": "Kurzzeitparken ist in den Parkplätzen P1 und P2; Langzeitparken ist in P3.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "ksc-transport-bus-23": {
+   "text": "Der Stadtbus 23 verbindet den Flughafen mit dem Stadtzentrum, dem Hauptbahnhof und dem Busbahnhof; die Fahrt dauert etwa 20 Minuten, und die Haltestelle am Flughafen heißt \"Letisko\".",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "ksc-transport-bolt": {
+   "text": "Bolt ist ein offizieller Partner des Flughafens: Man bestellt ein Auto in der Bolt-App, und Bolt-Autos warten im Parkplatz P1 vor dem Terminal.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "ksc-transport-benze": {
+   "text": "BENZE Transfer ist ein offizieller Transferpartner: Ein Auto vom Flughafen ins Stadtzentrum kostet 25 EUR und ein größerer Van (6+1 oder 8+1 Sitze) kostet 50 EUR; Kontakt transfer@benze.sk oder +421 940 645 645.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  }
+ }
+}

@@ -1,0 +1,128 @@
+{
+ "lang": "uk",
+ "from": "en",
+ "method": "machine translation, verified by back-translation (gpt-oss-120b) and a meaning check (glm-5.3-flash); numbers, times, prices and codes must match exactly",
+ "generated_at": "2026-11-28",
+ "facts": {
+  "ksc-assistance-right": {
+   "text": "Пасажири з обмеженою мобільністю, пасажири, які не можуть пересуватися самостійно, та пасажири з порушеннями зору чи слуху мають право на безкоштовну допомогу в аеропорту Кошице згідно з Регламентом ЄС 1107/2006.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "ksc-assistance-how-to-request": {
+   "text": "Щоб отримати допомогу, повідомте авіакомпанію щонайменше за 48 годин до вильоту: під час бронювання, через кол-центр авіакомпанії або через туристичне агентство.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "ksc-assistance-at-airport": {
+   "text": "Коли ви прибудете до аеропорту Кошице, зверніться до персоналу на реєстрації: вони допоможуть вам з усіма формальностями до посадки і, якщо ви попросите, безкоштовно нададуть інвалідний візок після реєстрації та довезуть вас до літака.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "ksc-assistance-contact-point": {
+   "text": "Аеропорт Кошице не вказує окремого телефону для допомоги; контактною точкою для допомоги є персонал на реєстрації.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "ksc-assistance-barrier-free": {
+   "text": "Аеропорт є безбар'єрним від парковки до виходу до літака; поруч із будівлею на парковці P2 є три паркувальні місця для людей з інвалідністю, адаптовані туалети позначені, а персонал надає інвалідні візки на прохання.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "ksc-assistance-medical-aids": {
+   "text": "Медичні засоби, як-от милиці, можна брати на борт, і їх не потрібно декларувати.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "ksc-general-lost-found": {
+   "text": "Бюро знахідок в аеропорту Кошице: lostandfound@airportkosice.sk, телефон +421 55 6832 360 або +421 918 111 750.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "ksc-general-ticket-sales": {
+   "text": "Пункт продажу квитків аеропорту: salespoint@airportkosice.sk, телефон +421 55 6832 398.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "ksc-general-parking-complaints": {
+   "text": "Питання щодо паркування надсилайте на parking@airportkosice.sk; скарги надсилайте на staznosti@airportkosice.sk.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "ksc-general-address": {
+   "text": "Поштова адреса аеропорту: Letisko Košice - Airport Košice, a.s., Letisko Košice, 041 75 Košice.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "ksc-security-mandatory": {
+   "text": "Кожен пасажир повинен пройти перевірку безпеки перед посадкою; пасажиру, який відмовиться від неї, не дозволять на рейс, і кошти не повернуть (Закон Словаччини про авіацію 143/1998, розділ 36).",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "ksc-transit-bus-23": {
+   "text": "Міський автобусний маршрут 23 курсує від Staničné námestie (площа біля головного залізничного вокзалу Кошице) через Nám. osloboditeľov у центрі міста до зупинки аеропорту Letisko; у робочі дні перший автобус відправляється від Staničné námestie о 03:58, а останній — о 21:28, з відправленнями о :03 та :33 хвилини кожної години між 09:03 та 16:33.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "ksc-transit-bus-23-centre": {
+   "text": "Від зупинки в центрі міста Nám. osloboditeľov автобусний маршрут 23 у напрямку Letisko (аеропорт) відправляється в робочі дні з 04:01 до 21:31, о :06 та :36 хвилини кожної години між 09:06 та 16:36.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "ksc-transit-bus-23-return": {
+   "text": "Автобусний маршрут 23 від зупинки аеропорту Letisko назад до Staničné námestie (залізничний вокзал) відправляється в робочі дні з 05:07 до 22:07.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "ksc-transit-night-n3": {
+   "text": "Нічний автобус N3 зупиняється на Letisko (аеропорт) лише в напрямку до міста (Staničné námestie), відправляючись від Letisko о 23:23 та 23:53 щодня; він не зупиняється на Letisko в напрямку з міста.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "ksc-transit-fare-single": {
+   "text": "Базовий пересадковий квиток для міського транспорту Кошице (зона T1) коштує 1.20 EUR на 30 хвилин або 1.40 EUR на 60 хвилин на папері, та 1.10 EUR / 1.30 EUR при купівлі в застосунку; базові квитки включають 2 одиниці багажу.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "ksc-transit-fare-where-to-buy": {
+   "text": "Квитки не можна купити у водія; в аеропорту є автомат для продажу квитків, а перед будівлею залізничного вокзалу — автомати для продажу квитків, і 60-хвилинний SMS-квиток (1.50 EUR) можна купити, надіславши порожнє текстове повідомлення на 1166 зі словацького мобільного номера та дочекавшись підтвердження перед посадкою.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "ksc-transit-fare-apps": {
+   "text": "Віртуальні (мобільні) квитки DPMK можна купити в застосунках ANTIK SmartWay, HOPIN і UBIAN.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "ksc-transit-fare-discount-ends": {
+   "text": "Тимчасова пропозиція половинної ціни на базові квитки на 30 хвилин, 60 хвилин, 24 години, 3 дні та 30 днів у міському транспорті Кошиць завершується 30 листопада 2026 року, після чого знову діють початкові ціни; ціни на SMS-квитки не змінюються.",
+   "translator": "glm-5.3-flash",
+   "checked": "back-translation + number check"
+  },
+  "ksc-transport-road": {
+   "text": "Аеропорт Кошице розташований у районі Кошице-Барца; автомобілем до нього можна дістатися дорогами E571 і E58 та з'їхати на з'їзді, позначеному для аеропорту.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "ksc-transport-parking": {
+   "text": "Короткострокове паркування — на паркінгах P1 і P2; довгострокове паркування — на P3.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "ksc-transport-bus-23": {
+   "text": "Міський автобус 23 сполучає аеропорт із центром міста, головним залізничним вокзалом і автовокзалом; поїздка триває близько 20 хвилин, а зупинка в аеропорту називається \"Letisko\".",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "ksc-transport-bolt": {
+   "text": "Bolt є офіційним партнером аеропорту: ви замовляєте автомобіль у застосунку Bolt, і автомобілі Bolt чекають на паркінгу P1 перед терміналом.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  },
+  "ksc-transport-benze": {
+   "text": "BENZE Transfer є офіційним партнером із трансферу: автомобіль від аеропорту до центру міста коштує 25 EUR, а більший мікроавтобус (6+1 або 8+1 місць) коштує 50 EUR; контакти transfer@benze.sk або +421 940 645 645.",
+   "translator": "deepseek-v4.1-flash",
+   "checked": "back-translation + number check"
+  }
+ }
+}
