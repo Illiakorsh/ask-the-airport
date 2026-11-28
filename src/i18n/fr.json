@@ -255,7 +255,9 @@
       "gate": "Où se trouve ma porte d'embarquement ?",
       "bag": "Où puis-je récupérer ma valise ?"
     },
-    "specialChars": "Lettres spéciales"
+    "specialChars": "Lettres spéciales",
+    "unclear": "Pas assez clair pour une traduction fiable",
+    "unclearHint": "Demandez à l'agent de vous montrer du doigt ou sur un plan."
   },
   "demo": {
     "title": "Contrôle de la démo",
@@ -266,9 +268,6 @@
     "loadSample": "Charger un billet d'exemple"
   },
   "route": {
-    "locating": "Recherche de l'itinéraire…",
-    "error": "Nous n'avons pas pu calculer d'itinéraire. Veuillez régler le temps vous-même.",
-    "denied": "La localisation est désactivée. Veuillez régler le temps vous-même.",
     "privacy": "Votre position est utilisée une seule fois pour calculer l'itinéraire et n'est pas enregistrée."
   },
   "lang": {
@@ -295,7 +294,6 @@
     "yours": "votre temps",
     "leaveAt": "Partez de chez vous à {time}",
     "checkTimetable": "Consultez les horaires",
-    "needLocation": "Utilisez votre position pour une estimation",
     "transitNote": "Nous n'avons pas de données d'horaires, nous ne pouvons donc pas dire combien de temps prennent les transports en commun. Consultez les horaires et choisissez votre temps de trajet ci-dessous. En attendant, nous comptons {min} min.",
     "manual": "Régler le temps vous-même",
     "useEstimate": "Utiliser l'estimation",
@@ -304,6 +302,23 @@
       "car": "Environ {min} min en voiture ({km} km), plus du temps pour la circulation et le stationnement.",
       "taxi": "Environ {min} min en voiture ({km} km), plus du temps pour la circulation et la dépose.",
       "walk": "{km} km à une allure de marche de 4,5 km/h."
+    },
+    "needOrigin": "Indiquez votre position ou votre point de départ pour une estimation",
+    "locating": "Recherche de votre position…",
+    "finding": "Recherche du lieu…",
+    "calculating": "Calcul de l'itinéraire…",
+    "retry": "Réessayer",
+    "from": "Ou : d'où partez-vous ?",
+    "fromPlaceholder": "Adresse ou ville",
+    "fromSubmit": "Utiliser ce lieu",
+    "fromFound": "Départ : {place}",
+    "err": {
+      "denied": "L'accès à la localisation est désactivé pour ce site. Saisissez votre point de départ ci-dessous ou réglez le temps vous-même.",
+      "unavailable": "Votre appareil n'a pas pu déterminer sa position pour le moment. Réessayez ou saisissez votre point de départ ci-dessous.",
+      "timeout": "La recherche de votre position a pris trop de temps. Réessayez ou saisissez votre point de départ ci-dessous.",
+      "route_failed": "Nous connaissons votre point de départ, mais le service d'itinéraire n'a pas répondu. Réessayez ou réglez le temps vous-même.",
+      "not_found": "Nous n'avons pas trouvé ce lieu. Essayez une adresse plus complète ou le nom de la ville.",
+      "geocode_failed": "La recherche de lieu n'a pas répondu. Réessayez ou réglez le temps vous-même."
     }
   }
 }

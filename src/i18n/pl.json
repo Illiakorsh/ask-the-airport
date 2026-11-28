@@ -255,7 +255,9 @@
       "gate": "Gdzie jest moje wyjście do samolotu?",
       "bag": "Gdzie mogę odebrać walizkę?"
     },
-    "specialChars": "Znaki specjalne"
+    "specialChars": "Znaki specjalne",
+    "unclear": "Za mało jasne, by przetłumaczyć to na pewno",
+    "unclearHint": "Prosimy poprosić pracownika, aby wskazał miejsce ręką lub na mapie."
   },
   "demo": {
     "title": "Sterowanie demo",
@@ -266,9 +268,6 @@
     "loadSample": "Wczytaj przykładowy bilet"
   },
   "route": {
-    "locating": "Szukamy trasy…",
-    "error": "Nie udało się wyznaczyć trasy. Proszę ustawić czas samodzielnie.",
-    "denied": "Lokalizacja jest wyłączona. Proszę ustawić czas samodzielnie.",
     "privacy": "Lokalizacja jest użyta jeden raz do wyznaczenia trasy i nie jest zapisywana."
   },
   "lang": {
@@ -295,7 +294,6 @@
     "yours": "własny czas",
     "leaveAt": "Proszę wyjść z domu o {time}",
     "checkTimetable": "Proszę sprawdzić rozkład jazdy",
-    "needLocation": "Proszę użyć lokalizacji, aby oszacować",
     "transitNote": "Nie mamy danych z rozkładów jazdy, więc nie wiemy, ile trwa dojazd transportem publicznym. Proszę sprawdzić rozkład jazdy i wybrać czas dojazdu poniżej. Do tego czasu liczymy {min} min.",
     "manual": "Ustaw czas samodzielnie",
     "useEstimate": "Użyj szacunku",
@@ -304,6 +302,23 @@
       "car": "Około {min} min samochodem ({km} km) plus czas na korki i parkowanie.",
       "taxi": "Około {min} min samochodem ({km} km) plus czas na korki i wysiadanie.",
       "walk": "{km} km w tempie marszu 4,5 km/h."
+    },
+    "needOrigin": "Proszę podać lokalizację lub miejsce startu, aby oszacować",
+    "locating": "Ustalamy lokalizację…",
+    "finding": "Szukamy miejsca…",
+    "calculating": "Wyznaczamy trasę…",
+    "retry": "Spróbuj ponownie",
+    "from": "Albo: skąd Państwo wyruszają?",
+    "fromPlaceholder": "Adres lub miejscowość",
+    "fromSubmit": "Użyj tego miejsca",
+    "fromFound": "Start: {place}",
+    "err": {
+      "denied": "Dostęp do lokalizacji jest wyłączony dla tej strony. Proszę wpisać miejsce startu poniżej lub ustawić czas samodzielnie.",
+      "unavailable": "Urządzenie nie mogło teraz ustalić lokalizacji. Proszę spróbować ponownie lub wpisać miejsce startu poniżej.",
+      "timeout": "Ustalanie lokalizacji trwało zbyt długo. Proszę spróbować ponownie lub wpisać miejsce startu poniżej.",
+      "route_failed": "Wiemy, skąd Państwo wyruszają, ale usługa wyznaczania tras nie odpowiedziała. Proszę spróbować ponownie lub ustawić czas samodzielnie.",
+      "not_found": "Nie udało się znaleźć tego miejsca. Proszę podać pełniejszy adres lub nazwę miejscowości.",
+      "geocode_failed": "Wyszukiwarka miejsc nie odpowiedziała. Proszę spróbować ponownie lub ustawić czas samodzielnie."
     }
   }
 }

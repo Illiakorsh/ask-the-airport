@@ -255,7 +255,9 @@
       "gate": "Where is my gate?",
       "bag": "Where can I collect my suitcase?"
     },
-    "specialChars": "Special letters"
+    "specialChars": "Special letters",
+    "unclear": "Not clear enough to translate with confidence",
+    "unclearHint": "Ask the staff member to point, or to show you the place on a map."
   },
   "demo": {
     "title": "Demo control",
@@ -266,9 +268,6 @@
     "loadSample": "Load sample ticket"
   },
   "route": {
-    "locating": "Finding the route…",
-    "error": "We could not get a route. Please set the time yourself.",
-    "denied": "Location is off. Please set the time yourself.",
     "privacy": "Your location is used once to calculate the route and is not stored."
   },
   "lang": {
@@ -295,7 +294,6 @@
     "yours": "your time",
     "leaveAt": "Leave home at {time}",
     "checkTimetable": "Check the timetable",
-    "needLocation": "Use your location to estimate",
     "transitNote": "We have no timetable data, so we cannot say how long public transport takes. Check the timetable and choose your travel time below. Until then we plan with {min} min.",
     "manual": "Set the time yourself",
     "useEstimate": "Use the estimate",
@@ -304,6 +302,23 @@
       "car": "About {min} min driving ({km} km), plus time for traffic and parking.",
       "taxi": "About {min} min driving ({km} km), plus time for traffic and drop-off.",
       "walk": "{km} km at a walking pace of 4.5 km/h."
+    },
+    "needOrigin": "Add your location or starting point to estimate",
+    "locating": "Finding your location…",
+    "finding": "Looking up the place…",
+    "calculating": "Calculating the route…",
+    "retry": "Try again",
+    "from": "Or: where are you starting from?",
+    "fromPlaceholder": "Address or town",
+    "fromSubmit": "Use this place",
+    "fromFound": "Starting from: {place}",
+    "err": {
+      "denied": "Location access is turned off for this site. Type your starting point below, or set the time yourself.",
+      "unavailable": "Your device could not determine its location right now. Try again, or type your starting point below.",
+      "timeout": "Finding your location took too long. Try again, or type your starting point below.",
+      "route_failed": "We know where you are starting from, but the route service did not answer. Try again, or set the time yourself.",
+      "not_found": "We could not find that place. Try a fuller address or the name of the town.",
+      "geocode_failed": "The place search did not answer. Try again, or set the time yourself."
     }
   },
   "staffSide": {

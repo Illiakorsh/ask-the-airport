@@ -255,7 +255,9 @@
       "gate": "Kapım nerede?",
       "bag": "Bavulumu nereden alabilirim?"
     },
-    "specialChars": "Özel harfler"
+    "specialChars": "Özel harfler",
+    "unclear": "Güvenle çevirmek için yeterince açık değil",
+    "unclearHint": "Görevliden yeri eliyle veya bir haritada göstermesini isteyin."
   },
   "demo": {
     "title": "Demo kontrolü",
@@ -266,9 +268,6 @@
     "loadSample": "Örnek bileti yükle"
   },
   "route": {
-    "locating": "Rota bulunuyor…",
-    "error": "Rota bulamadık. Lütfen süreyi kendiniz ayarlayın.",
-    "denied": "Konum kapalı. Lütfen süreyi kendiniz ayarlayın.",
     "privacy": "Konumunuz rotayı hesaplamak için bir kez kullanılır ve kaydedilmez."
   },
   "lang": {
@@ -295,7 +294,6 @@
     "yours": "sizin süreniz",
     "leaveAt": "Evden {time} saatinde çıkın",
     "checkTimetable": "Sefer saatlerine bakın",
-    "needLocation": "Tahmin için konumunuzu kullanın",
     "transitNote": "Sefer saati verimiz olmadığı için toplu taşımayla yolculuğun ne kadar süreceğini söyleyemiyoruz. Sefer saatlerine bakın ve yolculuk sürenizi aşağıdan seçin. O zamana kadar {min} dk ile planlıyoruz.",
     "manual": "Süreyi kendiniz ayarlayın",
     "useEstimate": "Tahmini kullan",
@@ -304,6 +302,23 @@
       "car": "Arabayla yaklaşık {min} dk ({km} km), artı trafik ve park için süre.",
       "taxi": "Arabayla yaklaşık {min} dk ({km} km), artı trafik ve inme için süre.",
       "walk": "Saatte 4,5 km yürüme hızıyla {km} km."
+    },
+    "needOrigin": "Tahmin için konumunuzu veya başlangıç noktanızı ekleyin",
+    "locating": "Konumunuz bulunuyor…",
+    "finding": "Yer aranıyor…",
+    "calculating": "Rota hesaplanıyor…",
+    "retry": "Tekrar dene",
+    "from": "Ya da: nereden yola çıkıyorsunuz?",
+    "fromPlaceholder": "Adres veya şehir",
+    "fromSubmit": "Bu yeri kullan",
+    "fromFound": "Başlangıç: {place}",
+    "err": {
+      "denied": "Bu site için konum erişimi kapalı. Başlangıç noktanızı aşağıya yazın veya süreyi kendiniz ayarlayın.",
+      "unavailable": "Cihazınız şu anda konumunu belirleyemedi. Tekrar deneyin veya başlangıç noktanızı aşağıya yazın.",
+      "timeout": "Konumunuzu bulmak çok uzun sürdü. Tekrar deneyin veya başlangıç noktanızı aşağıya yazın.",
+      "route_failed": "Nereden yola çıktığınızı biliyoruz, ancak rota hizmeti yanıt vermedi. Tekrar deneyin veya süreyi kendiniz ayarlayın.",
+      "not_found": "Bu yeri bulamadık. Daha ayrıntılı bir adres veya şehir adı deneyin.",
+      "geocode_failed": "Yer araması yanıt vermedi. Tekrar deneyin veya süreyi kendiniz ayarlayın."
     }
   }
 }

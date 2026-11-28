@@ -255,7 +255,9 @@
       "gate": "Wo finde ich mein Gate?",
       "bag": "Wo kann ich meinen Koffer abholen?"
     },
-    "specialChars": "Sonderzeichen"
+    "specialChars": "Sonderzeichen",
+    "unclear": "Nicht eindeutig genug für eine sichere Übersetzung",
+    "unclearHint": "Bitten Sie die Mitarbeiterin oder den Mitarbeiter, darauf zu zeigen oder es Ihnen auf einer Karte zu zeigen."
   },
   "demo": {
     "title": "Demo-Steuerung",
@@ -266,9 +268,6 @@
     "loadSample": "Beispielticket laden"
   },
   "route": {
-    "locating": "Route wird gesucht…",
-    "error": "Wir konnten keine Route finden. Bitte legen Sie die Zeit selbst fest.",
-    "denied": "Standort ist ausgeschaltet. Bitte legen Sie die Zeit selbst fest.",
     "privacy": "Ihr Standort wird einmal zur Berechnung der Route verwendet und nicht gespeichert."
   },
   "lang": {
@@ -295,7 +294,6 @@
     "yours": "Ihre Zeit",
     "leaveAt": "Fahren Sie um {time} von zu Hause los",
     "checkTimetable": "Fahrplan prüfen",
-    "needLocation": "Für eine Schätzung Ihren Standort verwenden",
     "transitNote": "Wir haben keine Fahrplandaten und können daher nicht sagen, wie lange die Fahrt mit öffentlichen Verkehrsmitteln dauert. Prüfen Sie den Fahrplan und wählen Sie unten Ihre Fahrzeit. Bis dahin planen wir mit {min} Min.",
     "manual": "Zeit selbst festlegen",
     "useEstimate": "Schätzung verwenden",
@@ -304,6 +302,23 @@
       "car": "Etwa {min} Min. mit dem Auto ({km} km), plus Zeit für Verkehr und Parken.",
       "taxi": "Etwa {min} Min. mit dem Auto ({km} km), plus Zeit für Verkehr und Aussteigen.",
       "walk": "{km} km bei einem Gehtempo von 4,5 km/h."
+    },
+    "needOrigin": "Für eine Schätzung Ihren Standort oder Startpunkt angeben",
+    "locating": "Ihr Standort wird ermittelt…",
+    "finding": "Ort wird gesucht…",
+    "calculating": "Route wird berechnet…",
+    "retry": "Erneut versuchen",
+    "from": "Oder: Wo fahren Sie los?",
+    "fromPlaceholder": "Adresse oder Ort",
+    "fromSubmit": "Diesen Ort verwenden",
+    "fromFound": "Start: {place}",
+    "err": {
+      "denied": "Der Standortzugriff ist für diese Website ausgeschaltet. Geben Sie unten Ihren Startpunkt ein oder legen Sie die Zeit selbst fest.",
+      "unavailable": "Ihr Gerät konnte den Standort gerade nicht bestimmen. Versuchen Sie es erneut oder geben Sie unten Ihren Startpunkt ein.",
+      "timeout": "Die Standortermittlung hat zu lange gedauert. Versuchen Sie es erneut oder geben Sie unten Ihren Startpunkt ein.",
+      "route_failed": "Wir wissen, wo Sie losfahren, aber der Routendienst hat nicht geantwortet. Versuchen Sie es erneut oder legen Sie die Zeit selbst fest.",
+      "not_found": "Wir konnten diesen Ort nicht finden. Versuchen Sie eine vollständigere Adresse oder den Namen des Ortes.",
+      "geocode_failed": "Die Ortssuche hat nicht geantwortet. Versuchen Sie es erneut oder legen Sie die Zeit selbst fest."
     }
   },
   "staffSide": {

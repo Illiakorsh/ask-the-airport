@@ -255,7 +255,9 @@
       "gate": "Kde je moje brána?",
       "bag": "Kde si mohu vyzvednout kufr?"
     },
-    "specialChars": "Speciální písmena"
+    "specialChars": "Speciální písmena",
+    "unclear": "Není dost jasné pro spolehlivý překlad",
+    "unclearHint": "Požádejte zaměstnance, aby vám místo ukázal rukou nebo na mapě."
   },
   "demo": {
     "title": "Ovládání ukázky",
@@ -266,9 +268,6 @@
     "loadSample": "Načíst ukázkovou letenku"
   },
   "route": {
-    "locating": "Hledáme trasu…",
-    "error": "Trasu se nepodařilo zjistit. Nastavte prosím čas sami.",
-    "denied": "Poloha je vypnutá. Nastavte prosím čas sami.",
     "privacy": "Vaše poloha se použije jen jednou k výpočtu trasy a neukládá se."
   },
   "lang": {
@@ -295,7 +294,6 @@
     "yours": "váš čas",
     "leaveAt": "Vyrazte z domova v {time}",
     "checkTimetable": "Podívejte se do jízdního řádu",
-    "needLocation": "Pro odhad použijte svou polohu",
     "transitNote": "Nemáme data z jízdních řádů, proto nevíme, jak dlouho trvá cesta veřejnou dopravou. Podívejte se do jízdního řádu a dobu cesty vyberte níže. Do té doby počítáme s {min} min.",
     "manual": "Nastavit čas ručně",
     "useEstimate": "Použít odhad",
@@ -304,6 +302,23 @@
       "car": "Asi {min} min autem ({km} km) a k tomu čas na dopravu a parkování.",
       "taxi": "Asi {min} min autem ({km} km) a k tomu čas na dopravu a vystoupení.",
       "walk": "{km} km při rychlosti chůze 4,5 km/h."
+    },
+    "needOrigin": "Pro odhad zadejte svou polohu nebo výchozí místo",
+    "locating": "Zjišťujeme vaši polohu…",
+    "finding": "Hledáme místo…",
+    "calculating": "Počítáme trasu…",
+    "retry": "Zkusit znovu",
+    "from": "Nebo: odkud vyrážíte?",
+    "fromPlaceholder": "Adresa nebo obec",
+    "fromSubmit": "Použít toto místo",
+    "fromFound": "Výchozí místo: {place}",
+    "err": {
+      "denied": "Přístup k poloze je pro tento web vypnutý. Zadejte výchozí místo níže, nebo nastavte čas sami.",
+      "unavailable": "Vaše zařízení teď nedokázalo určit polohu. Zkuste to znovu, nebo zadejte výchozí místo níže.",
+      "timeout": "Zjišťování polohy trvalo příliš dlouho. Zkuste to znovu, nebo zadejte výchozí místo níže.",
+      "route_failed": "Víme, odkud vyrážíte, ale služba tras neodpověděla. Zkuste to znovu, nebo nastavte čas sami.",
+      "not_found": "Toto místo jsme nenašli. Zkuste úplnější adresu nebo název obce.",
+      "geocode_failed": "Vyhledávání míst neodpovědělo. Zkuste to znovu, nebo nastavte čas sami."
     }
   }
 }

@@ -10,6 +10,26 @@ import { SourceChip } from "./SourceChip";
 const MODE_ICON: Record<TravelMode, IconName> = { car: "car", transit: "bus", walk: "walk", taxi: "taxi" };
 const MANUAL_OPTIONS = [10, 15, 20, 25, 30, 40, 45, 50, 60, 75, 90, 105, 120, 150, 180];
 
+type GeoState =
+  | "idle"
+  | "locating"
+  | "routing"
+  | "geocoding"
+  | "denied"
+  | "unavailable"
+  | "timeout"
+  | "route_failed"
+  | "not_found"
+  | "geocode_failed";
+const ERRORS: GeoState[] = ["denied", "unavailable", "timeout", "route_failed", "not_found", "geocode_failed"];
+const CODE_NAME: Record<number, string> = { 1: "PERMISSION_DENIED", 2: "POSITION_UNAVAILABLE", 3: "TIMEOUT" };
+
+function getPosition(): Promise<GeolocationPosition> {
+  return new Promise((resolve, reject) =>
+    navigator.geolocation.getCurrentPosition(resolve, reject, { enableHighAccuracy: false, timeout: 15000, maximumAge: 300000 }),
+  );
+}
+
 /** Choose how to get to the airport; the chosen mode's minutes set the "leave home" step. */
 export function TravelPicker({
   airport,
@@ -22,35 +42,74 @@ export function TravelPicker({
   travel: TravelState;
   setTravel: (fn: (p: TravelState) => TravelState) => void;
 }) {
-  const { t } = useI18n();
-  const [geo, setGeo] = useState<"idle" | "busy" | "error" | "denied">("idle");
+  const { t, locale } = useI18n();
+  const [geo, setGeo] = useState<GeoState>("idle");
   // Kept in memory only (for the Maps link), never persisted.
   const [origin, setOrigin] = useState<{ lat: number; lon: number } | null>(null);
+  const [place, setPlace] = useState("");
+  const [placeLabel, setPlaceLabel] = useState<string | null>(null);
+  const busy = geo === "locating" || geo === "routing" || geo === "geocoding";
   const hasGeo = typeof navigator !== "undefined" && "geolocation" in navigator;
   const mode = travel.mode;
   const current = minutesFor(travel, mode);
   const destination = airport.name;
 
-  function locate() {
-    setGeo("busy");
-    navigator.geolocation.getCurrentPosition(
-      async (pos) => {
-        const o = { lat: pos.coords.latitude, lon: pos.coords.longitude };
-        setOrigin(o);
-        try {
-          const q = new URLSearchParams({ airport: airport.code, lat: String(o.lat), lon: String(o.lon) });
-          const res = await fetch(`/api/route-time?${q}`);
-          const d = await res.json();
-          if (!res.ok) throw new Error();
-          setTravel((p) => ({ ...p, route: { carMinutes: d.minutes, km: d.km } }));
-          setGeo("idle");
-        } catch {
-          setGeo("error");
-        }
-      },
-      () => setGeo("denied"),
-      { enableHighAccuracy: false, timeout: 10000, maximumAge: 300000 },
-    );
+  /** Route from a known origin. Failures here are routing failures, not location failures. */
+  async function routeFrom(o: { lat: number; lon: number }) {
+    setOrigin(o);
+    setGeo("routing");
+    try {
+      const q = new URLSearchParams({ airport: airport.code, lat: String(o.lat), lon: String(o.lon) });
+      const res = await fetch(`/api/route-time?${q}`);
+      const d = await res.json();
+      if (!res.ok) throw new Error(d?.error ?? String(res.status));
+      setTravel((p) => ({ ...p, route: { carMinutes: d.minutes, km: d.km } }));
+      setGeo("idle");
+    } catch (e) {
+      console.warn(`[travel] step=route failed: ${e instanceof Error ? e.message : e}`);
+      setGeo("route_failed");
+    }
+  }
+
+  async function locate() {
+    setGeo("locating");
+    setPlaceLabel(null);
+    let lastCode = 0;
+    // TIMEOUT and POSITION_UNAVAILABLE are retried once; PERMISSION_DENIED is final.
+    for (let attempt = 0; attempt < 2; attempt++) {
+      try {
+        const pos = await getPosition();
+        await routeFrom({ lat: pos.coords.latitude, lon: pos.coords.longitude });
+        return;
+      } catch (e) {
+        const err = e as GeolocationPositionError;
+        lastCode = err?.code ?? 0;
+        console.warn(`[travel] step=locate attempt=${attempt + 1} failed: code=${lastCode} (${CODE_NAME[lastCode] ?? "unknown"})`);
+        if (lastCode === 1) break;
+      }
+    }
+    setGeo(lastCode === 1 ? "denied" : lastCode === 3 ? "timeout" : "unavailable");
+  }
+
+  async function geocodePlace() {
+    const q = place.trim();
+    if (q.length < 2 || busy) return;
+    setGeo("geocoding");
+    try {
+      // One request per submit (Nominatim usage policy); no search-as-you-type.
+      const res = await fetch(`/api/geocode?${new URLSearchParams({ q, lang: locale })}`);
+      const d = await res.json();
+      if (res.status === 404) {
+        setGeo("not_found");
+        return;
+      }
+      if (!res.ok) throw new Error(d?.error ?? String(res.status));
+      setPlaceLabel(d.label);
+      await routeFrom({ lat: d.lat, lon: d.lon });
+    } catch (err) {
+      console.warn(`[travel] step=geocode failed: ${err instanceof Error ? err.message : err}`);
+      setGeo("geocode_failed");
+    }
   }
 
   return (
@@ -58,9 +117,9 @@ export function TravelPicker({
       <div className="flex items-center justify-between gap-2">
         <h3 id="travel-h" className="text-[17px] font-extrabold">{t("travel.title")}</h3>
         {hasGeo ? (
-          <button type="button" onClick={locate} disabled={geo === "busy"} className="flex min-h-10 items-center gap-1.5 text-[15px] font-bold text-link">
+          <button type="button" onClick={locate} disabled={busy} className="flex min-h-10 items-center gap-1.5 text-[15px] font-bold text-link">
             <Icon name="route" size={18} />
-            {geo === "busy" ? t("route.locating") : travel.route ? t("travel.update") : t("travel.locate")}
+            {geo === "locating" ? t("travel.locating") : travel.route ? t("travel.update") : t("travel.locate")}
           </button>
         ) : null}
       </div>
@@ -85,7 +144,9 @@ export function TravelPicker({
                 <span className="text-[16px] font-extrabold leading-tight">{t(`travel.mode.${m}`)}</span>
               </span>
               <span className="mt-2 block text-[15px] font-bold tabular">
-                {minutes !== null ? (
+                {busy && m !== "transit" && source !== "manual" ? (
+                  <span className="inline-block h-4 w-24 animate-pulse rounded bg-line align-middle" aria-label={t("travel.calculating")} />
+                ) : minutes !== null ? (
                   <>
                     {source === "estimate" ? "≈ " : ""}
                     {t("timeline.travelMin", { min: minutes })}
@@ -94,7 +155,7 @@ export function TravelPicker({
                 ) : m === "transit" ? (
                   <span className="text-muted">{t("travel.checkTimetable")}</span>
                 ) : (
-                  <span className="text-muted">{hasGeo ? t("travel.needLocation") : "—"}</span>
+                  <span className="text-muted">{t("travel.needOrigin")}</span>
                 )}
               </span>
               {minutes !== null ? (
@@ -152,9 +213,58 @@ export function TravelPicker({
           <SourceChip label="OSRM · © OpenStreetMap contributors" url="https://www.openstreetmap.org/copyright" kind="estimate" />
         </div>
       ) : null}
-      {geo === "error" ? <p className="text-[14px] text-bad">{t("route.error")}</p> : null}
-      {geo === "denied" ? <p className="text-[14px] text-muted">{t("route.denied")}</p> : null}
-      {hasGeo ? <p className="text-[12px] text-muted">{t("route.privacy")}</p> : null}
+      {busy ? (
+        <p className="text-[14px] font-semibold text-muted" role="status">
+          {geo === "locating" ? t("travel.locating") : geo === "geocoding" ? t("travel.finding") : t("travel.calculating")}
+        </p>
+      ) : null}
+      {ERRORS.includes(geo) ? (
+        <div className="flex flex-wrap items-center gap-2 rounded-lg bg-warn-soft p-2.5" role="alert">
+          <p className="flex-1 text-[14px] font-semibold">{t(`travel.err.${geo}`)}</p>
+          {geo !== "denied" && geo !== "not_found" ? (
+            <button
+              type="button"
+              onClick={geo === "route_failed" && origin ? () => routeFrom(origin) : geo === "geocode_failed" ? geocodePlace : locate}
+              className="min-h-10 rounded-lg bg-ink px-3 text-[14px] font-bold text-surface"
+            >
+              {t("travel.retry")}
+            </button>
+          ) : null}
+        </div>
+      ) : null}
+
+      <form
+        onSubmit={(e) => {
+          e.preventDefault();
+          geocodePlace();
+        }}
+        className="space-y-1.5"
+      >
+        <label htmlFor="travel-from" className="block text-[14px] font-bold">
+          {t("travel.from")}
+        </label>
+        <div className="flex gap-2">
+          <input
+            id="travel-from"
+            value={place}
+            onChange={(e) => setPlace(e.target.value)}
+            placeholder={t("travel.fromPlaceholder")}
+            autoComplete="street-address"
+            enterKeyHint="search"
+            className="min-h-11 min-w-0 flex-1 rounded-lg border-2 border-line bg-surface px-3 text-[16px] outline-none focus:border-link"
+          />
+          <button type="submit" disabled={busy || place.trim().length < 2} className="min-h-11 rounded-lg border-2 border-ink px-3 text-[15px] font-bold disabled:opacity-50">
+            {t("travel.fromSubmit")}
+          </button>
+        </div>
+        {placeLabel ? (
+          <div className="space-y-1 text-[13px] text-muted">
+            <p>{t("travel.fromFound", { place: placeLabel })}</p>
+            <SourceChip label="Nominatim · © OpenStreetMap contributors" url="https://www.openstreetmap.org/copyright" kind="estimate" />
+          </div>
+        ) : null}
+      </form>
+      <p className="text-[12px] text-muted">{t("route.privacy")}</p>
     </section>
   );
 }

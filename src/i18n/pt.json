@@ -255,7 +255,9 @@
       "gate": "Onde fica a minha porta de embarque?",
       "bag": "Onde posso levantar a minha mala?"
     },
-    "specialChars": "Letras especiais"
+    "specialChars": "Letras especiais",
+    "unclear": "Não é claro o suficiente para traduzir com segurança",
+    "unclearHint": "Peça ao funcionário que aponte ou lhe mostre o local num mapa."
   },
   "demo": {
     "title": "Controlo da demonstração",
@@ -266,9 +268,6 @@
     "loadSample": "Carregar bilhete de exemplo"
   },
   "route": {
-    "locating": "A procurar o caminho…",
-    "error": "Não conseguimos obter um caminho. Defina o tempo manualmente.",
-    "denied": "A localização está desligada. Defina o tempo manualmente.",
     "privacy": "A sua localização é usada uma vez para calcular o caminho e não é guardada."
   },
   "lang": {
@@ -295,7 +294,6 @@
     "yours": "o seu tempo",
     "leaveAt": "Saia de casa às {time}",
     "checkTimetable": "Consulte os horários",
-    "needLocation": "Use a sua localização para estimar",
     "transitNote": "Não temos dados de horários, por isso não sabemos quanto tempo demoram os transportes públicos. Consulte os horários e escolha o tempo de viagem abaixo. Até lá, planeamos com {min} min.",
     "manual": "Definir o tempo manualmente",
     "useEstimate": "Usar a estimativa",
@@ -304,6 +302,23 @@
       "car": "Cerca de {min} min de carro ({km} km), mais tempo para o trânsito e o estacionamento.",
       "taxi": "Cerca de {min} min de carro ({km} km), mais tempo para o trânsito e para sair do táxi.",
       "walk": "{km} km a um ritmo de caminhada de 4,5 km/h."
+    },
+    "needOrigin": "Indique a sua localização ou ponto de partida para estimar",
+    "locating": "A obter a sua localização…",
+    "finding": "A procurar o local…",
+    "calculating": "A calcular o caminho…",
+    "retry": "Tentar novamente",
+    "from": "Ou: de onde vai partir?",
+    "fromPlaceholder": "Morada ou localidade",
+    "fromSubmit": "Usar este local",
+    "fromFound": "Partida de: {place}",
+    "err": {
+      "denied": "O acesso à localização está desligado para este site. Escreva o seu ponto de partida abaixo ou defina o tempo manualmente.",
+      "unavailable": "O seu dispositivo não conseguiu determinar a localização neste momento. Tente novamente ou escreva o seu ponto de partida abaixo.",
+      "timeout": "A obtenção da sua localização demorou demasiado. Tente novamente ou escreva o seu ponto de partida abaixo.",
+      "route_failed": "Sabemos de onde vai partir, mas o serviço de caminhos não respondeu. Tente novamente ou defina o tempo manualmente.",
+      "not_found": "Não encontrámos esse local. Experimente uma morada mais completa ou o nome da localidade.",
+      "geocode_failed": "A pesquisa de locais não respondeu. Tente novamente ou defina o tempo manualmente."
     }
   }
 }

@@ -255,7 +255,9 @@
       "gate": "Dov'è il mio gate?",
       "bag": "Dove posso ritirare la mia valigia?"
     },
-    "specialChars": "Lettere speciali"
+    "specialChars": "Lettere speciali",
+    "unclear": "Non abbastanza chiaro per una traduzione sicura",
+    "unclearHint": "Chieda al personale di indicarle il posto o di mostrarlo su una mappa."
   },
   "demo": {
     "title": "Controllo demo",
@@ -266,9 +268,6 @@
     "loadSample": "Carica biglietto di esempio"
   },
   "route": {
-    "locating": "Cerco il percorso…",
-    "error": "Non siamo riusciti a calcolare il percorso. Imposti il tempo da sé.",
-    "denied": "La posizione è disattivata. Imposti il tempo da sé.",
     "privacy": "La sua posizione viene usata una sola volta per calcolare il percorso e non viene salvata."
   },
   "lang": {
@@ -295,7 +294,6 @@
     "yours": "il suo tempo",
     "leaveAt": "Esca di casa alle {time}",
     "checkTimetable": "Controlli l'orario",
-    "needLocation": "Usi la sua posizione per una stima",
     "transitNote": "Non abbiamo dati sugli orari, quindi non possiamo dire quanto tempo richiedono i mezzi pubblici. Controlli l'orario e scelga il tempo di viaggio qui sotto. Nel frattempo calcoliamo {min} min.",
     "manual": "Imposta il tempo manualmente",
     "useEstimate": "Usa la stima",
@@ -304,6 +302,23 @@
       "car": "Circa {min} min in auto ({km} km), più il tempo per il traffico e il parcheggio.",
       "taxi": "Circa {min} min in auto ({km} km), più il tempo per il traffico e la discesa.",
       "walk": "{km} km a un passo di 4,5 km/h."
+    },
+    "needOrigin": "Indichi la sua posizione o il punto di partenza per una stima",
+    "locating": "Cerco la sua posizione…",
+    "finding": "Cerco il luogo…",
+    "calculating": "Calcolo il percorso…",
+    "retry": "Riprova",
+    "from": "Oppure: da dove parte?",
+    "fromPlaceholder": "Indirizzo o località",
+    "fromSubmit": "Usa questo luogo",
+    "fromFound": "Partenza da: {place}",
+    "err": {
+      "denied": "L'accesso alla posizione è disattivato per questo sito. Scriva il punto di partenza qui sotto o imposti il tempo da sé.",
+      "unavailable": "Il suo dispositivo non è riuscito a determinare la posizione in questo momento. Riprovi o scriva il punto di partenza qui sotto.",
+      "timeout": "La ricerca della sua posizione ha richiesto troppo tempo. Riprovi o scriva il punto di partenza qui sotto.",
+      "route_failed": "Sappiamo da dove parte, ma il servizio percorsi non ha risposto. Riprovi o imposti il tempo da sé.",
+      "not_found": "Non abbiamo trovato quel luogo. Provi con un indirizzo più completo o il nome della località.",
+      "geocode_failed": "La ricerca del luogo non ha risposto. Riprovi o imposti il tempo da sé."
     }
   }
 }

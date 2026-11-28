@@ -255,7 +255,9 @@
       "gate": "Hol van a kapum?",
       "bag": "Hol vehetem át a bőröndömet?"
     },
-    "specialChars": "Különleges betűk"
+    "specialChars": "Különleges betűk",
+    "unclear": "Nem elég egyértelmű a megbízható fordításhoz",
+    "unclearHint": "Kérje meg a munkatársat, hogy mutassa meg kézzel vagy egy térképen."
   },
   "demo": {
     "title": "Bemutató vezérlése",
@@ -266,9 +268,6 @@
     "loadSample": "Mintajegy betöltése"
   },
   "route": {
-    "locating": "Útvonal keresése…",
-    "error": "Nem sikerült útvonalat tervezni. Kérjük, állítsa be az időt kézzel.",
-    "denied": "A helymeghatározás ki van kapcsolva. Kérjük, állítsa be az időt kézzel.",
     "privacy": "A helyzetét csak egyszer használjuk az útvonal kiszámításához, és nem tároljuk."
   },
   "lang": {
@@ -295,7 +294,6 @@
     "yours": "saját idő",
     "leaveAt": "Induljon el otthonról {time}-kor",
     "checkTimetable": "Nézze meg a menetrendet",
-    "needLocation": "A becsléshez használja a helyzetét",
     "transitNote": "Nincsenek menetrendi adataink, ezért nem tudjuk megmondani, mennyi ideig tart az út tömegközlekedéssel. Nézze meg a menetrendet, és lent válassza ki az utazási időt. Addig {min} perccel számolunk.",
     "manual": "Idő beállítása kézzel",
     "useEstimate": "Becslés használata",
@@ -304,6 +302,23 @@
       "car": "Kb. {min} perc autóval ({km} km), plusz idő a forgalomra és a parkolásra.",
       "taxi": "Kb. {min} perc autóval ({km} km), plusz idő a forgalomra és a kiszállásra.",
       "walk": "{km} km 4,5 km/h-s gyalogos tempóval."
+    },
+    "needOrigin": "A becsléshez adja meg a helyzetét vagy az indulási helyet",
+    "locating": "Helyzet meghatározása…",
+    "finding": "Hely keresése…",
+    "calculating": "Útvonal kiszámítása…",
+    "retry": "Újrapróbálás",
+    "from": "Vagy: honnan indul?",
+    "fromPlaceholder": "Cím vagy település",
+    "fromSubmit": "Ennek a helynek a használata",
+    "fromFound": "Indulás innen: {place}",
+    "err": {
+      "denied": "A helyhozzáférés ki van kapcsolva ennél az oldalnál. Írja be lent az indulási helyet, vagy állítsa be az időt kézzel.",
+      "unavailable": "Az eszköze most nem tudta meghatározni a helyzetét. Próbálja újra, vagy írja be lent az indulási helyet.",
+      "timeout": "A helyzet meghatározása túl sokáig tartott. Próbálja újra, vagy írja be lent az indulási helyet.",
+      "route_failed": "Tudjuk, honnan indul, de az útvonaltervező szolgáltatás nem válaszolt. Próbálja újra, vagy állítsa be az időt kézzel.",
+      "not_found": "Nem találtuk ezt a helyet. Próbálkozzon pontosabb címmel vagy a település nevével.",
+      "geocode_failed": "A helykeresés nem válaszolt. Próbálja újra, vagy állítsa be az időt kézzel."
     }
   }
 }
