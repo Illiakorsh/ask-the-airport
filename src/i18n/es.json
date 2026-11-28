@@ -1,1 +1,285 @@
-{}
+{
+  "app": {
+    "name": "Ask the Airport",
+    "tagline": "Desde la puerta de su casa hasta la puerta de embarque, paso a paso.",
+    "language": "Idioma",
+    "theme": "Apariencia",
+    "themeLight": "Claro",
+    "themeDark": "Oscuro"
+  },
+  "nav": {
+    "trip": "Mi viaje",
+    "ask": "Preguntar",
+    "staff": "Hablar con el personal"
+  },
+  "airport": {
+    "choose": "¿Desde qué aeropuerto sale su vuelo?",
+    "VIE": "Viena",
+    "KSC": "Košice",
+    "VIEfull": "Aeropuerto Internacional de Viena",
+    "KSCfull": "Aeropuerto Internacional de Košice"
+  },
+  "home": {
+    "title": "Su vuelo, explicado",
+    "lead": "Añada su billete y le diremos cuándo salir de casa y qué hacer en cada paso.",
+    "upload": "Añadir su billete (PDF)",
+    "uploadHint": "Tarjeta de embarque o billete electrónico",
+    "privacy": "Su billete se lee en memoria y nunca se guarda. No leemos su nombre.",
+    "orType": "¿No tiene PDF? Escriba su vuelo",
+    "flightNumber": "Número de vuelo",
+    "flightNumberHint": "Letras y números de su billete, por ejemplo OS712",
+    "date": "Fecha",
+    "departureTime": "Hora de salida",
+    "destination": "Destino (código del aeropuerto, opcional)",
+    "destinationHint": "3 letras de su billete, por ejemplo LTN para Londres Luton",
+    "bags": "¿Tiene una maleta para facturar?",
+    "bagsYes": "Sí",
+    "bagsNo": "No, solo equipaje de mano",
+    "bagsUnknown": "No estoy seguro",
+    "continue": "Ver mi plan",
+    "sample": "Probar un vuelo de ejemplo",
+    "sampleHint": "Košice → Londres, sale en unas 2 horas",
+    "reading": "Leyendo su billete…",
+    "readFailed": "No hemos podido leer este archivo. Por favor, escriba su vuelo.",
+    "checkDetails": "Por favor, compruebe lo que hemos encontrado",
+    "foundBy_llm": "Leído de su billete con IA. Por favor, compruébelo.",
+    "foundBy_pattern": "Leído de su billete. Por favor, compruébelo.",
+    "notSupported": "Por ahora, esta aplicación cubre las salidas desde Viena (VIE) y Košice (KSC).",
+    "required": "Por favor, rellene este campo"
+  },
+  "status": {
+    "on_time": "En hora",
+    "delayed": "Retrasado",
+    "cancelled": "Cancelado",
+    "boarding": "Embarcando",
+    "departed": "Despegado",
+    "unknown": "Sin estado en directo",
+    "gate": "Puerta",
+    "gateTbd": "aún no",
+    "updated": "actualizado {time}",
+    "checked": "comprobado {time}",
+    "departs": "Salida",
+    "newTime": "Nueva hora",
+    "source": "Estado de",
+    "noLive": "No tenemos el estado en directo de este vuelo. Las horas de abajo vienen de su billete. Mire las pantallas de salidas en el aeropuerto.",
+    "board": "Panel oficial de salidas",
+    "unavailable": "Estado en directo no disponible",
+    "unavailableSince": "Estado en directo no disponible · última actualización {time}",
+    "delayedBy": "+{min} min"
+  },
+  "banner": {
+    "delayed": "Su vuelo tiene un retraso de {min} minutos. Nueva salida: {time}. Hemos actualizado su plan.",
+    "gate": "Cambio de puerta: ahora puerta {gate} (antes {old}).",
+    "cancelled": "Su vuelo ha sido cancelado. Esto es lo que debe hacer ahora.",
+    "back": "El estado de su vuelo ha cambiado: {status}.",
+    "dismiss": "De acuerdo"
+  },
+  "timeline": {
+    "title": "Su plan",
+    "now": "Ahora",
+    "next": "Después",
+    "done": "Hecho",
+    "whatHappens": "¿Qué pasa aquí?",
+    "estimate": "La hora es una estimación nuestra. Si puede, deje algo de margen.",
+    "beforeStart": "Todavía no tiene que hacer nada. Su primer paso es a las {time}.",
+    "after": "Su puerta de embarque está cerrada.",
+    "travel": "Tiempo de viaje hasta el aeropuerto",
+    "travelMin": "{min} min",
+    "assistanceToggle": "Uso silla de ruedas o necesito asistencia",
+    "assistanceOn": "El plan con asistencia está activado. Hemos añadido tiempo y un paso de asistencia.",
+    "sourceEstimate": "Estimación de Ask the Airport",
+    "forget": "Quitar este vuelo"
+  },
+  "steps": {
+    "leave_home": {
+      "title": "Salir de casa",
+      "do": "Salga ahora hacia el aeropuerto.",
+      "explain": "Los aeropuertos le piden llegar con bastante antelación, porque la facturación, el control de seguridad y el camino hasta la puerta llevan tiempo y las colas pueden ser largas. Lleve su pasaporte o DNI y su billete."
+    },
+    "arrive": {
+      "title": "Llegar al aeropuerto",
+      "do": "Entre en la zona de salidas y busque las pantallas.",
+      "explain": "Las pantallas de salidas muestran todos los vuelos por hora y número de vuelo. Busque su número de vuelo: la pantalla le indica a qué mostrador de facturación ir y, más tarde, su puerta de embarque. Si algo no está claro, el mostrador de información puede ayudarle."
+    },
+    "assistance": {
+      "title": "Encontrarse con la asistencia",
+      "do": "Vaya al punto de asistencia o diga en el mostrador de facturación que necesita asistencia.",
+      "explain": "En la UE, los aeropuertos deben ayudar gratis a los pasajeros con movilidad reducida, desde que llegan hasta su asiento en el avión. La ayuda funciona mejor si avisó a su aerolínea al menos 48 horas antes del vuelo, pero también puede pedirla el mismo día."
+    },
+    "checkin": {
+      "title": "Facturar la maleta",
+      "do": "Vaya al mostrador de facturación de su aerolínea y entregue su maleta.",
+      "do_no_bags": "Si ya hizo el check-in online, no pase por el mostrador y vaya al control de seguridad.",
+      "do_unknown_bags": "Si tiene una maleta, entréguela en el mostrador de su aerolínea. Si no tiene y ya hizo el check-in online, vaya al control de seguridad.",
+      "explain": "La facturación confirma que usted viaja en el vuelo. El personal pesa su maleta y le da un resguardo. Guarde el resguardo: lo necesitará si se pierde su maleta. Su equipaje de mano se queda con usted."
+    },
+    "security": {
+      "title": "Control de seguridad",
+      "do": "Siga las señales hacia el control de seguridad y tenga a mano su tarjeta de embarque.",
+      "explain": "Todos los pasajeros pasan el control de seguridad. Usted pone su equipaje de mano, chaqueta, cinturón y objetos de metal en una bandeja, y pasa por un arco detector. Las normas para líquidos cambian según el aeropuerto, así que pregúntenos sobre este aeropuerto en la pestaña «Preguntar»."
+    },
+    "passport": {
+      "title": "Control de pasaportes",
+      "do": "Muestre su pasaporte o DNI en el control de pasaportes.",
+      "do_maybe": "Si ve un control de pasaportes por el camino, muestre allí su pasaporte o DNI.",
+      "explain": "Su vuelo sale del espacio Schengen, así que un agente revisa su pasaporte antes de que pueda ir a la puerta. En horas punta las colas pueden ser largas.",
+      "explain_maybe": "No hemos podido saber si su vuelo sale del espacio Schengen, así que por seguridad hemos dejado tiempo para el control de pasaportes."
+    },
+    "walk_gate": {
+      "title": "Ir a su puerta",
+      "do": "Busque en las pantallas el número de su puerta y vaya hasta allí.",
+      "explain": "La puerta de embarque es donde usted sube al avión. Los números de puerta aparecen en las pantallas una hora antes de la salida, más o menos, y pueden cambiar, así que vuelva a mirar por el camino. Hay tiendas y aseos de camino a las puertas."
+    },
+    "boarding": {
+      "title": "Empieza el embarque",
+      "do": "Quédese en su puerta y esté atento a su número de vuelo.",
+      "explain": "En la puerta, el personal revisa su tarjeta de embarque y su pasaporte. Después, usted va al avión a pie o en autobús. A veces se embarca por grupos, así que siga los avisos."
+    },
+    "gate_closes": {
+      "title": "Cierre de puerta",
+      "do": "Pase por la puerta antes de esta hora.",
+      "explain": "Cuando la puerta se cierra, ya no puede embarcar, aunque el avión siga allí. Es una norma de la aerolínea, no del aeropuerto."
+    }
+  },
+  "disruption": {
+    "title": "Qué hacer ahora",
+    "delayedTitle": "Su vuelo tiene retraso",
+    "cancelledTitle": "Su vuelo está cancelado",
+    "stayCalm": "No está solo. Estos son sus próximos pasos.",
+    "rightsTitle": "A qué podría tener derecho",
+    "rightsNote": "Según las normas de la UE. Si tiene derecho o no depende de detalles que no podemos comprobar, así que pregunte a su aerolínea.",
+    "notLegal": "Información, no asesoramiento jurídico. Primero decide la aerolínea; los organismos nacionales de control tramitan las reclamaciones.",
+    "conditions": "Condiciones",
+    "mayBe": "Podría tener derecho a",
+    "readArticle": "Leer la norma",
+    "showPlan": "Ver mi plan actualizado",
+    "hidePlan": "Ocultar plan",
+    "whereToGo": "Adónde ir",
+    "unknownPlace": "No tenemos información fiable sobre dónde está esto en el aeropuerto de {airport}. Pregunte en el mostrador de información.",
+    "delay": {
+      "s1": "No salga del aeropuerto. Si las cosas cambian, su vuelo puede salir antes de la nueva hora.",
+      "s2": "Siga mirando las pantallas de salidas y los mensajes de su aerolínea.",
+      "s3": "Guarde los tiques de la comida y la bebida que compre mientras espera.",
+      "s4": "Si el retraso llega a varias horas, pida a su aerolínea vales de comida."
+    },
+    "cancel": {
+      "s1": "No se vaya a casa todavía y no vuelva a pasar el control de seguridad.",
+      "s2": "Vaya al mostrador de su aerolínea (mostrador de billetes o de tránsito). Si no lo encuentra, pregunte en el mostrador de información.",
+      "s3": "Pida un vuelo nuevo o que le devuelvan el dinero. La aerolínea debe dejarle elegir.",
+      "s4": "Si ya facturó una maleta, pregunte dónde puede recogerla.",
+      "s5": "Si tiene que esperar, pida comida, bebida y, si hace falta pasar la noche, un hotel. Guarde todos los tiques."
+    },
+    "prm": {
+      "s0": "Diga a cualquier empleado que necesita asistencia. No tiene que hacer cola: la aerolínea debe darle prioridad.",
+      "contact": "Contacto de asistencia",
+      "noContact": "No tenemos un teléfono de asistencia comprobado para el aeropuerto de {airport}. Pida a cualquier empleado del aeropuerto o al mostrador de información que llame a la asistencia por usted."
+    }
+  },
+  "rights": {
+    "care": {
+      "title": "Comida, bebida y dos llamadas o correos electrónicos",
+      "cond": "Si el retraso es de al menos 2 h (vuelos de hasta 1500 km), 3 h (1500–3500 km) o 4 h (vuelos más largos), o si el vuelo se cancela."
+    },
+    "hotel": {
+      "title": "Hotel y transporte hasta él",
+      "cond": "Si tiene que esperar a la nueva salida durante la noche."
+    },
+    "refund": {
+      "title": "La devolución de su dinero o un vuelo nuevo",
+      "cond": "Si el vuelo se cancela, o tiene un retraso de al menos 5 horas (devolución)."
+    },
+    "compensation": {
+      "title": "Compensación de 250 €, 400 € o 600 €",
+      "cond": "Depende de la distancia. No corresponde si le avisaron con 14 días o más de antelación, o si la cancelación se debió a circunstancias extraordinarias (como el mal tiempo)."
+    },
+    "priority": {
+      "title": "Prioridad y atención para pasajeros con movilidad reducida",
+      "cond": "Las aerolíneas deben dar prioridad a las personas con movilidad reducida y a sus acompañantes."
+    },
+    "assistance": {
+      "title": "Asistencia gratuita en el aeropuerto",
+      "cond": "Para pasajeros con movilidad reducida. Lo mejor es avisar a la aerolínea con 48 horas de antelación, pero el aeropuerto debe hacer esfuerzos razonables aunque no haya aviso."
+    },
+    "scope": "Estas normas se aplican porque su vuelo sale de un aeropuerto de la UE.",
+    "distance": "Su vuelo tiene unos {km} km.",
+    "distanceUnknown": "No sabemos la distancia del vuelo, así que mostramos todas las condiciones.",
+    "notYet": "Con el retraso actual, las normas de la UE todavía no obligan a dar comida. Para su vuelo, eso empieza a partir de {h} horas de retraso."
+  },
+  "ask": {
+    "title": "Pregunte al aeropuerto de {airport}",
+    "lead": "Pregunte por servicios, horarios, normas del control de seguridad, consigna de equipaje o cómo llegar a la ciudad.",
+    "placeholder": "Por ejemplo: ¿Hay una farmacia?",
+    "send": "Preguntar",
+    "thinking": "Buscando en la información del aeropuerto…",
+    "noInfo": "No tengo información fiable sobre eso.",
+    "noInfoHint": "El personal del mostrador de información puede ayudarle. Nosotros le ayudamos a preguntarles.",
+    "talkToStaff": "Preguntar al personal en {lang}",
+    "sources": "Fuentes",
+    "retrieved": "comprobado el {date}",
+    "original": "Original",
+    "error": "Algo ha fallado. Por favor, inténtelo de nuevo o pregunte al personal.",
+    "offline": "El servicio de respuestas no está disponible ahora mismo. Esta es la información relacionada de la web del aeropuerto:",
+    "suggestions": "Puede preguntar",
+    "s1": "¿Hay una farmacia?",
+    "s2": "¿Puedo pasar líquidos por el control de seguridad?",
+    "s3": "¿Dónde puedo dejar mi equipaje?",
+    "s4": "¿Cómo llego al centro de la ciudad?",
+    "you": "Usted",
+    "airportSays": "Información del aeropuerto"
+  },
+  "staff": {
+    "title": "Hablar con el personal",
+    "lead": "Escriba o diga lo que necesita. Lo convertimos en una frase educada en {lang} que puede mostrar o reproducir al personal.",
+    "yourQuestion": "¿Qué quiere preguntar?",
+    "placeholder": "Por ejemplo: ¿Dónde me pueden ayudar con mi silla de ruedas?",
+    "make": "Crear frase en {lang}",
+    "showThis": "Muestre esto al personal",
+    "speak": "Reproducir en voz alta",
+    "listen": "Escuchar la respuesta del personal",
+    "listening": "Escuchando… pida al personal que hable ahora",
+    "stop": "Parar",
+    "typeReply": "O deje que el personal escriba aquí la respuesta",
+    "replyPlaceholder": "El personal puede escribir aquí en {lang}",
+    "translate": "Traducir respuesta",
+    "theySaid": "El personal dijo",
+    "meaning": "En su idioma",
+    "noMic": "Este navegador no admite la entrada de voz. El personal puede escribir la respuesta.",
+    "noVoice": "Este navegador no puede leer la frase en voz alta. Muestre la pantalla.",
+    "phrases": "Frases preparadas",
+    "error": "La traducción no está disponible ahora mismo. Use una frase preparada.",
+    "working": "Traduciendo…",
+    "readyMade": {
+      "help": "Disculpe, ¿me podría ayudar, por favor?",
+      "cancelled": "Han cancelado mi vuelo. ¿Adónde tengo que ir?",
+      "wheelchair": "Voy en silla de ruedas. Necesito asistencia, por favor.",
+      "gate": "¿Dónde está mi puerta de embarque?",
+      "bag": "¿Dónde puedo recoger mi maleta?"
+    }
+  },
+  "demo": {
+    "title": "Control de la demo",
+    "step": "Paso del escenario",
+    "next": "Siguiente evento",
+    "reset": "Reiniciar",
+    "clock": "Desfase del reloj",
+    "loadSample": "Cargar billete de ejemplo"
+  },
+  "route": {
+    "use": "Usar mi ubicación para calcular el tiempo de viaje",
+    "locating": "Buscando la ruta…",
+    "result": "Unos {min} min en coche ({km} km). Hemos añadido tiempo para el tráfico y para entrar en la terminal.",
+    "error": "No hemos podido calcular la ruta. Por favor, elija su tiempo de viaje arriba.",
+    "denied": "La ubicación está desactivada. Por favor, elija su tiempo de viaje arriba.",
+    "privacy": "Su ubicación se usa una sola vez para calcular la ruta y no se guarda."
+  },
+  "lang": {
+    "sk": "eslovaco",
+    "de": "alemán"
+  },
+  "common": {
+    "close": "Cerrar",
+    "back": "Atrás",
+    "loading": "Cargando…",
+    "minutes": "min"
+  }
+}

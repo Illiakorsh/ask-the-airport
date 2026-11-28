@@ -1,1 +1,285 @@
-{}
+{
+  "app": {
+    "name": "Ask the Airport",
+    "tagline": "De votre porte jusqu'à la porte d'embarquement, étape par étape.",
+    "language": "Langue",
+    "theme": "Apparence",
+    "themeLight": "Clair",
+    "themeDark": "Sombre"
+  },
+  "nav": {
+    "trip": "Mon voyage",
+    "ask": "Questions",
+    "staff": "Parler au personnel"
+  },
+  "airport": {
+    "choose": "De quel aéroport partez-vous ?",
+    "VIE": "Vienne",
+    "KSC": "Košice",
+    "VIEfull": "Aéroport international de Vienne",
+    "KSCfull": "Aéroport international de Košice"
+  },
+  "home": {
+    "title": "Votre vol, expliqué simplement",
+    "lead": "Ajoutez votre billet. Nous vous dirons quand partir de chez vous et quoi faire à chaque étape.",
+    "upload": "Ajouter votre billet (PDF)",
+    "uploadHint": "Carte d'embarquement ou billet électronique",
+    "privacy": "Votre billet est lu en mémoire et n'est jamais enregistré. Nous ne lisons pas votre nom.",
+    "orType": "Pas de PDF ? Saisissez votre vol",
+    "flightNumber": "Numéro de vol",
+    "flightNumberHint": "Lettres et chiffres sur votre billet, par exemple OS712",
+    "date": "Date",
+    "departureTime": "Heure de départ",
+    "destination": "Destination (code de l'aéroport, facultatif)",
+    "destinationHint": "3 lettres sur votre billet, par exemple LTN pour Londres Luton",
+    "bags": "Avez-vous une valise à enregistrer ?",
+    "bagsYes": "Oui",
+    "bagsNo": "Non, seulement un bagage à main",
+    "bagsUnknown": "Je ne sais pas",
+    "continue": "Voir mon plan",
+    "sample": "Essayer un vol d'exemple",
+    "sampleHint": "Košice → Londres, départ dans 2 heures environ",
+    "reading": "Lecture de votre billet…",
+    "readFailed": "Nous n'avons pas pu lire ce fichier. Veuillez saisir votre vol vous-même.",
+    "checkDetails": "Veuillez vérifier ce que nous avons trouvé",
+    "foundBy_llm": "Lu sur votre billet par une IA. Veuillez vérifier.",
+    "foundBy_pattern": "Lu sur votre billet. Veuillez vérifier.",
+    "notSupported": "Pour l'instant, cette application couvre les départs de Vienne (VIE) et de Košice (KSC).",
+    "required": "Veuillez remplir ce champ"
+  },
+  "status": {
+    "on_time": "À l'heure",
+    "delayed": "Retardé",
+    "cancelled": "Annulé",
+    "boarding": "Embarquement",
+    "departed": "Parti",
+    "unknown": "Pas de statut en direct",
+    "gate": "Porte",
+    "gateTbd": "pas encore",
+    "updated": "mis à jour {time}",
+    "checked": "vérifié {time}",
+    "departs": "Départ",
+    "newTime": "Nouvelle heure",
+    "source": "Statut fourni par",
+    "noLive": "Nous n'avons pas de statut en direct pour ce vol. Les heures ci-dessous viennent de votre billet. Regardez les écrans des départs à l'aéroport.",
+    "board": "Tableau officiel des départs",
+    "unavailable": "Statut en direct indisponible",
+    "unavailableSince": "Statut en direct indisponible · dernière mise à jour {time}",
+    "delayedBy": "+{min} min"
+  },
+  "banner": {
+    "delayed": "Votre vol a {min} minutes de retard. Nouveau départ : {time}. Votre plan a été mis à jour.",
+    "gate": "Changement de porte : maintenant porte {gate} (avant : {old}).",
+    "cancelled": "Votre vol a été annulé. Voici ce qu'il faut faire maintenant.",
+    "back": "Le statut de votre vol a changé : {status}.",
+    "dismiss": "OK, compris"
+  },
+  "timeline": {
+    "title": "Votre plan",
+    "now": "Maintenant",
+    "next": "Ensuite",
+    "done": "Fait",
+    "whatHappens": "Que se passe-t-il ici ?",
+    "estimate": "L'heure est notre estimation. Prévoyez un peu de marge si vous le pouvez.",
+    "beforeStart": "Vous n'avez rien à faire pour l'instant. Votre première étape est à {time}.",
+    "after": "Votre porte d'embarquement est fermée.",
+    "travel": "Temps de trajet jusqu'à l'aéroport",
+    "travelMin": "{min} min",
+    "assistanceToggle": "J'utilise un fauteuil roulant ou j'ai besoin d'assistance",
+    "assistanceOn": "Le plan avec assistance est activé. Nous avons ajouté du temps et une étape pour l'assistance.",
+    "sourceEstimate": "Estimation de Ask the Airport",
+    "forget": "Supprimer ce vol"
+  },
+  "steps": {
+    "leave_home": {
+      "title": "Partir de chez vous",
+      "do": "Partez maintenant pour l'aéroport.",
+      "explain": "Les aéroports vous demandent d'arriver bien avant votre vol, car l'enregistrement, le contrôle de sécurité et le trajet jusqu'à la porte prennent du temps, et les files d'attente peuvent être longues. Prenez votre passeport ou votre carte d'identité, et votre billet."
+    },
+    "arrive": {
+      "title": "Arrivée à l'aéroport",
+      "do": "Entrez dans le hall des départs et cherchez les écrans.",
+      "explain": "Les écrans des départs affichent tous les vols par heure et par numéro de vol. Cherchez votre numéro de vol : l'écran vous indique à quel comptoir d'enregistrement aller et, plus tard, votre porte d'embarquement. Si quelque chose n'est pas clair, le comptoir d'information peut vous aider."
+    },
+    "assistance": {
+      "title": "Rejoindre l'assistance",
+      "do": "Allez au point d'assistance ou dites au personnel de l'enregistrement que vous avez besoin d'assistance.",
+      "explain": "Dans l'UE, les aéroports doivent aider gratuitement les passagers à mobilité réduite, de leur arrivée jusqu'à leur siège dans l'avion. L'aide fonctionne mieux si vous avez prévenu votre compagnie aérienne au moins 48 heures avant le vol, mais vous pouvez aussi la demander le jour même."
+    },
+    "checkin": {
+      "title": "Enregistrement et dépôt de la valise",
+      "do": "Allez au comptoir d'enregistrement de votre compagnie aérienne et déposez votre valise.",
+      "do_no_bags": "Si vous êtes déjà enregistré en ligne, passez le comptoir et allez directement au contrôle de sécurité.",
+      "do_unknown_bags": "Si vous avez une valise, déposez-la au comptoir de votre compagnie aérienne. Sinon, et si vous êtes enregistré en ligne, allez au contrôle de sécurité.",
+      "explain": "L'enregistrement confirme que vous êtes bien sur le vol. Le personnel pèse votre valise et vous donne un reçu. Gardez ce reçu : vous en aurez besoin si votre valise est perdue. Votre bagage à main reste avec vous."
+    },
+    "security": {
+      "title": "Contrôle de sécurité",
+      "do": "Suivez les panneaux vers le contrôle de sécurité et gardez votre carte d'embarquement à la main.",
+      "explain": "Tout le monde passe le contrôle de sécurité. Vous posez votre bagage à main, votre veste, votre ceinture et vos objets en métal dans un bac, puis vous passez sous un portique de détection. Les règles pour les liquides changent selon les aéroports : posez-nous la question pour cet aéroport dans l'onglet « Questions »."
+    },
+    "passport": {
+      "title": "Contrôle des passeports",
+      "do": "Montrez votre passeport ou votre carte d'identité au contrôle des passeports.",
+      "do_maybe": "Si vous voyez un contrôle des passeports sur votre chemin, montrez-y votre passeport ou votre carte d'identité.",
+      "explain": "Votre vol quitte l'espace Schengen. Un agent vérifie donc votre passeport avant que vous puissiez aller à la porte. Aux heures de pointe, les files d'attente peuvent être longues.",
+      "explain_maybe": "Nous n'avons pas pu savoir si votre vol quitte l'espace Schengen. Par prudence, nous avons prévu du temps pour le contrôle des passeports."
+    },
+    "walk_gate": {
+      "title": "Aller à votre porte",
+      "do": "Cherchez votre numéro de porte sur les écrans et allez-y.",
+      "explain": "La porte d'embarquement est l'endroit où vous montez dans l'avion. Le numéro de porte apparaît sur les écrans environ une heure avant le départ et peut changer : vérifiez de nouveau en chemin. Il y a des boutiques et des toilettes sur le chemin des portes."
+    },
+    "boarding": {
+      "title": "Début de l'embarquement",
+      "do": "Restez à votre porte et écoutez les annonces pour votre numéro de vol.",
+      "explain": "À la porte, le personnel vérifie votre carte d'embarquement et votre passeport. Ensuite, vous allez à l'avion à pied ou en bus. L'embarquement peut se faire par groupes : suivez les annonces."
+    },
+    "gate_closes": {
+      "title": "Fermeture de la porte",
+      "do": "Passez la porte avant cette heure.",
+      "explain": "Une fois la porte fermée, vous ne pouvez plus embarquer, même si l'avion est encore là. C'est une règle de la compagnie aérienne, pas de l'aéroport."
+    }
+  },
+  "disruption": {
+    "title": "Que faire maintenant",
+    "delayedTitle": "Votre vol est retardé",
+    "cancelledTitle": "Votre vol est annulé",
+    "stayCalm": "Vous n'êtes pas seul. Voici vos prochaines étapes.",
+    "rightsTitle": "Ce à quoi vous pourriez avoir droit",
+    "rightsNote": "Selon les règles de l'UE. Votre droit dépend de détails que nous ne pouvons pas vérifier : renseignez-vous auprès de votre compagnie aérienne.",
+    "notLegal": "Information, pas un conseil juridique. La compagnie aérienne décide d'abord ; les organismes nationaux chargés de l'application traitent les réclamations.",
+    "conditions": "Conditions",
+    "mayBe": "Vous pourriez avoir droit à",
+    "readArticle": "Lire le texte de loi",
+    "showPlan": "Voir mon plan mis à jour",
+    "hidePlan": "Masquer le plan",
+    "whereToGo": "Où aller",
+    "unknownPlace": "Nous n'avons pas d'information fiable sur l'endroit où cela se trouve à l'aéroport de {airport}. Demandez au comptoir d'information.",
+    "delay": {
+      "s1": "Ne quittez pas l'aéroport. Si la situation change, votre vol peut partir plus tôt que la nouvelle heure.",
+      "s2": "Continuez à regarder les écrans des départs et les messages de votre compagnie aérienne.",
+      "s3": "Gardez les reçus de la nourriture et des boissons que vous achetez pendant l'attente.",
+      "s4": "Si le retard atteint plusieurs heures, demandez des bons repas à votre compagnie aérienne."
+    },
+    "cancel": {
+      "s1": "Ne rentrez pas encore chez vous et ne repassez pas le contrôle de sécurité.",
+      "s2": "Allez au comptoir de votre compagnie aérienne (comptoir billets ou correspondances). Si vous ne le trouvez pas, demandez au comptoir d'information.",
+      "s3": "Demandez un nouveau vol ou le remboursement de votre billet. La compagnie aérienne doit vous laisser choisir.",
+      "s4": "Si vous avez déjà déposé une valise, demandez où la récupérer.",
+      "s5": "Si vous devez attendre, demandez de la nourriture, des boissons et, si vous devez rester la nuit, un hôtel. Gardez tous les reçus."
+    },
+    "prm": {
+      "s0": "Dites à n'importe quel membre du personnel que vous avez besoin d'assistance. Vous n'avez pas à faire la queue : la compagnie aérienne doit vous donner la priorité.",
+      "contact": "Contact pour l'assistance",
+      "noContact": "Nous n'avons pas de numéro de téléphone vérifié pour l'assistance à l'aéroport de {airport}. Demandez à un membre du personnel de l'aéroport ou au comptoir d'information d'appeler l'assistance pour vous."
+    }
+  },
+  "rights": {
+    "care": {
+      "title": "Repas, boissons et deux appels ou e-mails",
+      "cond": "Si le retard est d'au moins 2 h (vols jusqu'à 1500 km), 3 h (1500–3500 km) ou 4 h (vols plus longs), ou si le vol est annulé."
+    },
+    "hotel": {
+      "title": "Hôtel et transport jusqu'à l'hôtel",
+      "cond": "Si vous devez attendre le nouveau départ pendant la nuit."
+    },
+    "refund": {
+      "title": "Le remboursement ou un nouveau vol",
+      "cond": "Si le vol est annulé, ou retardé d'au moins 5 heures (remboursement)."
+    },
+    "compensation": {
+      "title": "Indemnisation de 250 €, 400 € ou 600 €",
+      "cond": "Dépend de la distance. Non due si vous avez été prévenu 14 jours ou plus à l'avance, ou si l'annulation est due à des circonstances extraordinaires (par exemple le mauvais temps)."
+    },
+    "priority": {
+      "title": "Priorité et prise en charge des passagers à mobilité réduite",
+      "cond": "Les compagnies aériennes doivent donner la priorité aux personnes à mobilité réduite et à leurs accompagnateurs."
+    },
+    "assistance": {
+      "title": "Assistance gratuite à l'aéroport",
+      "cond": "Pour les passagers à mobilité réduite. Idéalement, prévenez la compagnie aérienne 48 heures à l'avance, mais même sans préavis, l'aéroport doit faire des efforts raisonnables."
+    },
+    "scope": "Ces règles s'appliquent parce que votre vol part d'un aéroport de l'UE.",
+    "distance": "Votre vol fait environ {km} km.",
+    "distanceUnknown": "Nous ne connaissons pas la distance du vol, nous affichons donc toutes les conditions.",
+    "notYet": "Avec le retard actuel, les règles de l'UE n'imposent pas encore de repas. Pour votre vol, cela commence à {h} heures."
+  },
+  "ask": {
+    "title": "Demandez à l'aéroport de {airport}",
+    "lead": "Posez vos questions sur les services, les horaires d'ouverture, les règles du contrôle de sécurité, la consigne à bagages ou le trajet vers la ville.",
+    "placeholder": "Par exemple : Y a-t-il une pharmacie ?",
+    "send": "Demander",
+    "thinking": "Recherche dans les informations de l'aéroport…",
+    "noInfo": "Je n'ai pas d'information fiable à ce sujet.",
+    "noInfoHint": "Le personnel du comptoir d'information peut vous aider. Nous pouvons vous aider à leur poser la question.",
+    "talkToStaff": "Demander au personnel en {lang}",
+    "sources": "Sources",
+    "retrieved": "vérifié le {date}",
+    "original": "Original",
+    "error": "Une erreur s'est produite. Veuillez réessayer ou demander au personnel.",
+    "offline": "Le service de réponses n'est pas disponible pour le moment. Voici les informations correspondantes du site de l'aéroport :",
+    "suggestions": "Vous pouvez demander",
+    "s1": "Y a-t-il une pharmacie ?",
+    "s2": "Puis-je passer des liquides au contrôle de sécurité ?",
+    "s3": "Où puis-je laisser mes bagages ?",
+    "s4": "Comment aller au centre-ville ?",
+    "you": "Vous",
+    "airportSays": "Informations de l'aéroport"
+  },
+  "staff": {
+    "title": "Parler au personnel",
+    "lead": "Écrivez ou dites ce dont vous avez besoin. Nous en faisons une phrase polie en {lang}, que vous pouvez montrer ou faire écouter au personnel.",
+    "yourQuestion": "Que voulez-vous demander ?",
+    "placeholder": "Par exemple : Où puis-je trouver de l'aide pour mon fauteuil roulant ?",
+    "make": "Créer la phrase en {lang}",
+    "showThis": "Montrez ceci au personnel",
+    "speak": "Lire à voix haute",
+    "listen": "Écouter la réponse du personnel",
+    "listening": "Écoute en cours… demandez au personnel de parler maintenant",
+    "stop": "Arrêter",
+    "typeReply": "Ou laissez le personnel écrire la réponse ici",
+    "replyPlaceholder": "Le personnel peut écrire ici en {lang}",
+    "translate": "Traduire la réponse",
+    "theySaid": "Le personnel a dit",
+    "meaning": "Dans votre langue",
+    "noMic": "La saisie vocale ne fonctionne pas dans ce navigateur. Le personnel peut écrire la réponse à la place.",
+    "noVoice": "Ce navigateur ne peut pas lire la phrase à voix haute. Montrez plutôt l'écran.",
+    "phrases": "Phrases toutes prêtes",
+    "error": "La traduction n'est pas disponible pour le moment. Utilisez une phrase toute prête.",
+    "working": "Traduction en cours…",
+    "readyMade": {
+      "help": "Excusez-moi, pourriez-vous m'aider, s'il vous plaît ?",
+      "cancelled": "Mon vol a été annulé. Où dois-je aller ?",
+      "wheelchair": "Je suis en fauteuil roulant. J'ai besoin d'assistance, s'il vous plaît.",
+      "gate": "Où se trouve ma porte d'embarquement ?",
+      "bag": "Où puis-je récupérer ma valise ?"
+    }
+  },
+  "demo": {
+    "title": "Contrôle de la démo",
+    "step": "Étape du scénario",
+    "next": "Événement suivant",
+    "reset": "Réinitialiser",
+    "clock": "Décalage horaire",
+    "loadSample": "Charger un billet d'exemple"
+  },
+  "route": {
+    "use": "Utiliser ma position pour le temps de trajet",
+    "locating": "Recherche de l'itinéraire…",
+    "result": "Environ {min} min en voiture ({km} km). Nous avons ajouté du temps pour la circulation et pour entrer dans le terminal.",
+    "error": "Nous n'avons pas pu calculer d'itinéraire. Veuillez choisir votre temps de trajet ci-dessus.",
+    "denied": "La localisation est désactivée. Veuillez choisir votre temps de trajet ci-dessus.",
+    "privacy": "Votre position est utilisée une seule fois pour calculer l'itinéraire et n'est pas enregistrée."
+  },
+  "lang": {
+    "sk": "slovaque",
+    "de": "allemand"
+  },
+  "common": {
+    "close": "Fermer",
+    "back": "Retour",
+    "loading": "Chargement…",
+    "minutes": "min"
+  }
+}
