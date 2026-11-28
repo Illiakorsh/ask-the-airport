@@ -11,13 +11,14 @@ import { Home } from "./Home";
 import { Trip } from "./Trip";
 import { DemoPanel } from "./DemoPanel";
 import { StatusPill } from "./StatusPill";
-import { SourceChip, UpdatedStamp } from "./SourceChip";
+import { SourceChip } from "./SourceChip";
 import { Icon, type IconName } from "./Icon";
 import { Ask } from "./Ask";
 import { Staff } from "./Staff";
 import { ConfirmDialog } from "./ConfirmDialog";
+import { MapTab, type MapFocus } from "./MapTab";
 
-export type Tab = "trip" | "ask" | "staff";
+export type Tab = "trip" | "ask" | "map" | "staff";
 
 export default function App() {
   const [locale, setLocale, ready] = useStored<Locale>("ata.locale", "en");
@@ -43,6 +44,7 @@ function Shell({ locale, setLocale, ready }: { locale: Locale; setLocale: (l: Lo
   const [clockOffset, setClockOffset] = useStored<number>("ata.clock", 0);
   const [tab, setTab] = useState<Tab>("trip");
   const [staffText, setStaffText] = useState("");
+  const [mapFocus, setMapFocus] = useState<MapFocus | null>(null);
   const [dark, setDark] = useState(false);
   const [draftOpen, setDraftOpen] = useState(false);
   const [confirmReset, setConfirmReset] = useState(false);
@@ -54,7 +56,9 @@ function Shell({ locale, setLocale, ready }: { locale: Locale; setLocale: (l: Lo
   type Nav = { ata: 1; ticket: boolean; tab: Tab; draft: boolean };
   const nav = useRef<Nav>({ ata: 1, ticket: false, tab: "trip", draft: false });
   const ticketRef = useRef(ticket);
-  ticketRef.current = ticket;
+  useEffect(() => {
+    ticketRef.current = ticket;
+  }, [ticket]);
   const navTo = useCallback((patch: Partial<Nav>, mode: "push" | "replace" = "push") => {
     const next = { ...nav.current, ...patch };
     nav.current = next;
@@ -92,6 +96,7 @@ function Shell({ locale, setLocale, ready }: { locale: Locale; setLocale: (l: Lo
 
   const goTab = (id: Tab) => {
     if (id === nav.current.tab) return;
+    if (id === "map") setMapFocus(null);
     setTab(id);
     navTo({ tab: id });
     window.scrollTo({ top: 0 });
@@ -126,6 +131,14 @@ function Shell({ locale, setLocale, ready }: { locale: Locale; setLocale: (l: Lo
     () => (ticket ? flightContext(ticket, profile, st, computePlan(ticket, profile, st, prm, travel), prm) : null),
     [ticket, profile, st, prm, travel],
   );
+
+  // "Updated 16:32" split into a tile label and value; the label is the locale string without the time.
+  const stampTime = st
+    ? formatClock(flight.stale && flight.lastSuccessAt ? flight.lastSuccessAt : st.updatedAt, profile.timeZone)
+    : flight.checkedAt
+      ? formatClock(flight.checkedAt, profile.timeZone)
+      : null;
+  const stampLabel = t(st || !flight.checkedAt ? "status.updated" : "status.checked", { time: "" }).replace(/[:\s]+$|^\s+/g, "");
 
   function toggleTheme() {
     const next = !dark;
@@ -177,12 +190,14 @@ function Shell({ locale, setLocale, ready }: { locale: Locale; setLocale: (l: Lo
 
         {ticket ? (
           <div className="border-t border-white/10 px-4 pb-3 pt-2">
-            <div className="flex items-center justify-between gap-2">
+            <div className="flex items-start gap-2">
+              {/* The back arrow is the header's only way out of the trip ("Change flight", with confirmation). */}
               <button
                 type="button"
                 onClick={() => setConfirmReset(true)}
-                aria-label={t("trip.back")}
-                className="-ml-1 flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-white/10"
+                aria-label={t("trip.change")}
+                title={t("trip.change")}
+                className="-ml-1 mt-0.5 flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-white/10"
               >
                 <Icon name="back" size={22} />
               </button>
@@ -191,22 +206,20 @@ function Shell({ locale, setLocale, ready }: { locale: Locale; setLocale: (l: Lo
                   {ticket.origin}
                   {ticket.destination ? ` → ${ticket.destination}` : ""}
                 </div>
-                <div className="flex items-baseline gap-2">
+                {/* Flight number and status share a row; the pill wraps below when space is tight, never overlaps. */}
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
                   <span className="text-[28px] font-extrabold leading-none tracking-tight tabular">{ticket.flightNumber}</span>
-                  <button type="button" onClick={() => setConfirmReset(true)} className="min-h-8 text-[13px] font-bold text-sign underline underline-offset-2">
-                    {t("trip.change")}
-                  </button>
+                  <StatusPill status={st?.status ?? "unknown"} extra={st?.status === "delayed" ? ` ${t("status.delayedBy", { min: st.delayMinutes })}` : undefined} />
                 </div>
               </div>
-              <StatusPill status={st?.status ?? "unknown"} extra={st?.status === "delayed" ? ` ${t("status.delayedBy", { min: st.delayMinutes })}` : undefined} />
             </div>
-            <div className="mt-2 grid grid-cols-3 gap-2">
+            <div className="mt-2 grid grid-cols-[1.15fr_0.8fr_1.05fr] gap-2">
               <div className="rounded-lg bg-white/8 px-2.5 py-1.5">
                 <div className="text-[11px] font-bold uppercase tracking-wider text-white/60">{t("status.departs")}</div>
-                <div className="text-[20px] font-extrabold tabular">
+                <div className="flex flex-wrap items-baseline gap-x-1 text-[20px] font-extrabold tabular">
                   {st?.status === "delayed" && st.estimatedDeparture ? (
                     <>
-                      <s className="mr-1 text-[14px] text-white/50">{ticket.scheduledDeparture}</s>
+                      <s className="text-[14px] text-white/50">{ticket.scheduledDeparture}</s>
                       <span className="text-[#fbbf24]">{formatClock(st.estimatedDeparture, profile.timeZone)}</span>
                     </>
                   ) : (
@@ -218,11 +231,10 @@ function Shell({ locale, setLocale, ready }: { locale: Locale; setLocale: (l: Lo
                 <div className="text-[11px] font-bold uppercase tracking-wider opacity-70">{t("status.gate")}</div>
                 <div className="text-[20px] font-extrabold tabular">{st?.gate ?? <span className="text-[15px]">{t("status.gateTbd")}</span>}</div>
               </div>
-              <div className="flex flex-col justify-center gap-1 rounded-lg bg-white/8 px-2 py-1.5">
-                <UpdatedStamp
-                  tone="inverse"
-                  text={st ? t("status.updated", { time: formatClock(flight.stale && flight.lastSuccessAt ? flight.lastSuccessAt : st.updatedAt, profile.timeZone) }) : flight.checkedAt ? t("status.checked", { time: formatClock(flight.checkedAt, profile.timeZone) }) : "…"}
-                />
+              <div className="min-w-0 rounded-lg bg-white/8 px-2.5 py-1.5">
+                {/* Label and time on separate lines, like the other tiles, so long words (AKTUALISIERT) fit at 360px. */}
+                <div className="text-[11px] font-bold uppercase tracking-normal text-white/60 hyphens-auto">{stampLabel}</div>
+                <div className="text-[17px] font-extrabold tabular text-white/90">{stampTime ?? "…"}</div>
               </div>
             </div>
             <div className="mt-2 flex flex-wrap items-center gap-2 text-[12px] text-white/75">
@@ -304,6 +316,22 @@ function Shell({ locale, setLocale, ready }: { locale: Locale; setLocale: (l: Lo
               setStaffText(q);
               goTab("staff");
             }}
+            onShowOnMap={(f) => {
+              goTab("map");
+              setMapFocus(f);
+            }}
+          />
+        ) : tab === "map" ? (
+          <MapTab
+            airport={profile}
+            dark={dark}
+            highlightAccess={prm}
+            myGate={st?.gate ?? null}
+            focus={mapFocus}
+            onAskStaff={() => {
+              setStaffText("");
+              goTab("staff");
+            }}
           />
         ) : (
           <Staff airport={profile} initialText={staffText} />
@@ -314,10 +342,11 @@ function Shell({ locale, setLocale, ready }: { locale: Locale; setLocale: (l: Lo
         aria-label="Main"
         className="fixed inset-x-0 bottom-0 z-40 mx-auto w-full max-w-[440px] border-t border-line bg-card/95 pb-[env(safe-area-inset-bottom)] backdrop-blur md:bottom-6 md:rounded-b-[28px]"
       >
-        <ul className="grid grid-cols-3">
+        <ul className="grid grid-cols-4">
           {([
             ["trip", "plane"],
             ["ask", "chat"],
+            ["map", "map"],
             ["staff", "people"],
           ] as [Tab, IconName][]).map(([id, icon]) => (
             <li key={id}>
@@ -325,7 +354,7 @@ function Shell({ locale, setLocale, ready }: { locale: Locale; setLocale: (l: Lo
                 type="button"
                 onClick={() => goTab(id)}
                 aria-current={tab === id ? "page" : undefined}
-                className={`flex min-h-16 w-full flex-col items-center justify-center gap-0.5 text-[13px] font-extrabold ${tab === id ? "text-ink" : "text-muted"}`}
+                className={`flex min-h-16 w-full flex-col items-center justify-center gap-0.5 px-0.5 text-center text-[13px] font-extrabold leading-tight ${tab === id ? "text-ink" : "text-muted"}`}
               >
                 <span className={`flex h-8 w-14 items-center justify-center rounded-full ${tab === id ? "bg-sign text-sign-ink" : ""}`}>
                   <Icon name={icon} size={22} />

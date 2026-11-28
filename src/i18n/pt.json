@@ -10,6 +10,7 @@
   "nav": {
     "trip": "A minha viagem",
     "ask": "Perguntar",
+    "map": "Mapa",
     "staff": "Falar com funcionários"
   },
   "airport": {
@@ -88,8 +89,7 @@
     "travelMin": "{min} min",
     "assistanceToggle": "Uso cadeira de rodas ou preciso de assistência",
     "assistanceOn": "O plano com assistência está ativo. Acrescentámos tempo e um passo de assistência.",
-    "sourceEstimate": "Estimativa do Ask the Airport",
-    "forget": "Remover este voo"
+    "sourceEstimate": "Estimativa do Ask the Airport"
   },
   "steps": {
     "leave_home": {
@@ -335,11 +335,54 @@
     "transitNoRide": "O operador não publica a duração da viagem, por isso não conseguimos estimá-la. Use o Google Maps para uma ligação exata e defina o tempo manualmente. Até lá, planeamos com {min} min."
   },
   "trip": {
-    "back": "Voltar ao início",
     "change": "Mudar de voo",
     "confirmTitle": "Começar de novo com outro voo?",
     "confirmBody": "Isto remove o seu voo e o seu plano de viagem deste dispositivo. A escolha do aeroporto mantém-se.",
     "confirmYes": "Sim, começar de novo",
     "confirmNo": "Manter o meu voo"
+  },
+  "map": {
+    "title": "Mapa do aeroporto {airport}",
+    "honesty": "Dados mapeados pela comunidade, podem estar incompletos ou desatualizados.",
+    "filters": "Mostrar no mapa",
+    "all": "Tudo",
+    "cat": {
+      "food": "Comida e bebida",
+      "shops": "Lojas",
+      "toilets": "Banheiros",
+      "medical": "Farmácia e atendimento médico",
+      "cash": "Dinheiro e caixa eletrônico",
+      "info": "Informações e ajuda",
+      "gates": "Portões",
+      "transport": "Paradas de transporte"
+    },
+    "empty": "Nada mapeado aqui; pergunte à equipe.",
+    "levelPicker": "Andar",
+    "allLevels": "Todos os andares",
+    "level": "Nível {n}",
+    "levelLabel": "Andar",
+    "levelUnknown": "Não mapeado",
+    "untaggedNote": "{n} pontos não têm andar nos dados do mapa e aparecem apenas em Todos os andares.",
+    "hours": "Horário",
+    "hoursUnknown": "Não mapeado",
+    "wheelchair": {
+      "yes": "Acessível para cadeira de rodas",
+      "limited": "Parcialmente acessível para cadeira de rodas",
+      "no": "Não acessível para cadeira de rodas",
+      "other": "Acesso para cadeira de rodas: veja a fonte"
+    },
+    "accessNote": "Modo assistência: anéis azuis marcam lugares com acesso para cadeira de rodas e balcões de informação.",
+    "yourGate": "Seu portão {gate}: mostrar no mapa",
+    "yourGateShort": "seu portão",
+    "gateMissing": "O portão {gate} não está no mapa da comunidade. Siga as placas amarelas de portão ou pergunte à equipe.",
+    "gate": "Portão {ref}",
+    "tilt": "3D",
+    "flat": "Plano",
+    "loading": "Carregando mapa…",
+    "failed": "Não foi possível carregar o mapa. Verifique sua conexão; o resto do app ainda funciona.",
+    "close": "Fechar",
+    "credit": "Pontos © OpenStreetMap contributors (ODbL). Blocos do mapa: OpenFreeMap, © OpenMapTiles.",
+    "showOnMap": "Mostrar no mapa: {category}",
+    "communityHint": "Dados do mapa da comunidade, não verificados pelo aeroporto."
   }
 }

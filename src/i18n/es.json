@@ -10,6 +10,7 @@
   "nav": {
     "trip": "Mi viaje",
     "ask": "Preguntar",
+    "map": "Mapa",
     "staff": "Hablar con el personal"
   },
   "airport": {
@@ -88,8 +89,7 @@
     "travelMin": "{min} min",
     "assistanceToggle": "Uso silla de ruedas o necesito asistencia",
     "assistanceOn": "El plan con asistencia está activado. Hemos añadido tiempo y un paso de asistencia.",
-    "sourceEstimate": "Estimación de Ask the Airport",
-    "forget": "Quitar este vuelo"
+    "sourceEstimate": "Estimación de Ask the Airport"
   },
   "steps": {
     "leave_home": {
@@ -335,11 +335,54 @@
     "transitNoRide": "El operador no publica cuánto dura el trayecto, así que no podemos estimarlo. Use Google Maps para ver una conexión exacta y fije el tiempo usted mismo. Mientras tanto, planificamos con {min} min."
   },
   "trip": {
-    "back": "Volver al inicio",
     "change": "Cambiar de vuelo",
     "confirmTitle": "¿Empezar de nuevo con otro vuelo?",
     "confirmBody": "Esto elimina su vuelo y su plan de viaje de este dispositivo. Su elección de aeropuerto se mantiene.",
     "confirmYes": "Sí, empezar de nuevo",
     "confirmNo": "Mantener mi vuelo"
+  },
+  "map": {
+    "title": "Mapa del aeropuerto {airport}",
+    "honesty": "Datos del mapa creados por la comunidad; pueden estar incompletos o desactualizados.",
+    "filters": "Mostrar en el mapa",
+    "all": "Todo",
+    "cat": {
+      "food": "Comida y bebida",
+      "shops": "Tiendas",
+      "toilets": "Baños",
+      "medical": "Farmacia y atención médica",
+      "cash": "Efectivo y cajero automático",
+      "info": "Información y ayuda",
+      "gates": "Puertas",
+      "transport": "Paradas de transporte"
+    },
+    "empty": "No hay nada en el mapa aquí; pregunta al personal.",
+    "levelPicker": "Planta",
+    "allLevels": "Todas las plantas",
+    "level": "Planta {n}",
+    "levelLabel": "Planta",
+    "levelUnknown": "No está en el mapa",
+    "untaggedNote": "{n} puntos no tienen planta en los datos del mapa y solo aparecen en Todas las plantas.",
+    "hours": "Horario",
+    "hoursUnknown": "No está en el mapa",
+    "wheelchair": {
+      "yes": "Accesible para sillas de ruedas",
+      "limited": "Parcialmente accesible para sillas de ruedas",
+      "no": "No accesible para sillas de ruedas",
+      "other": "Acceso para sillas de ruedas: consulta la fuente"
+    },
+    "accessNote": "Modo asistencia: los anillos azules marcan lugares indicados como accesibles para sillas de ruedas y mostradores de información.",
+    "yourGate": "Tu puerta {gate}: mostrar en el mapa",
+    "yourGateShort": "tu puerta",
+    "gateMissing": "La puerta {gate} no está en el mapa de la comunidad. Sigue las señales amarillas de puertas o pregunta al personal.",
+    "gate": "Puerta {ref}",
+    "tilt": "3D",
+    "flat": "Plano",
+    "loading": "Cargando el mapa…",
+    "failed": "No se pudo cargar el mapa. Revisa tu conexión; el resto de la app sigue funcionando.",
+    "close": "Cerrar",
+    "credit": "Puntos © colaboradores de OpenStreetMap (ODbL). Teselas del mapa: OpenFreeMap, © OpenMapTiles.",
+    "showOnMap": "Mostrar en el mapa: {category}",
+    "communityHint": "De datos del mapa de la comunidad, no verificados por el aeropuerto."
   }
 }

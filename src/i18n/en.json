@@ -10,6 +10,7 @@
   "nav": {
     "trip": "My trip",
     "ask": "Ask",
+    "map": "Map",
     "staff": "Talk to staff"
   },
   "airport": {
@@ -88,8 +89,7 @@
     "travelMin": "{min} min",
     "assistanceToggle": "I use a wheelchair or need assistance",
     "assistanceOn": "Assistance plan is on. We added time and an assistance step.",
-    "sourceEstimate": "Ask the Airport estimate",
-    "forget": "Remove this flight"
+    "sourceEstimate": "Ask the Airport estimate"
   },
   "steps": {
     "leave_home": {
@@ -338,11 +338,54 @@
     "typeHere": "Please type your reply here"
   },
   "trip": {
-    "back": "Back to start",
     "change": "Change flight",
     "confirmTitle": "Start over with another flight?",
     "confirmBody": "This removes your flight and travel plan from this device. Your airport choice stays.",
     "confirmYes": "Yes, start over",
     "confirmNo": "Keep my flight"
+  },
+  "map": {
+    "title": "{airport} Airport map",
+    "honesty": "Community-mapped data, may be incomplete or out of date.",
+    "filters": "Show on the map",
+    "all": "All",
+    "cat": {
+      "food": "Food and drink",
+      "shops": "Shops",
+      "toilets": "Toilets",
+      "medical": "Pharmacy and medical",
+      "cash": "Cash and ATM",
+      "info": "Information and assistance",
+      "gates": "Gates",
+      "transport": "Transport stops"
+    },
+    "empty": "Nothing mapped here; ask staff.",
+    "levelPicker": "Floor",
+    "allLevels": "All floors",
+    "level": "Level {n}",
+    "levelLabel": "Floor",
+    "levelUnknown": "Not mapped",
+    "untaggedNote": "{n} points have no floor in the map data and appear only under All floors.",
+    "hours": "Hours",
+    "hoursUnknown": "Not mapped",
+    "wheelchair": {
+      "yes": "Wheelchair accessible",
+      "limited": "Partly wheelchair accessible",
+      "no": "Not wheelchair accessible",
+      "other": "Wheelchair access: see source"
+    },
+    "accessNote": "Assistance mode: blue rings mark places tagged as wheelchair accessible and information desks.",
+    "yourGate": "Your gate {gate}: show on map",
+    "yourGateShort": "your gate",
+    "gateMissing": "Gate {gate} is not on the community map. Follow the yellow gate signs or ask staff.",
+    "gate": "Gate {ref}",
+    "tilt": "3D",
+    "flat": "Flat",
+    "loading": "Loading map…",
+    "failed": "The map could not load. Check your connection; the rest of the app still works.",
+    "close": "Close",
+    "credit": "Points © OpenStreetMap contributors (ODbL). Map tiles: OpenFreeMap, © OpenMapTiles.",
+    "showOnMap": "Show on map: {category}",
+    "communityHint": "From community map data, not checked by the airport."
   }
 }

@@ -10,6 +10,7 @@
   "nav": {
     "trip": "Mon voyage",
     "ask": "Questions",
+    "map": "Carte",
     "staff": "Parler au personnel"
   },
   "airport": {
@@ -88,8 +89,7 @@
     "travelMin": "{min} min",
     "assistanceToggle": "J'utilise un fauteuil roulant ou j'ai besoin d'assistance",
     "assistanceOn": "Le plan avec assistance est activé. Nous avons ajouté du temps et une étape pour l'assistance.",
-    "sourceEstimate": "Estimation de Ask the Airport",
-    "forget": "Supprimer ce vol"
+    "sourceEstimate": "Estimation de Ask the Airport"
   },
   "steps": {
     "leave_home": {
@@ -335,11 +335,54 @@
     "transitNoRide": "L'exploitant ne publie pas la durée du trajet, nous ne pouvons donc pas l'estimer. Utilisez Google Maps pour une correspondance exacte et réglez le temps vous-même. En attendant, nous comptons {min} min."
   },
   "trip": {
-    "back": "Retour au début",
     "change": "Changer de vol",
     "confirmTitle": "Recommencer avec un autre vol ?",
     "confirmBody": "Votre vol et votre plan de voyage seront supprimés de cet appareil. Votre choix d'aéroport est conservé.",
     "confirmYes": "Oui, recommencer",
     "confirmNo": "Garder mon vol"
+  },
+  "map": {
+    "title": "Carte de l'aéroport {airport}",
+    "honesty": "Données cartographiques communautaires, peuvent être incomplètes ou obsolètes.",
+    "filters": "Afficher sur la carte",
+    "all": "Tout",
+    "cat": {
+      "food": "Restauration",
+      "shops": "Boutiques",
+      "toilets": "Toilettes",
+      "medical": "Pharmacie et soins",
+      "cash": "Argent et distributeur",
+      "info": "Information et aide",
+      "gates": "Portes",
+      "transport": "Arrêts de transport"
+    },
+    "empty": "Rien n'est indiqué ici ; demandez au personnel.",
+    "levelPicker": "Étage",
+    "allLevels": "Tous les étages",
+    "level": "Niveau {n}",
+    "levelLabel": "Étage",
+    "levelUnknown": "Non indiqué",
+    "untaggedNote": "{n} points n'ont pas d'étage dans les données de la carte et apparaissent seulement sous Tous les étages.",
+    "hours": "Horaires",
+    "hoursUnknown": "Non indiqué",
+    "wheelchair": {
+      "yes": "Accessible en fauteuil roulant",
+      "limited": "Partiellement accessible en fauteuil roulant",
+      "no": "Non accessible en fauteuil roulant",
+      "other": "Accès en fauteuil roulant : voir la source"
+    },
+    "accessNote": "Mode assistance : les cercles bleus indiquent les lieux signalés comme accessibles en fauteuil roulant et les comptoirs d'information.",
+    "yourGate": "Votre porte {gate} : afficher sur la carte",
+    "yourGateShort": "votre porte",
+    "gateMissing": "La porte {gate} n'est pas sur la carte communautaire. Suivez les panneaux jaunes des portes ou demandez au personnel.",
+    "gate": "Porte {ref}",
+    "tilt": "3D",
+    "flat": "À plat",
+    "loading": "Chargement de la carte…",
+    "failed": "La carte n'a pas pu se charger. Vérifiez votre connexion ; le reste de l'application fonctionne toujours.",
+    "close": "Fermer",
+    "credit": "Points © OpenStreetMap contributors (ODbL). Tuiles de carte : OpenFreeMap, © OpenMapTiles.",
+    "showOnMap": "Afficher sur la carte : {category}",
+    "communityHint": "Données cartographiques communautaires, non vérifiées par l'aéroport."
   }
 }

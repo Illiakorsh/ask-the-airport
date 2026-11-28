@@ -10,6 +10,7 @@
   "nav": {
     "trip": "Moje cesta",
     "ask": "Zeptat se",
+    "map": "Mapa",
     "staff": "Mluvit s personálem"
   },
   "airport": {
@@ -88,8 +89,7 @@
     "travelMin": "{min} min",
     "assistanceToggle": "Jezdím na vozíku nebo potřebuji asistenci",
     "assistanceOn": "Plán s asistencí je zapnutý. Přidali jsme čas a krok s asistencí.",
-    "sourceEstimate": "Odhad Ask the Airport",
-    "forget": "Odstranit tento let"
+    "sourceEstimate": "Odhad Ask the Airport"
   },
   "steps": {
     "leave_home": {
@@ -335,11 +335,54 @@
     "transitNoRide": "Dopravce nezveřejňuje, jak dlouho jízda trvá, proto ji neumíme odhadnout. Přesné spojení najdete v Google Maps, čas nastavte sami. Do té doby počítáme s {min} min."
   },
   "trip": {
-    "back": "Zpět na začátek",
     "change": "Změnit let",
     "confirmTitle": "Začít znovu s jiným letem?",
     "confirmBody": "Tímto se z tohoto zařízení odstraní váš let a cestovní plán. Vybrané letiště zůstane.",
     "confirmYes": "Ano, začít znovu",
     "confirmNo": "Ponechat můj let"
+  },
+  "map": {
+    "title": "Mapa letiště {airport}",
+    "honesty": "Data od komunity, mohou být neúplná nebo zastaralá.",
+    "filters": "Zobrazit na mapě",
+    "all": "Vše",
+    "cat": {
+      "food": "Jídlo a pití",
+      "shops": "Obchody",
+      "toilets": "Toalety",
+      "medical": "Lékárna a lékař",
+      "cash": "Hotovost a bankomat",
+      "info": "Informace a pomoc",
+      "gates": "Brány",
+      "transport": "Zastávky dopravy"
+    },
+    "empty": "Zde nic není v mapě; zeptejte se personálu.",
+    "levelPicker": "Podlaží",
+    "allLevels": "Všechna podlaží",
+    "level": "Podlaží {n}",
+    "levelLabel": "Podlaží",
+    "levelUnknown": "Není v mapě",
+    "untaggedNote": "{n} míst nemá v mapě podlaží a zobrazí se jen ve Všech podlažích.",
+    "hours": "Otevírací doba",
+    "hoursUnknown": "Není v mapě",
+    "wheelchair": {
+      "yes": "Bezbariérový přístup",
+      "limited": "Částečně bezbariérový přístup",
+      "no": "Bez bezbariérového přístupu",
+      "other": "Bezbariérový přístup: viz zdroj"
+    },
+    "accessNote": "Režim pomoci: modré kroužky označují místa s bezbariérovým přístupem a informační pulty.",
+    "yourGate": "Vaše brána {gate}: zobrazit na mapě",
+    "yourGateShort": "vaše brána",
+    "gateMissing": "Brána {gate} není v komunitní mapě. Sledujte žluté značky k bránám nebo se zeptejte personálu.",
+    "gate": "Brána {ref}",
+    "tilt": "3D",
+    "flat": "Plochá",
+    "loading": "Načítání mapy…",
+    "failed": "Mapu se nepodařilo načíst. Zkontrolujte připojení; zbytek aplikace funguje.",
+    "close": "Zavřít",
+    "credit": "Body © přispěvatelé OpenStreetMap (ODbL). Mapové dlaždice: OpenFreeMap, © OpenMapTiles.",
+    "showOnMap": "Zobrazit na mapě: {category}",
+    "communityHint": "Z komunitních dat mapy, nekontrolováno letištěm."
   }
 }

@@ -51,12 +51,17 @@ export interface Hit {
   score: number;
 }
 
+/** Normalised question embedding, shared by retrieval and the map-category check. */
+export async function embedQuestion(question: string): Promise<number[]> {
+  const [q] = await embed([question]);
+  return norm(q);
+}
+
 /** Embedding retrieval. Returns only facts above MIN_SCORE. */
-export async function retrieve(airport: AirportCode, question: string): Promise<Hit[]> {
+export async function retrieve(airport: AirportCode, question: string, qv?: number[]): Promise<Hit[]> {
   const { facts, vectors } = await getIndex(airport);
   if (!facts.length) return [];
-  const [q] = await embed([question]);
-  const qn = norm(q);
+  const qn = qv ?? (await embedQuestion(question));
   return facts
     .map((fact, i) => ({ fact, score: dot(qn, vectors[i]) }))
     .sort((a, b) => b.score - a.score)

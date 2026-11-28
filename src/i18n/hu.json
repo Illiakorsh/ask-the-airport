@@ -10,6 +10,7 @@
   "nav": {
     "trip": "Az utam",
     "ask": "Kérdezzen",
+    "map": "Térkép",
     "staff": "Beszéljen a személyzettel"
   },
   "airport": {
@@ -88,8 +89,7 @@
     "travelMin": "{min} perc",
     "assistanceToggle": "Kerekesszéket használok vagy segítségre van szükségem",
     "assistanceOn": "A segítségnyújtási terv be van kapcsolva. Több időt és egy segítségnyújtási lépést adtunk hozzá.",
-    "sourceEstimate": "Ask the Airport becslés",
-    "forget": "Járat eltávolítása"
+    "sourceEstimate": "Ask the Airport becslés"
   },
   "steps": {
     "leave_home": {
@@ -335,11 +335,54 @@
     "transitNoRide": "Az üzemeltető nem teszi közzé a menetidőt, ezért nem tudjuk megbecsülni. Pontos csatlakozásért használja a Google Térképet, és állítsa be az időt saját maga. Addig {min} perccel számolunk."
   },
   "trip": {
-    "back": "Vissza az elejére",
     "change": "Járat módosítása",
     "confirmTitle": "Újrakezdi egy másik járattal?",
     "confirmBody": "Ezzel törli a járatát és az utazási tervét erről az eszközről. A kiválasztott repülőtér megmarad.",
     "confirmYes": "Igen, újrakezdem",
     "confirmNo": "Megtartom a járatomat"
+  },
+  "map": {
+    "title": "{airport} repülőtér térkép",
+    "honesty": "Közösségi térképi adatok, hiányosak vagy elavultak lehetnek.",
+    "filters": "Mutatás a térképen",
+    "all": "Mind",
+    "cat": {
+      "food": "Étel és ital",
+      "shops": "Üzletek",
+      "toilets": "WC-k",
+      "medical": "Gyógyszertár és egészségügy",
+      "cash": "Készpénz és ATM",
+      "info": "Információ és segítség",
+      "gates": "Kapuk",
+      "transport": "Közlekedési megállók"
+    },
+    "empty": "Itt nincs semmi a térképen; kérdezze a személyzetet.",
+    "levelPicker": "Szint",
+    "allLevels": "Minden szint",
+    "level": "{n}. szint",
+    "levelLabel": "Szint",
+    "levelUnknown": "Nincs a térképen",
+    "untaggedNote": "{n} pontnak nincs szintje a térképi adatokban, és csak a Minden szint alatt jelenik meg.",
+    "hours": "Nyitvatartás",
+    "hoursUnknown": "Nincs a térképen",
+    "wheelchair": {
+      "yes": "Kerekesszékkel akadálymentes",
+      "limited": "Részben kerekesszékkel akadálymentes",
+      "no": "Nem kerekesszékkel akadálymentes",
+      "other": "Kerekesszékes hozzáférés: lásd a forrást"
+    },
+    "accessNote": "Segítség mód: a kék gyűrűk a kerekesszékkel akadálymentesként jelölt helyeket és az információs pultokat jelölik.",
+    "yourGate": "Az Ön kapuja: {gate}: mutatás a térképen",
+    "yourGateShort": "az Ön kapuja",
+    "gateMissing": "A(z) {gate} kapu nincs a közösségi térképen. Kövesse a sárga kapu táblákat, vagy kérdezze a személyzetet.",
+    "gate": "{ref} kapu",
+    "tilt": "3D",
+    "flat": "Sík",
+    "loading": "Térkép betöltése…",
+    "failed": "A térkép nem töltődött be. Ellenőrizze a kapcsolatot; az alkalmazás többi része továbbra is működik.",
+    "close": "Bezárás",
+    "credit": "Pontok © OpenStreetMap közreműködők (ODbL). Térképi csempék: OpenFreeMap, © OpenMapTiles.",
+    "showOnMap": "Mutatás a térképen: {category}",
+    "communityHint": "Közösségi térképi adatokból, a repülőtér nem ellenőrizte."
   }
 }

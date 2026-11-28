@@ -10,6 +10,7 @@
   "nav": {
     "trip": "Moja podróż",
     "ask": "Zapytaj",
+    "map": "Mapa",
     "staff": "Rozmowa z obsługą"
   },
   "airport": {
@@ -88,8 +89,7 @@
     "travelMin": "{min} min",
     "assistanceToggle": "Poruszam się na wózku lub potrzebuję pomocy",
     "assistanceOn": "Plan z pomocą jest włączony. Dodaliśmy czas i krok z asystą.",
-    "sourceEstimate": "Szacunek Ask the Airport",
-    "forget": "Usuń ten lot"
+    "sourceEstimate": "Szacunek Ask the Airport"
   },
   "steps": {
     "leave_home": {
@@ -335,11 +335,54 @@
     "transitNoRide": "Przewoźnik nie podaje czasu przejazdu, więc nie możemy go oszacować. Proszę sprawdzić dokładne połączenie w Google Maps i ustawić czas samodzielnie. Do tego czasu liczymy {min} min."
   },
   "trip": {
-    "back": "Wróć do początku",
     "change": "Zmień lot",
     "confirmTitle": "Zacząć od nowa z innym lotem?",
     "confirmBody": "Spowoduje to usunięcie lotu i planu podróży z tego urządzenia. Wybór lotniska pozostanie.",
     "confirmYes": "Tak, zacznij od nowa",
     "confirmNo": "Zachowaj mój lot"
+  },
+  "map": {
+    "title": "Mapa lotniska {airport}",
+    "honesty": "Dane mapowane przez społeczność, mogą być niekompletne lub nieaktualne.",
+    "filters": "Pokaż na mapie",
+    "all": "Wszystko",
+    "cat": {
+      "food": "Jedzenie i napoje",
+      "shops": "Sklepy",
+      "toilets": "Toalety",
+      "medical": "Apteka i pomoc medyczna",
+      "cash": "Gotówka i bankomat",
+      "info": "Informacja i pomoc",
+      "gates": "Wyjścia",
+      "transport": "Przystanki transportu"
+    },
+    "empty": "Nic tu nie ma na mapie; zapytaj personel.",
+    "levelPicker": "Piętro",
+    "allLevels": "Wszystkie piętra",
+    "level": "Poziom {n}",
+    "levelLabel": "Piętro",
+    "levelUnknown": "Brak na mapie",
+    "untaggedNote": "{n} punktów nie ma piętra w danych mapy i pojawia się tylko w opcji Wszystkie piętra.",
+    "hours": "Godziny",
+    "hoursUnknown": "Brak na mapie",
+    "wheelchair": {
+      "yes": "Dostępne dla wózków inwalidzkich",
+      "limited": "Częściowo dostępne dla wózków inwalidzkich",
+      "no": "Niedostępne dla wózków inwalidzkich",
+      "other": "Dostęp dla wózków: zobacz źródło"
+    },
+    "accessNote": "Tryb pomocy: niebieskie pierścienie oznaczają miejsca dostępne dla wózków inwalidzkich i punkty informacyjne.",
+    "yourGate": "Twoja bramka {gate}: pokaż na mapie",
+    "yourGateShort": "twoja bramka",
+    "gateMissing": "Bramka {gate} nie jest na mapie społeczności. Podążaj za żółtymi znakami bramek lub zapytaj personel.",
+    "gate": "Bramka {ref}",
+    "tilt": "3D",
+    "flat": "Płasko",
+    "loading": "Ładowanie mapy…",
+    "failed": "Nie udało się załadować mapy. Sprawdź połączenie; reszta aplikacji nadal działa.",
+    "close": "Zamknij",
+    "credit": "Punkty © OpenStreetMap contributors (ODbL). Kafle mapy: OpenFreeMap, © OpenMapTiles.",
+    "showOnMap": "Pokaż na mapie: {category}",
+    "communityHint": "Z danych mapy społeczności, nie sprawdzone przez lotnisko."
   }
 }

@@ -9,19 +9,24 @@ type Cited = Fact & { kind?: "airport" | "flight" | "estimate" | "law"; updated_
 import { useI18n } from "@/i18n";
 import { Icon } from "./Icon";
 import { SourceChip } from "./SourceChip";
+import type { MapFocus } from "./MapTab";
+import { isPoiCategory, POI_ICON, type PoiCategory } from "@/lib/poi";
 
 type Item = {
   q: string;
   status: "pending" | "answer" | "no_info" | "offline" | "error";
   answer?: string | null;
   citations?: Cited[];
+  map?: { category: PoiCategory | null; gate: string | null };
 };
 
 export function Ask({
   airport,
   onAskStaff,
+  onShowOnMap,
   flight,
 }: {
+  onShowOnMap: (f: MapFocus) => void;
   airport: AirportProfile;
   onAskStaff: (question: string) => void;
   /** Current flight state, so questions about "my flight" are answered from it. */
@@ -52,7 +57,7 @@ export function Ask({
       });
       const d = await res.json();
       if (!res.ok) throw new Error();
-      setItems((xs) => xs.map((x, i) => (i === idx ? { q: text, status: d.status, answer: d.answer, citations: d.citations } : x)));
+      setItems((xs) => xs.map((x, i) => (i === idx ? { q: text, status: d.status, answer: d.answer, citations: d.citations, map: d.map && isPoiCategory(d.map.category) ? d.map : undefined } : x)));
     } catch {
       setItems((xs) => xs.map((x, i) => (i === idx ? { q: text, status: "error" } : x)));
     }
@@ -116,6 +121,20 @@ export function Ask({
                 </button>
               </div>
             )}
+            {it.map?.category ? (
+              <button
+                type="button"
+                onClick={() => onShowOnMap({ category: it.map!.category, gate: it.map!.gate })}
+                className="mr-4 flex min-h-11 items-center gap-2 rounded-xl border-2 border-line bg-card px-3 text-left text-[15px] font-bold"
+              >
+                <Icon name="map" size={20} className="shrink-0" />
+                <span className="flex-1">
+                  {t("map.showOnMap", { category: t(`map.cat.${it.map.category}`) })}
+                  {it.status !== "answer" ? <span className="block text-[13px] font-semibold text-muted">{t("map.communityHint")}</span> : null}
+                </span>
+                <Icon name={POI_ICON[it.map.category]} size={18} className="shrink-0 text-muted" />
+              </button>
+            ) : null}
           </li>
         ))}
       </ul>

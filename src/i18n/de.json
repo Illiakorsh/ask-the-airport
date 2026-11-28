@@ -10,6 +10,7 @@
   "nav": {
     "trip": "Meine Reise",
     "ask": "Fragen",
+    "map": "Karte",
     "staff": "Mit Personal sprechen"
   },
   "airport": {
@@ -88,8 +89,7 @@
     "travelMin": "{min} Min.",
     "assistanceToggle": "Ich nutze einen Rollstuhl oder brauche Unterstützung",
     "assistanceOn": "Plan mit Unterstützung ist aktiv. Wir haben mehr Zeit und einen Schritt für die Unterstützung eingeplant.",
-    "sourceEstimate": "Schätzung von Ask the Airport",
-    "forget": "Diesen Flug entfernen"
+    "sourceEstimate": "Schätzung von Ask the Airport"
   },
   "steps": {
     "leave_home": {
@@ -338,11 +338,54 @@
     "typeHere": "Bitte schreiben Sie Ihre Antwort hier"
   },
   "trip": {
-    "back": "Zurück zum Start",
     "change": "Flug ändern",
     "confirmTitle": "Mit einem anderen Flug neu beginnen?",
     "confirmBody": "Damit werden Ihr Flug und Ihr Reiseplan von diesem Gerät entfernt. Ihre Flughafenauswahl bleibt erhalten.",
     "confirmYes": "Ja, neu beginnen",
     "confirmNo": "Meinen Flug behalten"
+  },
+  "map": {
+    "title": "Karte vom Flughafen {airport}",
+    "honesty": "Von der Community erfasste Daten, möglicherweise unvollständig oder veraltet.",
+    "filters": "Auf der Karte anzeigen",
+    "all": "Alle",
+    "cat": {
+      "food": "Essen und Trinken",
+      "shops": "Geschäfte",
+      "toilets": "Toiletten",
+      "medical": "Apotheke und medizinische Hilfe",
+      "cash": "Geld und Geldautomat",
+      "info": "Information und Hilfe",
+      "gates": "Gates",
+      "transport": "Haltestellen"
+    },
+    "empty": "Hier ist nichts eingetragen; fragen Sie das Personal.",
+    "levelPicker": "Etage",
+    "allLevels": "Alle Etagen",
+    "level": "Etage {n}",
+    "levelLabel": "Etage",
+    "levelUnknown": "Nicht eingetragen",
+    "untaggedNote": "{n} Orte haben keine Etage in den Kartendaten und erscheinen nur unter Alle Etagen.",
+    "hours": "Öffnungszeiten",
+    "hoursUnknown": "Nicht eingetragen",
+    "wheelchair": {
+      "yes": "Barrierefrei",
+      "limited": "Teilweise barrierefrei",
+      "no": "Nicht barrierefrei",
+      "other": "Barrierefreiheit: siehe Quelle"
+    },
+    "accessNote": "Hilfe-Modus: Blaue Ringe markieren barrierefreie Orte und Informationsschalter.",
+    "yourGate": "Ihr Gate {gate}: auf der Karte zeigen",
+    "yourGateShort": "Ihr Gate",
+    "gateMissing": "Gate {gate} ist nicht auf der Community-Karte. Folgen Sie den gelben Gate-Schildern oder fragen Sie das Personal.",
+    "gate": "Gate {ref}",
+    "tilt": "3D",
+    "flat": "Flach",
+    "loading": "Karte wird geladen…",
+    "failed": "Die Karte konnte nicht geladen werden. Prüfen Sie Ihre Verbindung; der Rest der App funktioniert weiterhin.",
+    "close": "Schließen",
+    "credit": "Orte © OpenStreetMap-Mitwirkende (ODbL). Kartenkacheln: OpenFreeMap, © OpenMapTiles.",
+    "showOnMap": "Auf der Karte zeigen: {category}",
+    "communityHint": "Aus Community-Kartendaten, nicht vom Flughafen geprüft."
   }
 }

@@ -10,6 +10,7 @@
   "nav": {
     "trip": "我的行程",
     "ask": "提问",
+    "map": "地图",
     "staff": "与工作人员沟通"
   },
   "airport": {
@@ -88,8 +89,7 @@
     "travelMin": "{min} 分钟",
     "assistanceToggle": "我使用轮椅或需要协助",
     "assistanceOn": "已开启协助计划。我们增加了时间和一个协助步骤。",
-    "sourceEstimate": "Ask the Airport 估算",
-    "forget": "删除这个航班"
+    "sourceEstimate": "Ask the Airport 估算"
   },
   "steps": {
     "leave_home": {
@@ -335,11 +335,54 @@
     "transitNoRide": "运营方未公布乘车时长，因此我们无法估算。请使用 Google 地图查询准确的线路，并自行设置时间。在此之前，我们按 {min} 分钟计划。"
   },
   "trip": {
-    "back": "返回开始",
     "change": "更换航班",
     "confirmTitle": "要用另一个航班重新开始吗？",
     "confirmBody": "这会从本设备上删除您的航班和出行计划。您选择的机场会保留。",
     "confirmYes": "是，重新开始",
     "confirmNo": "保留我的航班"
+  },
+  "map": {
+    "title": "{airport} 机场地图",
+    "honesty": "社区绘制的地图数据，可能不完整或已过时。",
+    "filters": "在地图上显示",
+    "all": "全部",
+    "cat": {
+      "food": "餐饮",
+      "shops": "商店",
+      "toilets": "洗手间",
+      "medical": "药房和医疗",
+      "cash": "现金和取款机",
+      "info": "信息和帮助",
+      "gates": "登机口",
+      "transport": "交通站点"
+    },
+    "empty": "这里没有地图信息，请询问工作人员。",
+    "levelPicker": "楼层",
+    "allLevels": "所有楼层",
+    "level": "第 {n} 层",
+    "levelLabel": "楼层",
+    "levelUnknown": "未标注",
+    "untaggedNote": "有 {n} 个地点在地图数据中没有楼层，只在“所有楼层”下显示。",
+    "hours": "营业时间",
+    "hoursUnknown": "未标注",
+    "wheelchair": {
+      "yes": "轮椅可通行",
+      "limited": "部分轮椅可通行",
+      "no": "轮椅不可通行",
+      "other": "轮椅通行情况：请查看来源"
+    },
+    "accessNote": "协助模式：蓝色圆圈标出标注为轮椅可通行的地点和问询台。",
+    "yourGate": "您的登机口 {gate}：在地图上显示",
+    "yourGateShort": "您的登机口",
+    "gateMissing": "社区地图上没有登机口 {gate}。请跟着黄色的登机口指示牌走，或询问工作人员。",
+    "gate": "登机口 {ref}",
+    "tilt": "3D",
+    "flat": "平面",
+    "loading": "正在加载地图…",
+    "failed": "地图加载失败。请检查网络连接；应用的其他功能仍可使用。",
+    "close": "关闭",
+    "credit": "地点 © OpenStreetMap 贡献者 (ODbL)。地图瓦片：OpenFreeMap，© OpenMapTiles。",
+    "showOnMap": "在地图上显示：{category}",
+    "communityHint": "来自社区地图数据，未经机场核实。"
   }
 }

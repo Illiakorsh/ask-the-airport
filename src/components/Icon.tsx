@@ -40,6 +40,13 @@ const P: Record<string, React.ReactNode> = {
   bus: <><rect x="5" y="3" width="14" height="15" rx="2.5" /><path d="M5 11h14M9 21v-3M15 21v-3" /><circle cx="8.5" cy="14.5" r="1.1" fill="currentColor" stroke="none" /><circle cx="15.5" cy="14.5" r="1.1" fill="currentColor" stroke="none" /></>,
   taxi: <><path d="M9.5 4h5l.8 3" /><path d="M4 16v-4l2-5h12l2 5v4" /><path d="M3 12h18v5H3z" /><circle cx="7.5" cy="17.5" r="1.8" fill="currentColor" stroke="none" /><circle cx="16.5" cy="17.5" r="1.8" fill="currentColor" stroke="none" /></>,
   external: <><path d="M14 4h6v6M20 4l-9 9" /><path d="M18 14v6H4V6h6" /></>,
+  food: <><path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10" /><path d="M17 21V3c-2 1.5-3 4-3 7v3h3" /></>,
+  shop: <><path d="M5 8h14l-1 13H6z" /><path d="M9 10V6a3 3 0 0 1 6 0v4" /></>,
+  toilet: <><circle cx="7.5" cy="4.5" r="1.8" fill="currentColor" stroke="none" /><circle cx="16.5" cy="4.5" r="1.8" fill="currentColor" stroke="none" /><path d="M6 21v-6H5v-6h5v6H9v6M12 3v18" /><path d="M15 21v-5h-2.5l2-7h4l2 7H18v5" /></>,
+  medical: <><rect x="3.5" y="3.5" width="17" height="17" rx="3" /><path d="M12 7.5v9M7.5 12h9" /></>,
+  cash: <><rect x="2.5" y="6" width="19" height="12" rx="2" /><circle cx="12" cy="12" r="2.8" /><path d="M6 9.5v5M18 9.5v5" /></>,
+  layers: <><path d="M12 3 2.5 8 12 13l9.5-5z" /><path d="M2.5 12.5 12 17.5l9.5-5M2.5 16.5 12 21.5l9.5-5" /></>,
+  cube: <><path d="M12 2.5 20.5 7v10L12 21.5 3.5 17V7z" /><path d="M3.5 7 12 11.5 20.5 7M12 11.5v10" /></>,
   route: <><circle cx="6" cy="18" r="2.5" /><circle cx="18" cy="6" r="2.5" /><path d="M8.5 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.5" /></>,
 };
 

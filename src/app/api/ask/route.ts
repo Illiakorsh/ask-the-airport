@@ -1,6 +1,8 @@
 import { isAirportCode, AIRPORT_PROFILES } from "@/lib/airports";
 import { chatJSON, llmConfigured } from "@/lib/llm";
-import { retrieve, retrieveKeyword, type Hit } from "@/lib/retrieval";
+import { embedQuestion, retrieve, retrieveKeyword, type Hit } from "@/lib/retrieval";
+import { mapCategory, mapCategoryScores } from "@/lib/map-category";
+import type { PoiCategory } from "@/lib/poi";
 import type { Fact, Locale } from "@/lib/types";
 import type { FlightContext } from "@/lib/plan";
 import { buildFlightFacts, type AnswerFact } from "@/lib/flight-facts";
@@ -33,13 +35,20 @@ export async function POST(req: Request) {
   const locale: Locale = body.locale && body.locale in LANG ? body.locale : "en";
   if (!isAirportCode(body.airport) || !question) return Response.json({ error: "bad_request" }, { status: 400 });
   const airport = body.airport;
+  const json = (o: object) => Response.json({ ...o, map });
 
   // 1. Retrieve. If embeddings are down, fall back to keywords and show facts verbatim.
   let hits: Hit[] = [];
   let mode: "semantic" | "keyword" = "semantic";
+  // Map link: which community-map filter the question is about (only picks a link, never an answer).
+  const map: { category: PoiCategory | null; gate: string | null; scores?: unknown } = { category: null, gate: gateIn(question) };
   try {
     if (!llmConfigured()) throw new Error("no llm");
-    hits = await retrieve(airport, question);
+    const qv = await embedQuestion(question);
+    const [h, cat] = await Promise.all([retrieve(airport, question, qv), mapCategory(qv).catch(() => null)]);
+    hits = h;
+    map.category = cat ?? (map.gate ? "gates" : null);
+    if (process.env.NODE_ENV !== "production") map.scores = (await mapCategoryScores(qv)).slice(0, 3);
   } catch {
     mode = "keyword";
     hits = await retrieveKeyword(airport, question);
@@ -49,10 +58,10 @@ export async function POST(req: Request) {
   // They are always offered to the model when a flight is loaded; airport facts stay retrieval-only.
   const flightFacts = isFlightContext(body.flight) ? buildFlightFacts(body.flight) : [];
 
-  if (!hits.length && !flightFacts.length) return Response.json({ status: "no_info", answer: null, citations: [] });
+  if (!hits.length && !flightFacts.length) return json({ status: "no_info", answer: null, citations: [] });
   if (mode === "keyword") {
-    if (!hits.length) return Response.json({ status: "no_info", answer: null, citations: [] });
-    return Response.json({ status: "offline", answer: null, citations: hits.map((h) => publicFact(h.fact)) });
+    if (!hits.length) return json({ status: "no_info", answer: null, citations: [] });
+    return json({ status: "offline", answer: null, citations: hits.map((h) => publicFact(h.fact)) });
   }
 
   // 2. Answer only from the given facts and cite their ids.
@@ -71,11 +80,17 @@ ${factsBlock}`;
     const r = await chatJSON([{ role: "system", content: system }, { role: "user", content: question }], isAnswer, { effort: "low" });
     const valid = new Set(all.map((f) => f.id));
     const cited = r.cited_ids.filter((id) => valid.has(id));
-    if (!r.answerable || !cited.length || !r.answer.trim()) return Response.json({ status: "no_info", answer: null, citations: [] });
+    if (!r.answerable || !cited.length || !r.answer.trim()) return json({ status: "no_info", answer: null, citations: [] });
     const citations = all.filter((f) => cited.includes(f.id));
-    return Response.json({ status: "answer", answer: r.answer.trim(), citations });
+    return json({ status: "answer", answer: r.answer.trim(), citations });
   } catch {
-    if (!hits.length) return Response.json({ status: "error", answer: null, citations: [] });
-    return Response.json({ status: "offline", answer: null, citations: hits.slice(0, 3).map((h) => publicFact(h.fact)) });
+    if (!hits.length) return json({ status: "error", answer: null, citations: [] });
+    return json({ status: "offline", answer: null, citations: hits.slice(0, 3).map((h) => publicFact(h.fact)) });
   }
+}
+
+/** A gate reference written in the question, e.g. "gate C35" / "Gate B 32" / "brána 4". */
+function gateIn(q: string): string | null {
+  const m = q.match(/(?:^|[^\p{L}])(?:gate|gates|brána|bráne|gaten?|ворота|гейт\p{L}*|вихід|porte|puerta|cancello|bramk\p{L}*|portão|kapu|kapı\p{L}*|登机口)\s*(?:no\.?\s*)?([A-Z]?\s?\d{1,3}[A-Z]?|[A-Z])(?![\p{L}\d])/iu);
+  return m ? m[1].replace(/\s+/g, "").toUpperCase() : null;
 }

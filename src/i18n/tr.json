@@ -10,6 +10,7 @@
   "nav": {
     "trip": "Yolculuğum",
     "ask": "Sor",
+    "map": "Harita",
     "staff": "Görevliyle konuş"
   },
   "airport": {
@@ -88,8 +89,7 @@
     "travelMin": "{min} dk",
     "assistanceToggle": "Tekerlekli sandalye kullanıyorum veya yardıma ihtiyacım var",
     "assistanceOn": "Yardım planı açık. Ek süre ve bir yardım adımı ekledik.",
-    "sourceEstimate": "Ask the Airport tahmini",
-    "forget": "Bu uçuşu kaldır"
+    "sourceEstimate": "Ask the Airport tahmini"
   },
   "steps": {
     "leave_home": {
@@ -335,11 +335,54 @@
     "transitNoRide": "İşletmeci yolculuğun ne kadar sürdüğünü yayımlamıyor, bu yüzden tahmin edemiyoruz. Kesin bağlantı için Google Haritalar'ı kullanın ve süreyi kendiniz ayarlayın. O zamana kadar {min} dk ile planlıyoruz."
   },
   "trip": {
-    "back": "Başa dön",
     "change": "Uçuşu değiştir",
     "confirmTitle": "Başka bir uçuşla baştan başlamak ister misiniz?",
     "confirmBody": "Bu işlem uçuşunuzu ve seyahat planınızı bu cihazdan kaldırır. Havalimanı seçiminiz korunur.",
     "confirmYes": "Evet, baştan başla",
     "confirmNo": "Uçuşumu koru"
+  },
+  "map": {
+    "title": "{airport} Havalimanı haritası",
+    "honesty": "Topluluk tarafından haritalanan veriler eksik veya güncel olmayabilir.",
+    "filters": "Haritada göster",
+    "all": "Tümü",
+    "cat": {
+      "food": "Yiyecek ve içecek",
+      "shops": "Mağazalar",
+      "toilets": "Tuvaletler",
+      "medical": "Eczane ve sağlık",
+      "cash": "Nakit ve ATM",
+      "info": "Bilgi ve yardım",
+      "gates": "Kapılar",
+      "transport": "Ulaşım durakları"
+    },
+    "empty": "Burada haritalanmış bir şey yok; görevlilere sorun.",
+    "levelPicker": "Kat",
+    "allLevels": "Tüm katlar",
+    "level": "Kat {n}",
+    "levelLabel": "Kat",
+    "levelUnknown": "Haritalanmamış",
+    "untaggedNote": "{n} noktanın harita verisinde katı yok ve yalnızca Tüm katlar altında görünür.",
+    "hours": "Çalışma saatleri",
+    "hoursUnknown": "Haritalanmamış",
+    "wheelchair": {
+      "yes": "Tekerlekli sandalye erişimi var",
+      "limited": "Kısmen tekerlekli sandalye erişimi var",
+      "no": "Tekerlekli sandalye erişimi yok",
+      "other": "Tekerlekli sandalye erişimi: kaynağa bakın"
+    },
+    "accessNote": "Yardım modu: mavi halkalar tekerlekli sandalye erişimi olarak etiketlenmiş yerleri ve bilgi masalarını gösterir.",
+    "yourGate": "Kapınız {gate}: haritada göster",
+    "yourGateShort": "kapınız",
+    "gateMissing": "Kapı {gate} topluluk haritasında yok. Sarı kapı işaretlerini takip edin veya görevlilere sorun.",
+    "gate": "Kapı {ref}",
+    "tilt": "3D",
+    "flat": "Düz",
+    "loading": "Harita yükleniyor…",
+    "failed": "Harita yüklenemedi. Bağlantınızı kontrol edin; uygulamanın geri kalanı hâlâ çalışıyor.",
+    "close": "Kapat",
+    "credit": "Noktalar © OpenStreetMap katkıda bulunanlar (ODbL). Harita döşemeleri: OpenFreeMap, © OpenMapTiles.",
+    "showOnMap": "Haritada göster: {category}",
+    "communityHint": "Topluluk harita verilerinden, havalimanı tarafından kontrol edilmemiştir."
   }
 }
