@@ -7,6 +7,7 @@ import { haversineKm } from "@/lib/transit";
 import { useI18n } from "@/i18n";
 import { Icon } from "./Icon";
 import { SourceChip } from "./SourceChip";
+import { RouteInMaps } from "./RouteInMaps";
 import type { Position } from "./MapCanvas";
 
 // The map library (~800 kB) only loads when this tab opens.
@@ -18,10 +19,16 @@ const BUNDLED: Record<string, () => Promise<PoiFile>> = {
   KSC: () => import("../../data/airports/ksc/poi.json").then((m) => m.default as unknown as PoiFile),
 };
 
+/** Points: bundled for the full guide, from our server (OpenStreetMap via Overpass, cached) otherwise. */
+export const loadPoiFile = (code: string): Promise<PoiFile> =>
+  BUNDLED[code]
+    ? BUNDLED[code]()
+    : fetch(`/api/poi?airport=${code}`).then((r) => (r.ok ? (r.json() as Promise<PoiFile>) : Promise.reject(new Error(String(r.status)))));
+
 /** Levels with at least this many points get a button; fewer means the tagging is too thin to filter by. */
 const MIN_PER_LEVEL = 3;
 /** Within this distance of the terminal we trust the real position; beyond it we simulate one. */
-const INSIDE_KM = 2.5;
+export const INSIDE_KM = 2.5;
 /** Walking: straight line × 1.3 for corridors, at 80 m per minute. */
 const walkMin = (km: number) => Math.max(1, Math.round((km * 1000 * 1.3) / 80));
 
@@ -71,13 +78,10 @@ export function MapTab({
   const rows = useRef(new Map<string, HTMLLIElement>());
   const listRef = useRef<HTMLDivElement>(null);
 
-  // Points: bundled for the full guide, from our server (OpenStreetMap via Overpass, cached) otherwise.
   const focusGate = focus?.gate ?? null;
   useEffect(() => {
     let live = true;
-    const job = BUNDLED[airport.code]
-      ? BUNDLED[airport.code]()
-      : fetch(`/api/poi?airport=${airport.code}`).then((r) => (r.ok ? (r.json() as Promise<PoiFile>) : Promise.reject(new Error(String(r.status)))));
+    const job = loadPoiFile(airport.code);
     job.then(
       (d) => {
         if (!live) return;
@@ -540,7 +544,7 @@ export function MapTab({
                             </span>
                           ) : null}
                         </button>
-                        {on ? <PointDetails poi={p} retrieved={data?.retrieved_at ?? ""} /> : null}
+                        {on ? <PointDetails poi={p} retrieved={data?.retrieved_at ?? ""} from={me?.simulated ? me : null} /> : null}
                       </li>
                     );
                   })}
@@ -584,7 +588,7 @@ function Chip({ active, onClick, label, count, color, icon }: { active: boolean;
   );
 }
 
-function PointDetails({ poi, retrieved }: { poi: Poi; retrieved: string }) {
+function PointDetails({ poi, retrieved, from }: { poi: Poi; retrieved: string; from: { lat: number; lon: number } | null }) {
   const { t } = useI18n();
   return (
     <div className="rise-in mx-1 mt-1 mb-2 rounded-xl bg-card-2 p-3" data-point-details>
@@ -605,6 +609,7 @@ function PointDetails({ poi, retrieved }: { poi: Poi; retrieved: string }) {
       <div className="mt-2">
         <SourceChip label="OpenStreetMap" date={t("ask.retrieved", { date: retrieved })} url={poi.source_url} kind="map" />
       </div>
+      <RouteInMaps to={poi} from={from} />
     </div>
   );
 }

@@ -430,7 +430,10 @@
     "noMatch": "Nincs találat erre: „{q}”.",
     "sheetExpand": "Több a listából",
     "sheetCollapse": "Több a térképből",
-    "noSim": "Ennek a repülőtérnek még nincs feltérképezett terminálja, ezért nem tudjuk megmutatni, hol vagy, és mennyi a gyaloglási idő."
+    "noSim": "Ennek a repülőtérnek még nincs feltérképezett terminálja, ezért nem tudjuk megmutatni, hol vagy, és mennyi a gyaloglási idő.",
+    "routeMaps": "Útvonal a Google Térképen",
+    "routeIndoor": "A terminálban kövesse a táblákat; a Térkép lehet, hogy nem ismeri az épületen belüli útvonalat.",
+    "routeSimulated": "Az útvonal a szimulált helyzetből indul."
   },
   "tier": {
     "full": "Teljes útmutató",

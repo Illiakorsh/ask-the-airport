@@ -12,6 +12,9 @@ import { Icon } from "./Icon";
 import { TravelPicker } from "./TravelPicker";
 import type { TravelState } from "@/lib/travel";
 import { computePlan } from "@/lib/plan";
+import { sameGate } from "@/lib/poi";
+import { haversineKm } from "@/lib/transit";
+import { INSIDE_KM, loadPoiFile } from "./MapTab";
 
 type Banner = { tone: "warn" | "bad" | "info"; text: string } | null;
 
@@ -25,6 +28,7 @@ export function Trip({
   travel,
   setTravel,
   onForget,
+  demo,
 }: {
   ticket: Ticket;
   airport: AirportProfile;
@@ -35,6 +39,8 @@ export function Trip({
   travel: TravelState;
   setTravel: (fn: (p: TravelState) => TravelState) => void;
   onForget: () => void;
+  /** Demo mode always uses the simulated position. */
+  demo: boolean;
 }) {
   const { t } = useI18n();
   const tz = airport.timeZone;
@@ -52,6 +58,50 @@ export function Trip({
       .then((d) => setFacts(d.facts ?? []))
       .catch(() => setFacts([]));
   }, [airport]);
+
+  // Gate step: the mapped gate point, and the simulated position used as the Maps origin unless the
+  // device already shares a position inside the airport (same rule as the map tab).
+  const gate = status?.gate ?? null;
+  const routeKey = gate ? `${airport.code}:${gate}` : null;
+  const [found, setFound] = useState<{ key: string; to: { lat: number; lon: number }; sim: { lat: number; lon: number } | null } | null>(null);
+  const gateRoute = found && found.key === routeKey ? found : null;
+  const [inside, setInside] = useState(false);
+  useEffect(() => {
+    if (!gate || !routeKey) return;
+    let live = true;
+    loadPoiFile(airport.code)
+      .then((d) => {
+        const p = d.pois.find((x) => x.category === "gates" && sameGate(x.ref ?? x.name, gate));
+        const sim = airport.simPoint ?? d.sim ?? null;
+        if (live && p) setFound({ key: routeKey, to: { lat: p.lat, lon: p.lon }, sim: sim ? { lat: sim.lat, lon: sim.lon } : null });
+      })
+      .catch(() => {});
+    return () => {
+      live = false;
+    };
+  }, [airport, gate, routeKey]);
+  const hasRoute = gateRoute !== null;
+  useEffect(() => {
+    if (demo || !hasRoute || !navigator.permissions || !navigator.geolocation) return;
+    let live = true;
+    navigator.permissions
+      .query({ name: "geolocation" })
+      .then((s) => {
+        if (s.state !== "granted") return;
+        navigator.geolocation.getCurrentPosition(
+          (pos) => {
+            const ref = airport.simPoint ?? { lat: airport.lat, lon: airport.lon };
+            if (live) setInside(haversineKm({ lat: pos.coords.latitude, lon: pos.coords.longitude }, ref) <= INSIDE_KM);
+          },
+          () => {},
+          { maximumAge: 60_000, timeout: 10_000 },
+        );
+      })
+      .catch(() => {});
+    return () => {
+      live = false;
+    };
+  }, [demo, hasRoute, airport]);
 
   // Status-change banner.
   useEffect(() => {
@@ -83,7 +133,7 @@ export function Trip({
   const pick = (k: "info" | "assistance") => byStep[k] ?? [];
 
   const disrupted = status && (status.status === "cancelled" || status.status === "delayed");
-  const timeline = <Timeline steps={steps} now={now} timeZone={tz} facts={byStep} gate={status?.gate ?? null} />;
+  const timeline = <Timeline steps={steps} now={now} timeZone={tz} facts={byStep} gate={gate} gateRoute={gateRoute ? { to: gateRoute.to, from: inside && !demo ? null : gateRoute.sim } : null} />;
 
   return (
     <div className="space-y-4">

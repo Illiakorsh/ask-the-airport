@@ -7,6 +7,7 @@ import type { Fact } from "@/lib/types";
 import { useI18n, hasKey } from "@/i18n";
 import { Icon, type IconName } from "./Icon";
 import { SourceChip } from "./SourceChip";
+import { RouteInMaps } from "./RouteInMaps";
 
 const STEP_ICON: Record<StepId, IconName> = {
   leave_home: "home",
@@ -33,12 +34,15 @@ export function Timeline({
   timeZone,
   facts,
   gate,
+  gateRoute,
 }: {
   steps: TimelineStep[];
   now: Date;
   timeZone: string;
   facts: Partial<Record<string, Fact[]>>;
   gate: string | null;
+  /** Mapped gate point for "Route in Google Maps"; `from` is the simulated position or null. */
+  gateRoute: { to: { lat: number; lon: number }; from: { lat: number; lon: number } | null } | null;
 }) {
   const { t } = useI18n();
   const cur = currentStepIndex(steps, now);
@@ -147,6 +151,7 @@ export function Timeline({
                   <div className={`rise-in ${isNow ? "mx-3 mb-3" : "mt-1 mb-2"} rounded-xl bg-card-2 px-3.5 py-3`}>
                     {!isNow && state !== "next" ? <p className="mb-2 text-[16px] font-semibold leading-snug">{t(doKey)}</p> : null}
                     <p className="text-[16px] leading-relaxed">{t(explainKey)}</p>
+                    {s.id === "walk_gate" && gateRoute ? <RouteInMaps to={gateRoute.to} from={gateRoute.from} /> : null}
                     {stepFacts.length ? (
                       <ul className="mt-3 space-y-2">
                         {stepFacts.map((f) => (

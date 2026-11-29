@@ -305,6 +305,7 @@ function Shell({ locale, setLocale, ready }: { locale: Locale; setLocale: (l: Lo
                 travel={travel}
                 setTravel={setTravel}
                 onForget={() => setConfirmReset(true)}
+                demo={demo}
               />
             </div>
           ) : (

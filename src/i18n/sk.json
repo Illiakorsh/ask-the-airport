@@ -433,7 +433,10 @@
     "noMatch": "Žiadne miesta nezodpovedajú „{q}“.",
     "sheetExpand": "Zobraziť viac zo zoznamu",
     "sheetCollapse": "Zobraziť viac z mapy",
-    "noSim": "Toto letisko zatiaľ nemá zmapovaný terminál, takže nevieme ukázať, kde ste, ani časy chôdze."
+    "noSim": "Toto letisko zatiaľ nemá zmapovaný terminál, takže nevieme ukázať, kde ste, ani časy chôdze.",
+    "routeMaps": "Trasa v Mapách Google",
+    "routeIndoor": "V termináli sa riaďte značením; Mapy nemusia poznať trasu vo vnútri budovy.",
+    "routeSimulated": "Trasa začína na simulovanej polohe."
   },
   "tier": {
     "full": "Úplný sprievodca",

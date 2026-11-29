@@ -433,7 +433,10 @@
     "noMatch": "Keine Orte passen zu „{q}“.",
     "sheetExpand": "Mehr von der Liste anzeigen",
     "sheetCollapse": "Mehr von der Karte anzeigen",
-    "noSim": "Für diesen Flughafen ist noch kein Terminal kartiert. Deshalb können wir weder Ihren Standort noch Gehzeiten zeigen."
+    "noSim": "Für diesen Flughafen ist noch kein Terminal kartiert. Deshalb können wir weder Ihren Standort noch Gehzeiten zeigen.",
+    "routeMaps": "Route in Google Maps",
+    "routeIndoor": "Im Terminal den Schildern folgen; Maps kennt den Weg im Gebäude vielleicht nicht.",
+    "routeSimulated": "Die Route beginnt an der simulierten Position."
   },
   "tier": {
     "full": "Vollständiger Leitfaden",

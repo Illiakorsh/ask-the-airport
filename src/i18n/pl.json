@@ -430,7 +430,10 @@
     "noMatch": "Brak miejsc pasujących do „{q}”.",
     "sheetExpand": "Pokaż więcej listy",
     "sheetCollapse": "Pokaż więcej mapy",
-    "noSim": "To lotnisko nie ma jeszcze mapy terminala, więc nie możemy pokazać, gdzie jesteś, ani czasów dojścia."
+    "noSim": "To lotnisko nie ma jeszcze mapy terminala, więc nie możemy pokazać, gdzie jesteś, ani czasów dojścia.",
+    "routeMaps": "Trasa w Mapach Google",
+    "routeIndoor": "W terminalu kieruj się oznakowaniem; Mapy mogą nie znać trasy wewnątrz budynku.",
+    "routeSimulated": "Trasa zaczyna się od symulowanej pozycji."
   },
   "tier": {
     "full": "Pełny przewodnik",

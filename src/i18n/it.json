@@ -430,7 +430,10 @@
     "noMatch": "Nessun luogo corrisponde a “{q}”.",
     "sheetExpand": "Mostra più elenco",
     "sheetCollapse": "Mostra più mappa",
-    "noSim": "Questo aeroporto non ha ancora una mappa del terminal, quindi non possiamo mostrarti dove sei né i tempi a piedi."
+    "noSim": "Questo aeroporto non ha ancora una mappa del terminal, quindi non possiamo mostrarti dove sei né i tempi a piedi.",
+    "routeMaps": "Percorso in Google Maps",
+    "routeIndoor": "Nel terminal segui i cartelli; Maps potrebbe non conoscere il percorso interno.",
+    "routeSimulated": "Il percorso parte dalla posizione simulata."
   },
   "tier": {
     "full": "Guida completa",

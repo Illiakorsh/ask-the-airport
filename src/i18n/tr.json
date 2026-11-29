@@ -430,7 +430,10 @@
     "noMatch": "“{q}” ile eşleşen yer yok.",
     "sheetExpand": "Listenin daha fazlasını göster",
     "sheetCollapse": "Haritanın daha fazlasını göster",
-    "noSim": "Bu havalimanının henüz haritalanmış terminali yok, bu yüzden nerede olduğunuzu veya yürüme sürelerini gösteremiyoruz."
+    "noSim": "Bu havalimanının henüz haritalanmış terminali yok, bu yüzden nerede olduğunuzu veya yürüme sürelerini gösteremiyoruz.",
+    "routeMaps": "Google Haritalar'da rota",
+    "routeIndoor": "Terminal içinde tabelaları izleyin; Haritalar iç mekân rotasını bilmeyebilir.",
+    "routeSimulated": "Rota simüle edilen konumdan başlar."
   },
   "tier": {
     "full": "Tam rehber",

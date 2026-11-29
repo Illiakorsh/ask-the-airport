@@ -433,7 +433,10 @@
     "noMatch": "No places match “{q}”.",
     "sheetExpand": "Show more of the list",
     "sheetCollapse": "Show more of the map",
-    "noSim": "This airport has no mapped terminal yet, so we can't show where you are or walking times."
+    "noSim": "This airport has no mapped terminal yet, so we can't show where you are or walking times.",
+    "routeMaps": "Route in Google Maps",
+    "routeIndoor": "Inside the terminal, follow the signs; Maps may not know the indoor route.",
+    "routeSimulated": "Route starts from the simulated position."
   },
   "tier": {
     "full": "Full guide",
