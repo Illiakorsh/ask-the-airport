@@ -25,8 +25,8 @@ export const loadPoiFile = (code: string): Promise<PoiFile> =>
     ? BUNDLED[code]()
     : fetch(`/api/poi?airport=${code}`).then((r) => (r.ok ? (r.json() as Promise<PoiFile>) : Promise.reject(new Error(String(r.status)))));
 
-/** Levels with at least this many points get a button; fewer means the tagging is too thin to filter by. */
-const MIN_PER_LEVEL = 3;
+/** Floors a point is on, from its OSM `level` tag ("1", "-2", "1;2" = on both). Empty when untagged or unreadable. */
+const levelsOf = (p: Poi) => (p.level ?? "").split(";").map((s) => s.trim()).filter((s) => /^-?\d+(\.\d+)?$/.test(s));
 /** Within this distance of the terminal we trust the real position; beyond it we simulate one. */
 export const INSIDE_KM = 2.5;
 /** Walking: straight line × 1.3 for corridors, at 80 m per minute. */
@@ -153,13 +153,24 @@ export function MapTab({
   );
 
   const myGatePoi = useMemo(() => (myGate ? all.find((p) => p.category === "gates" && sameGate(p.ref ?? p.name, myGate)) ?? null : null), [all, myGate]);
+  // Floor selector: only the levels this airport's points are tagged with; hidden with fewer than two.
   const levels = useMemo(() => {
-    const n = new Map<string, number>();
-    for (const p of all) if (p.level !== null && /^-?\d+$/.test(p.level)) n.set(p.level, (n.get(p.level) ?? 0) + 1);
-    const usable = [...n].filter(([, c]) => c >= MIN_PER_LEVEL).map(([l]) => l).sort((a, b) => +a - +b);
-    return usable.length >= 2 ? usable : [];
+    const s = new Set(all.flatMap(levelsOf));
+    return s.size >= 2 ? [...s].sort((a, b) => +a - +b) : [];
   }, [all]);
-  const untagged = useMemo(() => all.filter((p) => p.level === null || !/^-?\d+$/.test(p.level)).length, [all]);
+  // Points per floor for the current category ("all" = every point, untagged ones included).
+  const levelCount = useMemo(() => {
+    const n = new Map<string, number>([["all", 0]]);
+    for (const p of all) {
+      if (category && p.category !== category) continue;
+      n.set("all", n.get("all")! + 1);
+      for (const l of levelsOf(p)) n.set(l, (n.get(l) ?? 0) + 1);
+    }
+    return n;
+  }, [all, category]);
+  // A floor that is not in this airport's data, or has nothing for the current category, falls back to all floors.
+  const activeLevel = level !== "all" && levels.includes(level) && levelCount.get(level) ? level : "all";
+  const untagged = useMemo(() => all.filter((p) => (!category || p.category === category) && !levelsOf(p).length).length, [all, category]);
 
   const nameOf = useCallback(
     (p: Poi) =>
@@ -174,10 +185,10 @@ export function MapTab({
       all.filter(
         (p) =>
           (!category || p.category === category) &&
-          (level === "all" || p.level === level) &&
+          (activeLevel === "all" || levelsOf(p).includes(activeLevel)) &&
           (!q || fold(`${p.name ?? ""} ${p.name_en ?? ""} ${p.ref ?? ""}`).includes(q)),
       ),
-    [all, category, level, q],
+    [all, category, activeLevel, q],
   );
   // The list: nearest first, by walking distance from the marker.
   // Without any marker there is nothing to measure from: alphabetical, no walking times.
@@ -349,20 +360,26 @@ export function MapTab({
         {levels.length ? (
           <div className="flex w-max max-w-full gap-1 overflow-x-auto rounded-full bg-card p-1 shadow-paper" role="group" aria-label={t("map.levelPicker")}>
             <Icon name="layers" size={18} className="mx-1.5 shrink-0 self-center text-muted" />
-            {["all", ...levels].map((l) => (
-              <button
-                key={l}
-                type="button"
-                aria-pressed={level === l}
-                onClick={() => {
-                  setLevel(l);
-                  setSelectedId(null);
-                }}
-                className={`min-h-9 shrink-0 rounded-full px-3 text-[14px] font-extrabold ${level === l ? "bg-ink text-card" : "text-muted"}`}
-              >
-                {l === "all" ? t("map.allLevels") : t("map.level", { n: l })}
-              </button>
-            ))}
+            {["all", ...levels].map((l) => {
+              const n = levelCount.get(l) ?? 0;
+              return (
+                <button
+                  key={l}
+                  type="button"
+                  aria-pressed={activeLevel === l}
+                  disabled={l !== "all" && n === 0}
+                  data-level={l}
+                  onClick={() => {
+                    setLevel(l);
+                    setSelectedId(null);
+                  }}
+                  className={`min-h-9 shrink-0 rounded-full px-3 text-[14px] font-extrabold disabled:opacity-40 ${activeLevel === l ? "bg-ink text-card" : "text-muted"}`}
+                >
+                  {l === "all" ? t("map.allLevels") : t("map.level", { n: l })}
+                  <span className="tabular ml-1.5 font-bold opacity-75">{n}</span>
+                </button>
+              );
+            })}
           </div>
         ) : null}
       </div>
@@ -550,7 +567,7 @@ export function MapTab({
                   })}
                 </ul>
               )}
-              {levels.length && level !== "all" && untagged ? <p className="mt-3 text-[13px] text-muted">{t("map.untaggedNote", { n: untagged })}</p> : null}
+              {levels.length && activeLevel !== "all" && untagged ? <p className="mt-3 text-[13px] text-muted">{t("map.untaggedNote", { n: untagged })}</p> : null}
             </>
           )}
           <div className="mt-4 space-y-2 border-t-2 border-dashed border-line pt-3 text-[13px] text-muted">
