@@ -136,6 +136,7 @@ export function Staff({ airport, initialText }: { airport: AirportProfile; initi
       const final = await translate("to_staff", text, (sofar) => setSentence({ text: sofar, meaning: text }));
       setSentence({ text: final, meaning: text });
     } catch {
+      setSentence(null); // no card with a loading placeholder under the error
       setError(true);
     } finally {
       setBusy(null);
