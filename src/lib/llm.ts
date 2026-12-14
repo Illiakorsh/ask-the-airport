@@ -18,12 +18,13 @@ export const MODELS = {
   ],
   /**
    * Translation on the Gemini API (free tier, OpenAI-compatible endpoint), used when GEMINI_API_KEY is set.
-   * 2.5 Flash-Lite with thinking switched off ("none" works only on 2.5 models) answers fastest;
-   * 2.5 Flash is the fallback. GEMINI_TRANSLATE_MODEL overrides the first model without a code change.
+   * 3.5 Flash-Lite at "minimal" thinking answers fastest; 3.8 Flash at "low" (it has no "minimal") is the
+   * fallback and gets a higher token limit because thinking counts against it. The 2.5 models are closed to
+   * new API keys. GEMINI_TRANSLATE_MODEL overrides the first model without a code change.
    */
   translateGemini: [
-    { model: process.env.GEMINI_TRANSLATE_MODEL || "gemini-2.5-flash-lite", extra: { reasoning_effort: "none" } },
-    { model: "gemini-2.5-flash", extra: { reasoning_effort: "none" } },
+    { model: process.env.GEMINI_TRANSLATE_MODEL || "gemini-3.5-flash-lite", extra: { reasoning_effort: "minimal" } },
+    { model: "gemini-3.8-flash", extra: { reasoning_effort: "low", max_tokens: 1000 } },
   ],
 } as const;
 

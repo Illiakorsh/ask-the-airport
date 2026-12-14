@@ -87,7 +87,9 @@ export async function POST(req: Request) {
   let first: IteratorResult<{ model: string } | string>;
   try {
     first = await gen.next();
-  } catch {
+  } catch (e) {
+    // The message is a status or model name only (see chatStream), never the passenger's text.
+    console.warn(`[translate] mode=${b.mode} failed: ${e instanceof Error ? e.message : "unknown"}`);
     return Response.json({ error: "unavailable" }, { status: 503 });
   }
   if (first.done) return Response.json({ error: "unavailable" }, { status: 503 });
