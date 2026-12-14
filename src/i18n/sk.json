@@ -276,7 +276,8 @@
     "unclear": "Nie je dosť jasné na spoľahlivý preklad",
     "unclearHint": "Poproste zamestnanca, aby vám miesto ukázal rukou alebo na mape.",
     "langFallback": "Pre jazyk {lang} zatiaľ nemáme preklad, takže vaše vety sú v angličtine. Veľa pracovníkov letiska hovorí po anglicky.",
-    "micNote": "Rozpoznávanie reči zabezpečuje váš prehliadač, ktorý môže zvuk posielať svojmu výrobcovi."
+    "micNote": "Rozpoznávanie reči zabezpečuje váš prehliadač, ktorý môže zvuk posielať svojmu výrobcovi.",
+    "aiNote": "Váš text a odpovede personálu prekladá Google Gemini. V bezplatnej verzii ich Google môže použiť na zlepšenie svojich produktov, preto nepíšte mená ani iné osobné údaje."
   },
   "demo": {
     "title": "Ovládanie ukážky",

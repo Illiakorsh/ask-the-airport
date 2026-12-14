@@ -276,7 +276,8 @@
     "unclear": "Not clear enough to translate with confidence",
     "unclearHint": "Ask the staff member to point, or to show you the place on a map.",
     "langFallback": "We have no translation for {lang} yet, so your sentences are in English. Many airport staff speak English.",
-    "micNote": "Speech recognition is provided by your browser, which may send the audio to its maker."
+    "micNote": "Speech recognition is provided by your browser, which may send the audio to its maker.",
+    "aiNote": "Your text and staff replies are translated by Google Gemini. On its free tier Google may use them to improve its products, so leave out names and other personal details."
   },
   "demo": {
     "title": "Demo control",

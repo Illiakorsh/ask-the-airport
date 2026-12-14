@@ -1,4 +1,5 @@
-import { MODELS, chatStream, llmConfigured } from "@/lib/llm";
+import { MODELS, chatStream, defaultEndpoint, geminiEndpoint } from "@/lib/llm";
+import { clientIp, rateLimit } from "@/lib/rate-limit";
 import type { Locale } from "@/lib/types";
 
 export const runtime = "nodejs";
@@ -8,6 +9,23 @@ const LANG: Record<Locale, string> = {
   fr: "French", es: "Spanish", zh: "Simplified Chinese", it: "Italian", pl: "Polish", pt: "Portuguese", cs: "Czech", hu: "Hungarian", tr: "Turkish",
 };
 const isLocale = (x: unknown): x is Locale => typeof x === "string" && x in LANG;
+
+/**
+ * Per-IP limits that protect the free Gemini quota. A real staff conversation takes a handful of calls
+ * (one sentence, a few replies), so these leave plenty of room for a passenger.
+ */
+const LIMITS = [
+  { limit: 8, ms: 60_000 },
+  { limit: 60, ms: 24 * 60 * 60_000 },
+];
+
+/** Gemini when GEMINI_API_KEY is set, otherwise the organizers' endpoint (local runs with the old key). */
+function provider() {
+  const gemini = geminiEndpoint();
+  if (gemini) return { endpoint: gemini, models: MODELS.translateGemini };
+  const fallback = defaultEndpoint();
+  return fallback ? { endpoint: fallback, models: MODELS.translate } : null;
+}
 
 function toStaffPrompt(to: Locale) {
   return `Rewrite the passenger's message as ONE short, polite sentence (two at most) that an airport staff member can read quickly, in ${LANG[to]}. Start politely (e.g. "Excuse me"). Keep every concrete detail (flight number, gate, wheelchair, etc.). Do not add facts. Use the standard spelling of ${LANG[to]} with all diacritics. Write clock times in 24-hour form (15:00), never AM/PM. Output only the sentence.`;
@@ -25,10 +43,19 @@ Write any clock time in 24-hour form (e.g. "3 pm" becomes **15:00**), never AM/P
 Write in the standard script and spelling of ${LANG[to]} (Cyrillic for Ukrainian, Chinese characters for Chinese). Output only the text, no quotes.`;
 }
 
+/** Which service translates, so the client can say so next to the composer. Never returns a key or URL. */
+export function GET() {
+  const gemini = geminiEndpoint() !== null;
+  const any = gemini || defaultEndpoint() !== null;
+  return Response.json({ provider: gemini ? "gemini" : any ? "other" : null }, { headers: { "Cache-Control": "no-store" } });
+}
+
 /**
  * Streams plain text. to_staff: passenger message -> polite sentence in the airport's language.
  * from_staff: staff reply (+ the passenger's question) -> meaning in the passenger's language.
- * Only timings and the model name are logged, never the text.
+ * Only timings and the model name are logged, never the text or the IP.
+ * Limited per IP (LIMITS); over the limit it answers 429 with Retry-After, which the client shows as
+ * "Translation is not available right now. Use a ready-made phrase."
  */
 export async function POST(req: Request) {
   const b = (await req.json().catch(() => ({}))) as { mode?: string; text?: string; to?: string; from?: string; question?: string };
@@ -36,7 +63,12 @@ export async function POST(req: Request) {
   if (!text || !isLocale(b.to) || (b.mode !== "to_staff" && b.mode !== "from_staff")) {
     return Response.json({ error: "bad_request" }, { status: 400 });
   }
-  if (!llmConfigured()) return Response.json({ error: "unavailable" }, { status: 503 });
+  const prov = provider();
+  if (!prov) return Response.json({ error: "unavailable" }, { status: 503 });
+  const wait = rateLimit("translate", clientIp(req), LIMITS);
+  if (wait !== null) {
+    return Response.json({ error: "rate_limited" }, { status: 429, headers: { "Retry-After": String(wait) } });
+  }
   const system =
     b.mode === "to_staff"
       ? toStaffPrompt(b.to)
@@ -48,8 +80,8 @@ export async function POST(req: Request) {
       { role: "system", content: system },
       { role: "user", content: text },
     ],
-    MODELS.translate,
-    { temperature: 0.1, maxTokens: 300 },
+    prov.models,
+    { temperature: 0.1, maxTokens: 300, endpoint: prov.endpoint },
   );
   // Wait for the first token before answering, so a total failure can still return 503.
   let first: IteratorResult<{ model: string } | string>;

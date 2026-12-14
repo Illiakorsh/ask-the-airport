@@ -56,7 +56,7 @@ Stage script: [docs/DEMO.md](docs/DEMO.md). Pitch: [docs/PITCH.md](docs/PITCH.md
 - **Retrieval:** `/api/ask` embeds the facts and the question with `bge-m3` (multilingual) and keeps only facts above a calibrated similarity threshold (0.5).
 - **Answers only from retrieved facts:** the model gets only those facts (plus the passenger's flight data) and must cite fact ids; the server drops any id that was not retrieved. No fact or no valid citation means "I don't have reliable information on that".
 - **Flight providers:** `src/lib/flight/` has a `scenario` provider (recorded demo) and a `live` provider (AeroDataBox, cached 10 minutes on the server, polled every 60 s only while a live flight is open in a visible tab).
-- **Models** (OpenAI-compatible endpoint from the organizers, all set in `src/lib/llm.ts`): `gpt-oss-120b` writes Ask answers (`glm-5.3-flash` and `deepseek-v4.1-flash` as fallbacks); `glm-5.3-flash` reads tickets; `deepseek-v4.1-flash` with thinking off translates in Talk to staff; `bge-m3` makes embeddings.
+- **Models** (OpenAI-compatible endpoint from the organizers, all set in `src/lib/llm.ts`): `gpt-oss-120b` writes Ask answers (`glm-5.3-flash` and `deepseek-v4.1-flash` as fallbacks); `glm-5.3-flash` reads tickets; `bge-m3` makes embeddings. Talk to staff translates with the Gemini API when `GEMINI_API_KEY` is set (`gemini-2.5-flash-lite` with thinking off, `gemini-2.5-flash` as fallback, limited per IP), otherwise with `deepseek-v4.1-flash` on the organizers' endpoint.
 - **Map:** MapLibre GL with OpenFreeMap tiles. Points come from OpenStreetMap: bundled for Vienna and Košice, prefetched for 16 large airports, and fetched by our server through Overpass (and cached) for others. The browser never queries Overpass.
 - **On the device:** departure-screen OCR (Tesseract.js, loaded from our own origin only when a scan starts) and the saved trip (browser local storage).
 
@@ -77,7 +77,9 @@ Add `?demo=1` to the address for the demo control. Production build: `npm run bu
 | Variable | What it is for | Required |
 |---|---|---|
 | `LLM_BASE_URL` | Base URL of the organizers' OpenAI-compatible endpoint | Yes, for Ask, Talk to staff and reading tickets with the model |
-| `LLM_API_KEY` | Key for that endpoint | Yes, with `LLM_BASE_URL`. Without both, tickets are read with patterns only, Ask lists facts found by keyword instead of answering, and translation is unavailable |
+| `LLM_API_KEY` | Key for that endpoint | Yes, with `LLM_BASE_URL`. Without both, tickets are read with patterns only, Ask lists facts found by keyword instead of answering, and translation needs `GEMINI_API_KEY` |
+| `GEMINI_API_KEY` | Talk to staff translation through the Gemini API (free tier works) | Optional. When set, it is used instead of the organizers' endpoint for translation. Each IP gets 8 translations a minute and 60 a day (in memory, per server instance). On the free tier Google may use the texts to improve its products |
+| `GEMINI_TRANSLATE_MODEL` | Override the first Gemini model for translation | Optional, default `gemini-2.5-flash-lite` |
 | `AERODATABOX_RAPIDAPI_KEY` | Live flight status (AeroDataBox via RapidAPI) | Optional. Without it, real flights show "no live status" and a link to the airport's departures board |
 | `LIVE_STATUS_IN_DEV` | Set to `1` to let a local server spend live-status quota | Optional, off by default (live status is fetched only on Vercel) |
 | `NEXT_PUBLIC_ALL_LOCALES` | Set to `1` at build time to offer nine more interface translations that are kept in the code | Optional, off |

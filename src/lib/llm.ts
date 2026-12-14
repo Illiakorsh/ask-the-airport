@@ -16,6 +16,15 @@ export const MODELS = {
     { model: "deepseek-v4.1-flash", extra: { chat_template_kwargs: { enable_thinking: false }, reasoning_effort: "none" } },
     { model: "glm-5.3-flash", extra: { reasoning_effort: "low" } },
   ],
+  /**
+   * Translation on the Gemini API (free tier, OpenAI-compatible endpoint), used when GEMINI_API_KEY is set.
+   * 2.5 Flash-Lite with thinking switched off ("none" works only on 2.5 models) answers fastest;
+   * 2.5 Flash is the fallback. GEMINI_TRANSLATE_MODEL overrides the first model without a code change.
+   */
+  translateGemini: [
+    { model: process.env.GEMINI_TRANSLATE_MODEL || "gemini-2.5-flash-lite", extra: { reasoning_effort: "none" } },
+    { model: "gemini-2.5-flash", extra: { reasoning_effort: "none" } },
+  ],
 } as const;
 
 type Msg = { role: "system" | "user" | "assistant"; content: string };
@@ -29,6 +38,22 @@ function cfg() {
 
 export function llmConfigured(): boolean {
   return cfg() !== null;
+}
+
+/** An OpenAI-compatible chat endpoint. */
+export type Endpoint = { base: string; key: string };
+
+const GEMINI_BASE = "https://generativelanguage.googleapis.com/v1beta/openai";
+
+/** Gemini API (OpenAI-compatible), or null without GEMINI_API_KEY. */
+export function geminiEndpoint(): Endpoint | null {
+  const key = process.env.GEMINI_API_KEY;
+  return key ? { base: GEMINI_BASE, key } : null;
+}
+
+/** The organizers' endpoint from LLM_BASE_URL / LLM_API_KEY, or null. */
+export function defaultEndpoint(): Endpoint | null {
+  return cfg();
 }
 
 /** Tokens used by this server process (read by the evaluation harness through /api/eval/usage). */
@@ -156,9 +181,9 @@ export async function embed(texts: string[]): Promise<number[][]> {
 export async function* chatStream(
   messages: Msg[],
   candidates: readonly { model: string; extra?: Record<string, unknown> }[],
-  opts: { temperature?: number; maxTokens?: number } = {},
+  opts: { temperature?: number; maxTokens?: number; endpoint?: Endpoint } = {},
 ): AsyncGenerator<{ model: string } | string> {
-  const c = cfg();
+  const c = opts.endpoint ?? cfg();
   if (!c) throw new Error("LLM not configured");
   let lastErr: unknown = new Error("no model answered");
   for (const cand of candidates) {

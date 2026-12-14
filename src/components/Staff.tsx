@@ -61,6 +61,21 @@ export function Staff({ airport, initialText }: { airport: AirportProfile; initi
   const [replyMeaning, setReplyMeaning] = useState<string | null>(null);
   const recRef = useRef<Recognition | null>(null);
 
+  // Which service translates: the composer says so when it is Google Gemini (free tier terms).
+  const [provider, setProvider] = useState<string | null>(null);
+  useEffect(() => {
+    let live = true;
+    fetch("/api/translate")
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d: { provider?: string | null } | null) => {
+        if (live) setProvider(d?.provider ?? null);
+      })
+      .catch(() => {});
+    return () => {
+      live = false;
+    };
+  }, []);
+
   // Detect support once on the client; hide controls instead of failing.
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect -- feature detection after mount
@@ -232,6 +247,13 @@ export function Staff({ airport, initialText }: { airport: AirportProfile; initi
           <Icon name="people" size={22} />
           {busy === "to" ? t("staff.working") : t("staff.make", { lang: t(`lang.${target.code}`) })}
         </button>
+        {provider === "gemini" ? (
+          /* Translation is not on-device: say who does it and on what terms, as with the microphone note. */
+          <p className="flex items-start gap-1.5 text-[13px] leading-snug text-muted" data-ai-note>
+            <Icon name="info" size={15} className="mt-0.5 shrink-0" />
+            {t("staff.aiNote")}
+          </p>
+        ) : null}
         {error ? (
           <p role="alert" className="rounded-lg border-2 border-bad bg-bad-soft p-3 text-[15px] font-semibold">
             {t("staff.error")}
